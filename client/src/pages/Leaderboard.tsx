@@ -327,18 +327,52 @@ export default function Leaderboard() {
 
         <section className="border-t border-[hsl(215_30%_12%)] mt-8">
           <div className="container mx-auto px-6 py-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { icon: <Trophy className="h-5 w-5" />, title: "Launch Your Product", desc: "Submit your AI tool and get upvotes from the community." },
-                { icon: <Zap className="h-5 w-5" />, title: "Earn Sats", desc: "Every upvote translates to Lightning sats for builders." },
-                { icon: <Users className="h-5 w-5" />, title: "Join the Community", desc: "Connect with AI builders and discover the best tools." },
-              ].map((item, i) => (
-                <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] text-center">
-                  <div className="w-12 h-12 rounded-xl bg-[hsl(215_30%_15%)] flex items-center justify-center mx-auto mb-4 text-[hsl(215_70%_60%)]">
-                    {item.icon}
+            <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-md bg-[hsl(215_60%_50%)] flex items-center justify-center">
+                    <Users className="h-3 w-3 text-white" />
                   </div>
-                  <h4 className="font-bold text-base mb-2">{item.title}</h4>
-                  <p className="text-sm text-white/40">{item.desc}</p>
+                  <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_60%_50%)]">Ongoing Cohorts</span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">Join a Builder Cohort</h2>
+                <p className="text-sm text-white/40 max-w-lg">Structured programs for creators and developers to build, ship, and earn together.</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                { title: "AI Agents Sprint", duration: "4 weeks", seats: 12, totalSeats: 20, features: ["Build an AI agent from scratch", "Weekly live reviews", "1,000 sats on completion"], status: "Enrolling", accent: "hsl(215_70%_60%)" },
+                { title: "Lightning Integration Lab", duration: "6 weeks", seats: 5, totalSeats: 15, features: ["Integrate Lightning payments", "Access to testnet sats", "Ship to production"], status: "Enrolling", accent: "hsl(215_60%_50%)" },
+                { title: "LLM Ops Bootcamp", duration: "8 weeks", seats: 18, totalSeats: 25, features: ["Deploy LLM pipelines", "Monitoring & observability", "5,000 sats prize pool"], status: "Starting Soon", accent: "hsl(215_50%_40%)" },
+              ].map((cohort, i) => (
+                <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.4)] hover:bg-[hsl(215_25%_10%/0.5)] transition-all flex flex-col" data-testid={`cohort-card-${i}`}>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className={`text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full ${cohort.status === "Enrolling" ? "bg-[hsl(215_60%_50%/0.15)] text-[hsl(215_70%_60%)]" : "bg-[hsl(40_80%_50%/0.15)] text-[hsl(40_80%_60%)]"}`}>
+                      {cohort.status}
+                    </span>
+                    <span className="text-[10px] text-white/30 font-bold tracking-widest uppercase">{cohort.duration}</span>
+                  </div>
+                  <h3 className="text-xl font-bold tracking-tight mb-4">{cohort.title}</h3>
+                  <div className="space-y-2.5 mb-6 flex-1">
+                    {cohort.features.map((feature, j) => (
+                      <div key={j} className="flex items-center gap-2.5 text-sm text-white/50">
+                        <ChevronRight className="h-3 w-3 text-[hsl(215_60%_50%)] shrink-0" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mb-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-bold tracking-widest uppercase text-white/30">{cohort.seats} / {cohort.totalSeats} seats filled</span>
+                      <span className="text-[10px] font-bold tracking-widest uppercase text-white/40">{cohort.totalSeats - cohort.seats} left</span>
+                    </div>
+                    <div className="h-1.5 bg-[hsl(215_20%_12%)] rounded-full overflow-hidden">
+                      <div className="h-full bg-[hsl(215_60%_50%)] rounded-full transition-all" style={{ width: `${(cohort.seats / cohort.totalSeats) * 100}%` }}></div>
+                    </div>
+                  </div>
+                  <Button className="w-full btn-gradient text-white rounded-xl h-11 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" data-testid={`button-join-cohort-${i}`}>
+                    Join Now
+                  </Button>
                 </div>
               ))}
             </div>
