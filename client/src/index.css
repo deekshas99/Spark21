@@ -79,14 +79,14 @@
   }
   body {
     @apply font-sans antialiased text-foreground;
-    /* Horizon Gradient: Black top/bottom with a sharp cyan/mist glow in the middle */
+    /* Horizon Gradient: Bigger glow and shifted down */
     background: linear-gradient(to bottom, 
       hsl(0 0% 0%) 0%, 
-      hsl(0 0% 0%) 35%, 
-      hsl(190 15% 25%) 48%, 
-      hsl(190 20% 55%) 50%, 
-      hsl(190 15% 25%) 52%, 
-      hsl(0 0% 0%) 65%, 
+      hsl(0 0% 0%) 45%, 
+      hsl(190 15% 25%) 58%, 
+      hsl(190 20% 55%) 65%, 
+      hsl(190 15% 25%) 72%, 
+      hsl(0 0% 0%) 85%, 
       hsl(0 0% 0%) 100%
     );
     background-attachment: fixed;

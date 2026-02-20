@@ -30,10 +30,10 @@ export default function Home() {
       </nav>
 
       {/* Hero Section - Centered on Horizon Glow */}
-      <section className="relative overflow-hidden min-h-screen flex items-center justify-center">
+      <section className="relative overflow-hidden min-h-screen flex items-center justify-center pt-20">
         <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
         
-        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center z-10">
+        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center z-10 translate-y-12">
           {/* Content */}
           <div className="w-full lg:w-1/2 pr-12 text-white">
             <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
@@ -55,7 +55,7 @@ export default function Home() {
           {/* Isometric Illustration Area */}
           <div className="w-full lg:w-1/2 relative mt-16 lg:mt-0 flex justify-center">
             <div className="relative w-full max-w-xl aspect-square flex items-center justify-center">
-                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_100px_rgba(255,255,255,0.15)] brightness-125" />
+                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_120px_rgba(255,255,255,0.2)] brightness-125" />
             </div>
           </div>
         </div>
