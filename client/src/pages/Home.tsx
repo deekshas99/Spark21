@@ -28,14 +28,13 @@ export default function Home() {
           </div>
         </div>
       </nav>
-
       {/* Main Content */}
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
           
-          <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10">
+          <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[84px] pb-[84px]">
             {/* Content */}
             <div className="w-full max-w-4xl flex flex-col items-center">
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
@@ -114,7 +113,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
       {/* Footer */}
       <footer className="border-t border-dashed border-white/5 py-12 bg-black/20">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
