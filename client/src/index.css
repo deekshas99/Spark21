@@ -97,6 +97,10 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans font-bold tracking-tight;
   }
+  
+  button, .button {
+    font-family: var(--font-sans) !important;
+  }
 }
 
 @layer utilities {
