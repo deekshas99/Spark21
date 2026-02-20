@@ -30,37 +30,37 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* CYBERPUNK DARK THEME */
+/* REFINED COLOR SYSTEM FROM ATTACHED ASSETS */
 :root {
-  --background: 226 24% 6%; /* #0B0F19 */
-  --foreground: 210 40% 98%;
+  --background: 240 10% 3.9%; /* Deep near-black */
+  --foreground: 0 0% 98%;
 
-  --card: 226 24% 8%;
-  --card-foreground: 210 40% 98%;
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 98%;
 
-  --popover: 226 24% 8%;
-  --popover-foreground: 210 40% 98%;
+  --popover: 240 10% 4%;
+  --popover-foreground: 0 0% 98%;
 
-  --primary: 111 100% 59%; /* Neon Green #39FF14 */
-  --primary-foreground: 226 24% 6%;
+  --primary: 15 91% 54%; /* Vibrant Orange-Red from the teapot/flower accents */
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 278 100% 57%; /* Electric Purple #B026FF */
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 220 70% 50%; /* Deep Blue from the flower/dashboard assets */
+  --secondary-foreground: 0 0% 100%;
 
-  --muted: 226 24% 12%;
-  --muted-foreground: 215 20.2% 65.1%;
+  --muted: 240 5% 15%;
+  --muted-foreground: 240 5% 65%;
 
-  --accent: 56 100% 50%; /* Lightning Yellow #FDEE00 */
-  --accent-foreground: 226 24% 6%;
+  --accent: 45 93% 47%; /* Golden Yellow from the floral asset */
+  --accent-foreground: 240 10% 4%;
 
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 226 24% 16%;
-  --input: 226 24% 16%;
-  --ring: 111 100% 59%;
+  --border: 240 5% 15%;
+  --input: 240 5% 15%;
+  --ring: 15 91% 54%;
 
-  --radius: 0.5rem;
+  --radius: 0rem; /* Sharp, modular edges like the portfolio/research assets */
   
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Orbitron', sans-serif;
@@ -75,29 +75,28 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    /* Noise texture and subtle gradients inspired by the music app redesign */
     background-image: 
-      radial-gradient(circle at 15% 50%, rgba(176, 38, 255, 0.08), transparent 25%),
-      radial-gradient(circle at 85% 30%, rgba(57, 255, 20, 0.08), transparent 25%);
+      radial-gradient(circle at 0% 0%, rgba(255, 69, 0, 0.05), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(0, 102, 255, 0.05), transparent 40%);
     background-attachment: fixed;
   }
   
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    @apply tracking-tighter uppercase;
   }
 }
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
-  }
-  .text-glow-purple {
-    text-shadow: 0 0 10px hsl(var(--secondary) / 0.5), 0 0 20px hsl(var(--secondary) / 0.3);
+    text-shadow: 0 0 15px hsl(var(--primary) / 0.4);
   }
   .box-glow {
-    box-shadow: 0 0 15px hsl(var(--primary) / 0.2), inset 0 0 10px hsl(var(--primary) / 0.1);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
   }
-  .box-glow-purple {
-    box-shadow: 0 0 15px hsl(var(--secondary) / 0.2), inset 0 0 10px hsl(var(--secondary) / 0.1);
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
   }
   
   /* Cyberpunk style scanline effect */
