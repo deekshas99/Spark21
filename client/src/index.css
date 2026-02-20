@@ -82,21 +82,32 @@
     @apply border-border;
   }
   html {
-    background: hsl(0 0% 3%);
+    background: hsl(220 20% 4%);
     overscroll-behavior: none;
     overflow-x: hidden;
   }
   body {
     @apply font-sans antialiased text-foreground;
     letter-spacing: -0.02em;
-    background: hsl(0 0% 3%);
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, hsla(215 50% 18% / 0.6), transparent),
+      radial-gradient(ellipse 60% 50% at 90% 70%, hsla(220 55% 14% / 0.5), transparent),
+      radial-gradient(ellipse 50% 40% at 30% 80%, hsla(225 45% 12% / 0.4), transparent),
+      linear-gradient(160deg,
+        hsl(0 0% 2%) 0%,
+        hsl(220 25% 6%) 20%,
+        hsl(218 35% 10%) 40%,
+        hsl(215 40% 13%) 60%,
+        hsl(220 30% 8%) 80%,
+        hsl(0 0% 3%) 100%
+      );
+    background-attachment: fixed;
     min-height: 100vh;
     overscroll-behavior: none;
     overflow-x: hidden;
   }
   #root {
     min-height: 100vh;
-    background: hsl(0 0% 3%);
   }
   
   h1, h2, h3, h4, h5, h6 {
