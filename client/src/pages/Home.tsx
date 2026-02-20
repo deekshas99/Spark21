@@ -1,6 +1,133 @@
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Zap } from "lucide-react";
+import { useEffect, useRef } from "react";
 import heroIsometric from "@/assets/images/hero-isometric.png";
+
+const NeuroBackground = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let particles: Particle[] = [];
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    class Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      spark: boolean;
+      life: number;
+
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2 + 1;
+        this.spark = false;
+        this.life = 0;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        if (!this.spark && Math.random() < 0.001) {
+          this.spark = true;
+          this.life = 100;
+        }
+
+        if (this.spark) {
+          this.life--;
+          if (this.life <= 0) this.spark = false;
+        }
+      }
+
+      draw() {
+        if (!ctx) return;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 100})` : "rgba(255, 255, 255, 0.15)";
+        ctx.fill();
+
+        if (this.spark) {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${this.life / 200})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    const init = () => {
+      particles = Array.from({ length: 50 }, () => new Particle());
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach((p, i) => {
+        p.update();
+        p.draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            let opacity = (1 - dist / 150) * 0.1;
+            if (p.spark || p2.spark) opacity *= 4;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+            ctx.lineWidth = p.spark || p2.spark ? 1 : 0.5;
+            ctx.stroke();
+          }
+        }
+      });
+
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      init();
+    };
+
+    window.addEventListener("resize", handleResize);
+    init();
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-40"
+      style={{ mixBlendMode: 'screen' }}
+    />
+  );
+};
 
 export default function Home() {
   return (
@@ -34,6 +161,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
+          <NeuroBackground />
           
           <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[84px] pb-[84px]">
             {/* Content */}
