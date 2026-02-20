@@ -15,105 +15,122 @@ const NeuroBackground = () => {
 
     let animationFrameId: number;
     let particles: Particle[] = [];
+    let sparks: Spark[] = [];
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
+
+    // Configuration
+    const GRID_SPACING = 70;
+    const NODE_SIZE = 2;
+    const NODE_COLOR = "#8ab4ff";
+    const SPARK_COLOR = "#ffffff";
+    const SPARK_FREQUENCY = 0.015; // Chance per frame to start a new spark
+    const SPARK_SPEED = 0.04; // 0 to 1 progress per frame
+    const MAX_ACTIVE_SPARKS = 4;
 
     class Particle {
       x: number;
       y: number;
-      baseX: number;
-      baseY: number;
-      vx: number;
-      vy: number;
-      size: number;
-      spark: boolean;
-      life: number;
+      index: number;
       connections: number[];
 
       constructor(x: number, y: number, index: number) {
         this.x = x;
         this.y = y;
-        this.baseX = x;
-        this.baseY = y;
-        this.vx = 0;
-        this.vy = 0;
-        this.size = 1;
-        this.spark = false;
-        this.life = 0;
+        this.index = index;
         this.connections = [];
-      }
-
-      update() {
-        // Reduced vibration for more stability
-        this.x = this.baseX + (Math.random() - 0.5) * 0.2;
-        this.y = this.baseY + (Math.random() - 0.5) * 0.2;
-
-        if (!this.spark && Math.random() < 0.0003) {
-          this.triggerSpark();
-        }
-
-        if (this.spark) {
-          this.life--;
-          if (this.life <= 0) this.spark = false;
-        }
-      }
-
-      triggerSpark() {
-        this.spark = true;
-        this.life = 45; // Faster, snappier sparks
-        // Transmit to neighbors
-        this.connections.forEach(index => {
-          if (Math.random() < 0.25) { // Lower transmission probability for subtleness
-            setTimeout(() => {
-              if (particles[index] && !particles[index].spark) {
-                particles[index].triggerSpark();
-              }
-            }, 200); // Slower transmission for more deliberate feel
-          }
-        });
       }
 
       draw() {
         if (!ctx) return;
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 80})` : "rgba(255, 255, 255, 0.04)";
+        ctx.arc(this.x, this.y, NODE_SIZE, 0, Math.PI * 2);
+        ctx.fillStyle = NODE_COLOR;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      }
+    }
+
+    class Spark {
+      startNode: Particle;
+      endNode: Particle;
+      progress: number;
+      active: boolean;
+
+      constructor(start: Particle, end: Particle) {
+        this.startNode = start;
+        this.endNode = end;
+        this.progress = 0;
+        this.active = true;
+      }
+
+      update() {
+        this.progress += SPARK_SPEED;
+        if (this.progress >= 1) {
+          this.active = false;
+          // Small chance to continue the signal to a next node
+          if (Math.random() < 0.4 && sparks.length < MAX_ACTIVE_SPARKS) {
+            const nextNodeIndex = this.endNode.connections[Math.floor(Math.random() * this.endNode.connections.length)];
+            const nextNode = particles[nextNodeIndex];
+            if (nextNode && nextNode !== this.startNode) {
+              sparks.push(new Spark(this.endNode, nextNode));
+            }
+          }
+        }
+      }
+
+      draw() {
+        if (!ctx) return;
+        const x = this.startNode.x + (this.endNode.x - this.startNode.x) * this.progress;
+        const y = this.startNode.y + (this.endNode.y - this.startNode.y) * this.progress;
+
+        // Draw connection line
+        ctx.beginPath();
+        ctx.moveTo(this.startNode.x, this.startNode.y);
+        ctx.lineTo(this.endNode.x, this.endNode.y);
+        ctx.strokeStyle = NODE_COLOR;
+        ctx.globalAlpha = (1 - Math.abs(this.progress - 0.5) * 2) * 0.2;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        // Draw spark
+        ctx.beginPath();
+        ctx.arc(x, y, NODE_SIZE * 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = SPARK_COLOR;
+        ctx.globalAlpha = 0.8;
         ctx.fill();
 
-        if (this.spark) {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-          const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 3);
-          gradient.addColorStop(0, `rgba(255, 255, 255, ${this.life / 150})`);
-          gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          ctx.fillStyle = gradient;
-          ctx.fill();
-        }
+        // Spark glow
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, NODE_SIZE * 6);
+        gradient.addColorStop(0, `rgba(138, 180, 255, 0.4)`);
+        gradient.addColorStop(1, "rgba(138, 180, 255, 0)");
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
       }
     }
 
     const init = () => {
       particles = [];
-      const spacing = 80; // Increased spacing for a cleaner look
-      const rows = Math.ceil(height / spacing) + 1;
-      const cols = Math.ceil(width / spacing) + 1;
+      sparks = [];
+      const cols = Math.ceil(width / GRID_SPACING) + 1;
+      const rows = Math.ceil(height / GRID_SPACING) + 1;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const x = c * spacing + (r % 2 === 0 ? 0 : spacing / 2);
-          const y = r * spacing;
+          const x = c * GRID_SPACING + (r % 2 === 0 ? 0 : GRID_SPACING / 2);
+          const y = r * GRID_SPACING;
           particles.push(new Particle(x, y, particles.length));
         }
       }
 
-      // Establish connections
+      // Pre-calculate connections
       particles.forEach((p, i) => {
         particles.forEach((p2, j) => {
           if (i === j) return;
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < spacing * 1.1) {
+          const dist = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
+          if (dist < GRID_SPACING * 1.2) {
             p.connections.push(j);
           }
         });
@@ -123,31 +140,50 @@ const NeuroBackground = () => {
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
 
-      particles.forEach((p) => {
-        p.update();
-        
-        // Draw connections
-        p.connections.forEach(neighborIndex => {
-          const p2 = particles[neighborIndex];
-          if (neighborIndex > particles.indexOf(p)) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            let opacity = 0.015; // Very subtle base connection
-            if (p.spark || p2.spark) {
-              opacity = Math.max(p.life, p2.life) / 400; // Softer sparks
-            }
-            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-            ctx.lineWidth = p.spark || p2.spark ? 0.8 : 0.3;
-            ctx.stroke();
-          }
-        });
+      // Randomly trigger new sparks
+      if (Math.random() < SPARK_FREQUENCY && sparks.length < MAX_ACTIVE_SPARKS) {
+        const startNode = particles[Math.floor(Math.random() * particles.length)];
+        if (startNode.connections.length > 0) {
+          const endNodeIndex = startNode.connections[Math.floor(Math.random() * startNode.connections.length)];
+          sparks.push(new Spark(startNode, particles[endNodeIndex]));
+        }
+      }
 
-        p.draw();
+      particles.forEach(p => p.draw());
+      
+      sparks = sparks.filter(s => s.active);
+      sparks.forEach(s => {
+        s.update();
+        s.draw();
       });
 
       animationFrameId = requestAnimationFrame(animate);
     };
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      init();
+    };
+
+    window.addEventListener("resize", handleResize);
+    init();
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 0 }}
+    />
+  );
+};
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
