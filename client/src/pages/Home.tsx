@@ -40,7 +40,7 @@ export default function Home() {
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
                 Matrix Stack v1.0
               </div>
-              <h1 className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter leading-[0.85] mb-8 uppercase drop-shadow-2xl">
+              <h1 className="md:text-7xl lg:text-9xl font-bold tracking-tighter mb-8 uppercase drop-shadow-2xl text-[94px]">
                 See Through <br /> The Matrix
               </h1>
               <p className="text-lg md:text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
