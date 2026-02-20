@@ -34,16 +34,25 @@ const workflows = [
 ];
 
 const sidebarLinks = [
-  { id: "home", label: "Home", icon: <HomeIcon className="h-4 w-4" />, isExternal: true },
+  { id: "dashboard", label: "Dashboard", icon: <Layers className="h-4 w-4" />, isExternal: false },
   { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, isExternal: false },
   { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, isExternal: false },
   { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, isExternal: false },
 ];
 
+const myProjects = [
+  { name: "RAG Knowledge Base", description: "AI-powered document search and retrieval system", status: "active" as const, progress: 72, satsEarned: 12400, phase: "Phase 3" },
+  { name: "Lightning Tip Bot", description: "Telegram bot for sending Lightning tips", status: "active" as const, progress: 45, satsEarned: 6800, phase: "Phase 2" },
+  { name: "AI Image Classifier", description: "Custom image classification model with fine-tuning", status: "completed" as const, progress: 100, satsEarned: 24500, phase: "Complete" },
+  { name: "Multi-Agent Chat", description: "Orchestrated multi-agent conversation system", status: "active" as const, progress: 25, satsEarned: 3200, phase: "Phase 1" },
+  { name: "Sentiment Analyzer", description: "Real-time social media sentiment analysis tool", status: "completed" as const, progress: 100, satsEarned: 18900, phase: "Complete" },
+  { name: "LN Payment Gateway", description: "Lightning Network payment integration API", status: "paused" as const, progress: 38, satsEarned: 4100, phase: "Phase 2" },
+];
+
 export default function Dashboard() {
   const [, navigate] = useLocation();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"overview" | "workflows">("overview");
+  const [activeTab, setActiveTab] = useState<"dashboard" | "my-projects" | "workflows">("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { data: products = [] } = useQuery<Product[]>({
@@ -68,20 +77,16 @@ export default function Dashboard() {
 
   const handleSidebarClick = (link: typeof sidebarLinks[0]) => {
     setSidebarOpen(false);
-    if (link.id === "home") {
-      navigate("/");
+    if (link.id === "dashboard") {
+      setActiveTab("dashboard");
     } else if (link.id === "my-projects") {
-      setActiveTab("overview");
+      setActiveTab("my-projects");
     } else if (link.id === "workflows") {
       setActiveTab("workflows");
     }
   };
 
-  const getActiveId = () => {
-    if (activeTab === "overview") return "my-projects";
-    if (activeTab === "workflows") return "workflows";
-    return "my-projects";
-  };
+  const getActiveId = () => activeTab;
 
   const SidebarContent = ({ onClose }: { onClose?: () => void }) => (
     <>
@@ -178,7 +183,7 @@ export default function Dashboard() {
         </header>
 
         <main className="flex-grow px-6 lg:px-8 py-8">
-          {activeTab === "overview" && (
+          {activeTab === "dashboard" && (
             <div className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {[
@@ -293,6 +298,57 @@ export default function Dashboard() {
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "my-projects" && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-3xl font-bold tracking-tight mb-1">My Projects</h2>
+                  <p className="text-sm text-white/40">Your ongoing and completed builds.</p>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-white/40">
+                  <span className="text-[hsl(215_70%_60%)] font-bold">{myProjects.filter(p => p.status === "active").length}</span> active
+                  <span className="mx-1">·</span>
+                  <span className="text-white font-bold">{myProjects.filter(p => p.status === "completed").length}</span> completed
+                  <span className="mx-1">·</span>
+                  <span className="text-white/40 font-bold">{myProjects.filter(p => p.status === "paused").length}</span> paused
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {myProjects.map((project, i) => (
+                  <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] hover:bg-[hsl(215_25%_10%/0.4)] transition-all flex flex-col" data-testid={`project-card-${i}`}>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${
+                        project.status === "active" ? "bg-[hsl(215_60%_50%/0.15)] text-[hsl(215_70%_60%)]" :
+                        project.status === "completed" ? "bg-[hsl(140_50%_40%/0.15)] text-[hsl(140_60%_60%)]" :
+                        "bg-[hsl(40_60%_50%/0.15)] text-[hsl(40_70%_60%)]"
+                      }`}>
+                        {project.status}
+                      </span>
+                      <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">{project.phase}</span>
+                    </div>
+                    <h4 className="text-lg font-bold tracking-tight mb-1">{project.name}</h4>
+                    <p className="text-xs text-white/40 mb-4 flex-1">{project.description}</p>
+                    <div className="w-full h-1.5 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-3">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          project.progress === 100 ? "bg-[hsl(140_50%_45%)]" : "bg-[hsl(215_60%_50%/0.6)]"
+                        }`}
+                        style={{ width: `${project.progress}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-white/30">{project.progress}% complete</span>
+                      <div className="flex items-center gap-1 text-[hsl(215_70%_60%)]">
+                        <Zap className="h-3 w-3" />
+                        <span className="text-xs font-bold">{project.satsEarned.toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}
