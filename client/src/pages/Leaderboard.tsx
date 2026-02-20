@@ -76,41 +76,63 @@ export default function Leaderboard() {
 
       <main className="flex-grow">
         {featuredProduct && (
-          <section className="border-b border-[hsl(215_30%_12%)] hero-gradient">
-            <div className="container mx-auto px-6 py-16">
-              <div className="flex items-center gap-2 mb-6">
-                <Trophy className="h-4 w-4 text-[hsl(215_70%_60%)]" />
-                <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Product of the Day</span>
-              </div>
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-                <div className="flex items-center gap-6">
-                  <div className="w-20 h-20 rounded-2xl bg-[hsl(215_30%_15%)] flex items-center justify-center border border-[hsl(215_40%_20%)]">
-                    <Zap className="h-8 w-8 text-[hsl(215_70%_60%)]" />
-                  </div>
-                  <div>
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2" data-testid="featured-product-name">{featuredProduct.name}</h2>
-                    <p className="text-white/40 text-lg">
-                      {featuredProduct.category} · Built by <span className="text-white/60">{featuredProduct.author}</span>
-                    </p>
-                  </div>
+          <section className="container mx-auto px-6 pt-10 pb-4">
+            <div className="rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.5)] p-6 md:p-8 relative overflow-hidden">
+              <div className="absolute inset-0 hero-gradient opacity-40 pointer-events-none"></div>
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-6">
+                  <Trophy className="h-4 w-4 text-[hsl(215_70%_60%)]" />
+                  <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Product of the Day</span>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
-                    <div className="text-3xl font-bold tracking-tighter flex items-center gap-2" data-testid="featured-upvotes">
-                      <Zap className="h-5 w-5 text-[hsl(215_70%_60%)]" />
-                      {featuredProduct.upvotes.toLocaleString()}
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                  <div className="flex items-center gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-[hsl(215_30%_15%)] flex items-center justify-center border border-[hsl(215_40%_20%)]">
+                      <Zap className="h-7 w-7 text-[hsl(215_70%_60%)]" />
                     </div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-widest mt-1">Sats Voted</div>
+                    <div>
+                      <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-1" data-testid="featured-product-name">{featuredProduct.name}</h2>
+                      <p className="text-white/40 text-sm">
+                        {featuredProduct.category} · Built by <span className="text-white/60">{featuredProduct.author}</span>
+                      </p>
+                    </div>
                   </div>
-                  <Button
-                    className="btn-gradient text-white rounded-2xl h-16 w-16 p-0 flex flex-col items-center justify-center border border-[hsl(215_50%_30%/0.4)]"
-                    onClick={() => upvoteMutation.mutate(featuredProduct.id)}
-                    disabled={upvoteMutation.isPending}
-                    data-testid="featured-upvote"
-                  >
-                    <ChevronRight className="h-5 w-5 rotate-[-90deg]" />
-                    <span className="text-[8px] font-bold tracking-wider">VOTE</span>
-                  </Button>
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <div className="text-2xl font-bold tracking-tighter flex items-center gap-2" data-testid="featured-upvotes">
+                        <Zap className="h-4 w-4 text-[hsl(215_70%_60%)]" />
+                        {featuredProduct.upvotes.toLocaleString()}
+                      </div>
+                      <div className="text-[9px] text-white/40 uppercase tracking-widest mt-1">Sats Voted</div>
+                    </div>
+                    <Button
+                      className="btn-gradient text-white rounded-xl h-12 w-12 p-0 flex flex-col items-center justify-center border border-[hsl(215_50%_30%/0.4)]"
+                      onClick={() => upvoteMutation.mutate(featuredProduct.id)}
+                      disabled={upvoteMutation.isPending}
+                      data-testid="featured-upvote"
+                    >
+                      <ChevronRight className="h-4 w-4 rotate-[-90deg]" />
+                      <span className="text-[7px] font-bold tracking-wider">VOTE</span>
+                    </Button>
+                    {featuredProduct.url ? (
+                      <a href={featuredProduct.url} target="_blank" rel="noopener noreferrer">
+                        <Button
+                          className="btn-gradient-subtle text-white rounded-xl h-12 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_40%_20%/0.5)] flex items-center gap-2"
+                          data-testid="featured-discover"
+                        >
+                          Discover Product
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Button>
+                      </a>
+                    ) : (
+                      <Button
+                        className="btn-gradient-subtle text-white rounded-xl h-12 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_40%_20%/0.5)] flex items-center gap-2"
+                        data-testid="featured-discover"
+                      >
+                        Discover Product
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
