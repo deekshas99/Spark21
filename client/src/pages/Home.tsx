@@ -37,18 +37,18 @@ const NeuroBackground = () => {
         this.baseY = y;
         this.vx = 0;
         this.vy = 0;
-        this.size = 1.5;
+        this.size = 1;
         this.spark = false;
         this.life = 0;
         this.connections = [];
       }
 
       update() {
-        // Add subtle vibration to simulate energy
-        this.x = this.baseX + (Math.random() - 0.5) * 0.5;
-        this.y = this.baseY + (Math.random() - 0.5) * 0.5;
+        // Reduced vibration for more stability
+        this.x = this.baseX + (Math.random() - 0.5) * 0.2;
+        this.y = this.baseY + (Math.random() - 0.5) * 0.2;
 
-        if (!this.spark && Math.random() < 0.0005) {
+        if (!this.spark && Math.random() < 0.0003) {
           this.triggerSpark();
         }
 
@@ -60,15 +60,15 @@ const NeuroBackground = () => {
 
       triggerSpark() {
         this.spark = true;
-        this.life = 60;
+        this.life = 45; // Faster, snappier sparks
         // Transmit to neighbors
         this.connections.forEach(index => {
-          if (Math.random() < 0.3) {
+          if (Math.random() < 0.25) { // Lower transmission probability for subtleness
             setTimeout(() => {
               if (particles[index] && !particles[index].spark) {
                 particles[index].triggerSpark();
               }
-            }, 150);
+            }, 200); // Slower transmission for more deliberate feel
           }
         });
       }
@@ -77,14 +77,14 @@ const NeuroBackground = () => {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 60})` : "rgba(255, 255, 255, 0.1)";
+        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 80})` : "rgba(255, 255, 255, 0.04)";
         ctx.fill();
 
         if (this.spark) {
           ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size * 4, 0, Math.PI * 2);
-          const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 4);
-          gradient.addColorStop(0, `rgba(255, 255, 255, ${this.life / 100})`);
+          ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+          const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 3);
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${this.life / 150})`);
           gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
           ctx.fillStyle = gradient;
           ctx.fill();
@@ -94,13 +94,13 @@ const NeuroBackground = () => {
 
     const init = () => {
       particles = [];
-      const spacing = 60;
+      const spacing = 80; // Increased spacing for a cleaner look
       const rows = Math.ceil(height / spacing) + 1;
       const cols = Math.ceil(width / spacing) + 1;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const x = c * spacing + (r % 2 === 0 ? 0 : spacing / 2); // Hexagonal-ish grid
+          const x = c * spacing + (r % 2 === 0 ? 0 : spacing / 2);
           const y = r * spacing;
           particles.push(new Particle(x, y, particles.length));
         }
@@ -113,7 +113,7 @@ const NeuroBackground = () => {
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < spacing * 1.2) {
+          if (dist < spacing * 1.1) {
             p.connections.push(j);
           }
         });
@@ -129,16 +129,16 @@ const NeuroBackground = () => {
         // Draw connections
         p.connections.forEach(neighborIndex => {
           const p2 = particles[neighborIndex];
-          if (neighborIndex > particles.indexOf(p)) { // Draw each line once
+          if (neighborIndex > particles.indexOf(p)) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            let opacity = 0.03;
+            let opacity = 0.015; // Very subtle base connection
             if (p.spark || p2.spark) {
-              opacity = Math.max(p.life, p2.life) / 200;
+              opacity = Math.max(p.life, p2.life) / 400; // Softer sparks
             }
             ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-            ctx.lineWidth = p.spark || p2.spark ? 1.5 : 0.5;
+            ctx.lineWidth = p.spark || p2.spark ? 0.8 : 0.3;
             ctx.stroke();
           }
         });
