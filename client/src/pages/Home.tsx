@@ -66,8 +66,8 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="text-[12px] font-bold tracking-widest text-white hover:bg-white/5 rounded-full">Log In</Button>
-            <Button className="bg-white text-black hover:bg-white/90 rounded-full h-11 px-6 text-[12px] font-bold tracking-widest">Get Started</Button>
+            <Button variant="ghost" className="text-[12px] font-bold tracking-widest text-white hover:bg-white/5 rounded-full" data-testid="button-login">Log In</Button>
+            <Button className="bg-white text-black hover:bg-white/90 rounded-full h-11 px-6 text-[12px] font-bold tracking-widest" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-testid="button-get-started">Get Started</Button>
           </div>
         </div>
       </nav>
@@ -193,7 +193,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Workflows</h2>
                 <p className="text-xl text-white/40 font-light">Battle-tested blueprints for rapid AI development.</p>
               </div>
-              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8">Browse All Workflows</Button>
+              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8" onClick={() => document.getElementById("workflows")?.scrollIntoView({ behavior: "smooth" })} data-testid="button-browse-workflows">Browse All Workflows</Button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -255,7 +255,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Launched Products</h2>
                 <p className="text-xl text-white/40 font-light">The community's top-ranked AI tools, powered by Lightning.</p>
               </div>
-              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8" data-testid="button-view-all-products">View All Products</Button>
+              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8" data-testid="button-view-all-products" onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}>View All Products</Button>
             </div>
             
             <div className="space-y-4">
@@ -301,7 +301,12 @@ export default function Home() {
                 <p className="text-xl text-white/40 mb-16 font-light max-w-xl mx-auto relative z-10">
                   The next generation of AI tools are being built here. Collaborate, launch, and earn.
                 </p>
-                <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10" data-testid="button-explore-leaderboard">
+                <Button 
+                  size="lg" 
+                  className="bg-white text-black hover:bg-white/90 rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10" 
+                  data-testid="button-explore-leaderboard"
+                  onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}
+                >
                   Explore Leaderboard
                 </Button>
             </div>

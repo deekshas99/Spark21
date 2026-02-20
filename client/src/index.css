@@ -81,17 +81,34 @@
   * {
     @apply border-border;
   }
+  html {
+    background: hsl(220 50% 12%);
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
   body {
     @apply font-sans antialiased text-foreground;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, 
-      hsl(0 0% 0%) 0%, 
-      hsl(0 0% 0%) 30%, 
-      hsl(200 20% 15%) 50%, 
-      hsl(200 25% 45%) 85%,
-      hsl(200 30% 60%) 100%
+    /* Prominent gradient: dark blue at top -> lighter vibrant blue at bottom */
+    background: linear-gradient(180deg,
+      hsl(220 55% 12%) 0%,
+      hsl(220 50% 18%) 10%,
+      hsl(218 48% 25%) 20%,
+      hsl(215 45% 32%) 30%,
+      hsl(212 42% 40%) 40%,
+      hsl(210 38% 48%) 50%,
+      hsl(208 35% 55%) 60%,
+      hsl(205 32% 62%) 70%,
+      hsl(203 30% 68%) 80%,
+      hsl(200 28% 72%) 90%,
+      hsl(198 25% 75%) 100%
     );
     background-attachment: fixed;
+    min-height: 100vh;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+  #root {
     min-height: 100vh;
   }
   
