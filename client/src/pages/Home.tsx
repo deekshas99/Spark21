@@ -21,32 +21,35 @@ const NeuroBackground = () => {
     class Particle {
       x: number;
       y: number;
+      baseX: number;
+      baseY: number;
       vx: number;
       vy: number;
       size: number;
       spark: boolean;
       life: number;
+      connections: number[];
 
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.size = Math.random() * 2 + 1;
+      constructor(x: number, y: number, index: number) {
+        this.x = x;
+        this.y = y;
+        this.baseX = x;
+        this.baseY = y;
+        this.vx = 0;
+        this.vy = 0;
+        this.size = 1.5;
         this.spark = false;
         this.life = 0;
+        this.connections = [];
       }
 
       update() {
-        this.x += this.vx;
-        this.y += this.vy;
+        // Add subtle vibration to simulate energy
+        this.x = this.baseX + (Math.random() - 0.5) * 0.5;
+        this.y = this.baseY + (Math.random() - 0.5) * 0.5;
 
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-
-        if (!this.spark && Math.random() < 0.001) {
-          this.spark = true;
-          this.life = 100;
+        if (!this.spark && Math.random() < 0.0005) {
+          this.triggerSpark();
         }
 
         if (this.spark) {
@@ -55,50 +58,92 @@ const NeuroBackground = () => {
         }
       }
 
+      triggerSpark() {
+        this.spark = true;
+        this.life = 60;
+        // Transmit to neighbors
+        this.connections.forEach(index => {
+          if (Math.random() < 0.3) {
+            setTimeout(() => {
+              if (particles[index] && !particles[index].spark) {
+                particles[index].triggerSpark();
+              }
+            }, 150);
+          }
+        });
+      }
+
       draw() {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 100})` : "rgba(255, 255, 255, 0.15)";
+        ctx.fillStyle = this.spark ? `rgba(255, 255, 255, ${this.life / 60})` : "rgba(255, 255, 255, 0.1)";
         ctx.fill();
 
         if (this.spark) {
           ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${this.life / 200})`;
+          ctx.arc(this.x, this.y, this.size * 4, 0, Math.PI * 2);
+          const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 4);
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${this.life / 100})`);
+          gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = gradient;
           ctx.fill();
         }
       }
     }
 
     const init = () => {
-      particles = Array.from({ length: 50 }, () => new Particle());
+      particles = [];
+      const spacing = 60;
+      const rows = Math.ceil(height / spacing) + 1;
+      const cols = Math.ceil(width / spacing) + 1;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * spacing + (r % 2 === 0 ? 0 : spacing / 2); // Hexagonal-ish grid
+          const y = r * spacing;
+          particles.push(new Particle(x, y, particles.length));
+        }
+      }
+
+      // Establish connections
+      particles.forEach((p, i) => {
+        particles.forEach((p2, j) => {
+          if (i === j) return;
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < spacing * 1.2) {
+            p.connections.push(j);
+          }
+        });
+      });
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
 
-      particles.forEach((p, i) => {
+      particles.forEach((p) => {
         p.update();
-        p.draw();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
+        
+        // Draw connections
+        p.connections.forEach(neighborIndex => {
+          const p2 = particles[neighborIndex];
+          if (neighborIndex > particles.indexOf(p)) { // Draw each line once
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            let opacity = (1 - dist / 150) * 0.1;
-            if (p.spark || p2.spark) opacity *= 4;
+            let opacity = 0.03;
+            if (p.spark || p2.spark) {
+              opacity = Math.max(p.life, p2.life) / 200;
+            }
             ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-            ctx.lineWidth = p.spark || p2.spark ? 1 : 0.5;
+            ctx.lineWidth = p.spark || p2.spark ? 1.5 : 0.5;
             ctx.stroke();
           }
-        }
+        });
+
+        p.draw();
       });
 
       animationFrameId = requestAnimationFrame(animate);
