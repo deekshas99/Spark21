@@ -10,7 +10,7 @@ export default function Home() {
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-12">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-white flex items-center justify-center">
+              <div className="w-8 h-8 bg-white flex items-center justify-center rounded-lg">
                 <Zap className="h-5 w-5 text-black" />
               </div>
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
@@ -23,11 +23,12 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="text-[12px] font-bold uppercase tracking-widest text-white hover:bg-white/5">Log In</Button>
-            <Button className="bg-white text-black hover:bg-white/90 rounded-none h-11 px-6 text-[12px] font-bold uppercase tracking-widest">Get Started</Button>
+            <Button variant="ghost" className="text-[12px] font-bold tracking-widest text-white hover:bg-white/5 rounded-full">Log In</Button>
+            <Button className="bg-white text-black hover:bg-white/90 rounded-full h-11 px-6 text-[12px] font-bold tracking-widest">Get Started</Button>
           </div>
         </div>
       </nav>
+
       {/* Main Content */}
       <main className="flex-grow">
         {/* Hero Section */}
@@ -37,7 +38,7 @@ export default function Home() {
           <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[84px] pb-[84px]">
             {/* Content */}
             <div className="w-full max-w-4xl flex flex-col items-center">
-              <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5">
+              <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5 rounded-full">
                 Matrix Stack v1.0
               </div>
               <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal text-[82px] font-grotesk">
@@ -47,10 +48,10 @@ export default function Home() {
                 Move through the chaos with the absolute zero-latency stack. Built for high-performance AI integration.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-none h-14 px-12 text-[12px] font-bold tracking-widest">
+                <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-full h-14 px-12 text-[12px] font-bold tracking-widest">
                   Initialize
                 </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-none h-14 px-12 text-[12px] font-bold tracking-widest">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest">
                   Documentation
                 </Button>
               </div>
@@ -61,8 +62,8 @@ export default function Home() {
               <div className="relative w-full aspect-square flex items-center justify-center">
                   <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
                   
-                  {/* Floating Elements for visual complexity */}
-                  <div className="absolute top-0 right-0 p-4 border border-white/10 bg-black/40 backdrop-blur-md hidden md:block">
+                  {/* Floating Elements */}
+                  <div className="absolute top-0 right-0 p-4 border border-white/10 bg-black/40 backdrop-blur-md hidden md:block rounded-2xl">
                     <div className="text-[10px] font-mono text-white/40 mb-1 tracking-widest uppercase">Status</div>
                     <div className="text-[12px] font-mono text-white font-bold uppercase">System Optimal</div>
                   </div>
@@ -80,7 +81,7 @@ export default function Home() {
                 { label: "Sats Earned", value: "1,250", desc: "Real-time value settlement via Lightning." },
                 { label: "Public Launch", value: "Instant", desc: "Deploy to the community in one click." }
               ].map((stat, i) => (
-                <div key={i} className="space-y-6 group">
+                <div key={i} className="space-y-6 group p-8 rounded-[2rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all">
                   <div className="text-5xl lg:text-7xl font-bold tracking-tighter transition-transform group-hover:-translate-y-2 text-white">{stat.value}</div>
                   <div className="text-[11px] font-bold tracking-[0.3em] text-white/40">{stat.label}</div>
                   <div className="w-16 h-px bg-white/20 group-hover:w-24 transition-all duration-300"></div>
@@ -96,7 +97,7 @@ export default function Home() {
         {/* Community CTA Section */}
         <section id="community" className="py-40">
           <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto border border-dashed border-white/10 p-12 md:p-24 bg-white/[0.02] text-center relative overflow-hidden">
+            <div className="max-w-5xl mx-auto border border-dashed border-white/10 p-12 md:p-24 bg-white/[0.02] text-center relative overflow-hidden rounded-[3rem]">
                 {/* Decorative background element */}
                 <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/5 blur-3xl rounded-full"></div>
                 
@@ -106,13 +107,14 @@ export default function Home() {
                 <p className="text-xl text-white/40 mb-16 font-light max-w-xl mx-auto relative z-10">
                   The next generation of AI tools are being built here. Collaborate, launch, and earn.
                 </p>
-                <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-none h-16 px-16 text-[12px] font-bold uppercase tracking-widest relative z-10">
+                <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10">
                   Explore Leaderboard
                 </Button>
             </div>
           </div>
         </section>
       </main>
+
       {/* Footer */}
       <footer className="border-t border-dashed border-white/5 py-12 bg-black/20">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
