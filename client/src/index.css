@@ -82,26 +82,14 @@
     @apply border-border;
   }
   html {
-    background: hsl(220 20% 4%);
+    background: hsl(0 0% 2%);
     overscroll-behavior: none;
     overflow-x: hidden;
   }
   body {
     @apply font-sans antialiased text-foreground;
     letter-spacing: -0.02em;
-    background:
-      radial-gradient(ellipse 80% 60% at 70% 40%, hsla(215 50% 18% / 0.6), transparent),
-      radial-gradient(ellipse 60% 50% at 90% 70%, hsla(220 55% 14% / 0.5), transparent),
-      radial-gradient(ellipse 50% 40% at 30% 80%, hsla(225 45% 12% / 0.4), transparent),
-      linear-gradient(160deg,
-        hsl(0 0% 2%) 0%,
-        hsl(220 25% 6%) 20%,
-        hsl(218 35% 10%) 40%,
-        hsl(215 40% 13%) 60%,
-        hsl(220 30% 8%) 80%,
-        hsl(0 0% 3%) 100%
-      );
-    background-attachment: fixed;
+    background: hsl(0 0% 2%);
     min-height: 100vh;
     overscroll-behavior: none;
     overflow-x: hidden;
@@ -127,6 +115,21 @@
   }
   .glass-dark {
     @apply bg-black/60 backdrop-blur-2xl border border-white/5;
+  }
+
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 90% 50% at 75% 30%, hsla(215 55% 22% / 0.8), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 90% 60%, hsla(220 50% 16% / 0.6), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 50%, hsla(225 45% 14% / 0.4), transparent 60%),
+      linear-gradient(180deg,
+        hsl(220 30% 8%) 0%,
+        hsl(218 40% 12%) 15%,
+        hsl(215 45% 15%) 30%,
+        hsl(215 35% 10%) 55%,
+        hsl(220 20% 5%) 75%,
+        hsl(0 0% 2%) 100%
+      );
   }
   
   /* Tech animation background */

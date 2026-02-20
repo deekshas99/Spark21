@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </nav>
       <main className="flex-grow">
-        <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
+        <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5 hero-gradient">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
           <div className="tech-bg-animation">
             <div className="tech-grid-animated"></div>
