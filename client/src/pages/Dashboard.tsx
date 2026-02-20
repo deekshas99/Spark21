@@ -194,8 +194,8 @@ export default function Dashboard() {
                 ].map((stat, i) => (
                   <div key={i} className="p-5 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.5)] hover:bg-[hsl(215_25%_10%/0.6)] transition-all" data-testid={`dashboard-stat-${i}`}>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="text-[hsl(215_60%_50%)]">{stat.icon}</div>
-                      <span className="text-[9px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-[hsl(215_30%_15%/0.6)] px-2 py-0.5 rounded-full">{stat.trend}</span>
+                      <div className="text-white/50">{stat.icon}</div>
+                      <span className="text-[9px] font-bold tracking-widest uppercase text-white/50 bg-white/5 px-2 py-0.5 rounded-full">{stat.trend}</span>
                     </div>
                     <div className="text-3xl font-bold tracking-tighter text-white mb-1">{stat.value}</div>
                     <div className="text-[10px] font-bold tracking-[0.3em] text-white/30 uppercase">{stat.label}</div>
@@ -207,7 +207,7 @@ export default function Dashboard() {
                 <div className="lg:col-span-2 p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-bold tracking-tight">Milestone Progress</h3>
-                    <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">4 Phases</span>
+                    <span className="text-[10px] font-bold tracking-widest uppercase text-white/50">4 Phases</span>
                   </div>
                   <div className="space-y-4">
                     {milestones.map((m, i) => (
@@ -217,9 +217,9 @@ export default function Dashboard() {
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
                             {m.status === "complete" ? (
-                              <CheckCircle2 className="h-4 w-4 text-[hsl(215_70%_60%)]" />
+                              <CheckCircle2 className="h-4 w-4 text-white/60" />
                             ) : m.status === "active" ? (
-                              <Activity className="h-4 w-4 text-[hsl(215_60%_50%)]" />
+                              <Activity className="h-4 w-4 text-white/70" />
                             ) : (
                               <Circle className="h-4 w-4 text-white/20" />
                             )}
@@ -227,13 +227,13 @@ export default function Dashboard() {
                             <span className="font-bold text-sm">{m.title}</span>
                           </div>
                           <span className={`text-sm font-bold tracking-tight ${
-                            m.progress === 100 ? "text-[hsl(215_70%_60%)]" : m.progress > 0 ? "text-white" : "text-white/20"
+                            m.progress === 100 ? "text-white/60" : m.progress > 0 ? "text-white" : "text-white/20"
                           }`}>{m.progress}%</span>
                         </div>
                         <div className="w-full h-1.5 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-3">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
-                              m.progress === 100 ? "bg-[hsl(215_60%_50%)]" : m.progress > 0 ? "bg-[hsl(215_60%_50%/0.6)]" : "bg-transparent"
+                              m.progress === 100 ? "bg-white/40" : m.progress > 0 ? "bg-white/25" : "bg-transparent"
                             }`}
                             style={{ width: `${m.progress}%` }}
                           />
@@ -251,16 +251,16 @@ export default function Dashboard() {
                 <div className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-bold tracking-tight">Recent Activity</h3>
-                    <Clock className="h-4 w-4 text-[hsl(215_60%_50%/0.5)]" />
+                    <Clock className="h-4 w-4 text-white/30" />
                   </div>
                   <div className="space-y-4">
                     {recentActivity.map((item, i) => (
                       <div key={i} className="flex gap-3 items-start" data-testid={`activity-${i}`}>
                         <div className={`mt-1 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
-                          item.type === "sats" ? "bg-[hsl(215_50%_40%/0.2)] text-[hsl(215_70%_70%)]" :
-                          item.type === "deploy" ? "bg-[hsl(215_60%_50%/0.15)] text-[hsl(215_70%_60%)]" :
-                          item.type === "doc" ? "bg-[hsl(215_40%_35%/0.2)] text-[hsl(215_60%_65%)]" :
-                          "bg-[hsl(215_50%_40%/0.15)] text-[hsl(215_70%_60%)]"
+                          item.type === "sats" ? "bg-white/5 text-white/50" :
+                          item.type === "deploy" ? "bg-white/5 text-white/50" :
+                          item.type === "doc" ? "bg-white/5 text-white/50" :
+                          "bg-white/5 text-white/50"
                         }`}>
                           {item.type === "sats" ? <Zap className="h-3 w-3" /> :
                            item.type === "deploy" ? <ArrowUpRight className="h-3 w-3" /> :
@@ -280,7 +280,7 @@ export default function Dashboard() {
               <div className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-lg font-bold tracking-tight">Sats Rewards Summary</h3>
-                  <BarChart3 className="h-4 w-4 text-[hsl(215_60%_50%/0.5)]" />
+                  <BarChart3 className="h-4 w-4 text-white/30" />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {[
@@ -290,7 +290,7 @@ export default function Dashboard() {
                     { label: "Milestone Bonuses", amount: "3,250" },
                   ].map((reward, i) => (
                     <div key={i} className="p-4 rounded-xl bg-[hsl(215_20%_8%/0.5)] border border-[hsl(215_30%_15%)]">
-                      <div className="flex items-center gap-1 text-[hsl(215_70%_60%)] mb-2">
+                      <div className="flex items-center gap-1 text-white/70 mb-2">
                         <Zap className="h-3 w-3" />
                         <span className="text-lg font-bold tracking-tight">{reward.amount}</span>
                       </div>
@@ -311,7 +311,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2 text-sm text-white/40">
-                    <span className="text-[hsl(215_70%_60%)] font-bold">{myProjects.filter(p => p.status === "active").length}</span> active
+                    <span className="text-white font-bold">{myProjects.filter(p => p.status === "active").length}</span> active
                     <span className="mx-1">·</span>
                     <span className="text-white font-bold">{myProjects.filter(p => p.status === "completed").length}</span> completed
                     <span className="mx-1">·</span>
@@ -333,7 +333,7 @@ export default function Dashboard() {
                       }`}>
                         {project.status}
                       </span>
-                      <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">{project.phase}</span>
+                      <span className="text-[10px] font-bold tracking-widest uppercase text-white/50">{project.phase}</span>
                     </div>
                     <h4 className="text-lg font-bold tracking-tight mb-1">{project.name}</h4>
                     <p className="text-xs text-white/40 mb-4 flex-1">{project.description}</p>
@@ -347,7 +347,7 @@ export default function Dashboard() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-white/30">{project.progress}% complete</span>
-                      <div className="flex items-center gap-1 text-[hsl(215_70%_60%)]">
+                      <div className="flex items-center gap-1 text-white/50">
                         <Zap className="h-3 w-3" />
                         <span className="text-xs font-bold">{project.satsEarned.toLocaleString()}</span>
                       </div>
@@ -366,7 +366,7 @@ export default function Dashboard() {
                   <p className="text-sm text-white/40">Track and manage your AI development blueprints.</p>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-white/40">
-                  <span className="text-[hsl(215_70%_60%)] font-bold">1</span> completed
+                  <span className="text-white font-bold">1</span> completed
                   <span className="mx-1">·</span>
                   <span className="text-white font-bold">2</span> in progress
                   <span className="mx-1">·</span>
@@ -377,11 +377,11 @@ export default function Dashboard() {
                 {workflows.map((wf, i) => (
                   <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] hover:bg-[hsl(215_25%_10%/0.4)] transition-all" data-testid={`dashboard-workflow-${i}`}>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-[hsl(215_30%_15%/0.6)] rounded text-[hsl(215_70%_60%)]">{wf.category}</span>
+                      <span className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-white/5 rounded text-white/50">{wf.category}</span>
                       {wf.progress === 100 ? (
-                        <CheckCircle2 className="h-4 w-4 text-[hsl(215_70%_60%)]" />
+                        <CheckCircle2 className="h-4 w-4 text-white/60" />
                       ) : wf.progress > 0 ? (
-                        <Activity className="h-4 w-4 text-[hsl(215_60%_50%/0.6)]" />
+                        <Activity className="h-4 w-4 text-white/40" />
                       ) : (
                         <Circle className="h-4 w-4 text-white/20" />
                       )}
@@ -391,7 +391,7 @@ export default function Dashboard() {
                     <div className="w-full h-2 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-4">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          wf.progress === 100 ? "bg-[hsl(215_60%_50%)]" : wf.progress > 0 ? "bg-[hsl(215_60%_50%/0.5)]" : "bg-transparent"
+                          wf.progress === 100 ? "bg-white/40" : wf.progress > 0 ? "bg-white/25" : "bg-transparent"
                         }`}
                         style={{ width: `${wf.progress}%` }}
                       />
