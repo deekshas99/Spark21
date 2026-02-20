@@ -83,6 +83,7 @@
   }
   body {
     @apply font-sans antialiased text-foreground;
+    letter-spacing: -0.02em;
     background: linear-gradient(135deg, 
       hsl(0 0% 0%) 0%, 
       hsl(0 0% 0%) 30%, 
@@ -100,6 +101,7 @@
   
   button, .button {
     font-family: var(--font-sans) !important;
+    letter-spacing: -0.02em !important;
   }
 }
 
