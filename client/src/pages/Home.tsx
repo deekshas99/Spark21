@@ -1,11 +1,55 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Zap } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import aiWorkspaceHero from "@/assets/images/ai-workspace-hero.png";
+import type { Product } from "@shared/schema";
 
 export default function Home() {
+  const [email, setEmail] = useState("");
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: products = [] } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+  });
+
+  const waitlistMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const res = await apiRequest("POST", "/api/waitlist", { email });
+      return res.json();
+    },
+    onSuccess: () => {
+      setEmail("");
+      toast({ title: "You're on the list!", description: "We'll notify you when Matrix Stack launches." });
+    },
+    onError: (error: Error) => {
+      const msg = error.message.includes("409")
+        ? "This email is already on the waitlist."
+        : "Please enter a valid email address.";
+      toast({ title: "Oops", description: msg, variant: "destructive" });
+    },
+  });
+
+  const upvoteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const res = await apiRequest("POST", `/api/products/${id}/upvote`);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+    },
+  });
+
+  const handleWaitlist = () => {
+    if (!email.trim()) return;
+    waitlistMutation.mutate(email);
+  };
+
   return (
     <div className="min-h-screen selection:bg-primary selection:text-primary-foreground flex flex-col">
-      {/* Navigation */}
       <nav className="border-b border-dashed border-white/5 sticky top-0 z-50 bg-black/40 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-12">
@@ -28,14 +72,11 @@ export default function Home() {
           </div>
         </div>
       </nav>
-      {/* Main Content */}
       <main className="flex-grow">
-        {/* Hero Section */}
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
           
           <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
-            {/* Content */}
             <div className="w-full max-w-4xl flex flex-col items-center">
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5 rounded-full">
                 Matrix Stack v1.0
@@ -51,11 +92,20 @@ export default function Home() {
                   <input 
                     type="email" 
                     placeholder="Enter your email" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleWaitlist()}
                     className="bg-transparent border-none outline-none px-6 py-2 text-sm text-white placeholder:text-white/20 w-full sm:w-64"
                     data-testid="input-waitlist-email"
                   />
-                  <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap" data-testid="button-join-waitlist">
-                    Join Waitlist
+                  <Button 
+                    size="lg" 
+                    className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap" 
+                    data-testid="button-join-waitlist"
+                    onClick={handleWaitlist}
+                    disabled={waitlistMutation.isPending}
+                  >
+                    {waitlistMutation.isPending ? "Joining..." : "Join Waitlist"}
                   </Button>
                 </div>
                 <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" data-testid="button-discover-demo">
@@ -64,12 +114,10 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Illustration Area */}
             <div className="w-full max-w-2xl relative flex justify-center">
               <div className="relative w-full aspect-square flex items-center justify-center">
                   <img src={aiWorkspaceHero} alt="AI Workspace Dashboard" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
                   
-                  {/* Floating Elements */}
                   <div className="absolute top-0 right-0 p-4 border border-white/10 bg-black/40 backdrop-blur-md hidden md:block rounded-2xl">
                     <div className="text-[10px] font-mono text-white/40 mb-1 tracking-widest uppercase">Status</div>
                     <div className="text-[12px] font-mono text-white font-bold uppercase">System Optimal</div>
@@ -79,7 +127,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stats Section */}
         <section id="workspace" className="py-32 border-b border-dashed border-white/5 bg-white/[0.01]">
           <div className="container mx-auto px-6">
             <div className="mb-20">
@@ -92,9 +139,9 @@ export default function Home() {
                 { label: "Sats Earned", value: "48,250", desc: "Real-time value settlement across all active micro-services.", trend: "+12% today" },
                 { label: "Launch Readiness", value: "82%", desc: "Final workflows and document guides completion in progress.", trend: "Ready soon" }
               ].map((stat, i) => (
-                <div key={i} className="space-y-6 group p-8 rounded-[2rem] border border-white/5 bg-black/40 hover:bg-white/[0.05] transition-all">
+                <div key={i} className="space-y-6 group p-8 rounded-[2rem] border border-white/5 bg-black/40 hover:bg-white/[0.05] transition-all" data-testid={`stat-card-${i}`}>
                   <div className="flex justify-between items-start">
-                    <div className="text-5xl lg:text-6xl font-bold tracking-tighter text-white">{stat.value}</div>
+                    <div className="text-5xl lg:text-6xl font-bold tracking-tighter text-white" data-testid={`stat-value-${i}`}>{stat.value}</div>
                     <div className="px-3 py-1 bg-white/5 rounded-full text-[10px] font-bold text-white/60 tracking-widest uppercase">{stat.trend}</div>
                   </div>
                   <div className="text-[11px] font-bold tracking-[0.3em] text-white/40 uppercase">{stat.label}</div>
@@ -108,7 +155,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Features Grid */}
         <section id="product" className="py-32 border-b border-dashed border-white/5">
           <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -140,7 +186,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Workflows Preview */}
         <section id="workflows" className="py-32 border-b border-dashed border-white/5">
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
@@ -178,7 +223,7 @@ export default function Home() {
                   tags: ["Agents", "Async", "Scale"]
                 }
               ].map((workflow, i) => (
-                <div key={i} className="group p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all relative overflow-hidden">
+                <div key={i} className="group p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all relative overflow-hidden" data-testid={`workflow-card-${i}`}>
                   <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                     {workflow.icon}
                   </div>
@@ -196,14 +241,13 @@ export default function Home() {
                       <ChevronRight className="h-4 w-4" /> {workflow.time}
                     </div>
                   </div>
-                  <Button className="w-full rounded-xl bg-white/5 hover:bg-white/10 text-white border-none h-12">Start Workflow</Button>
+                  <Button className="w-full rounded-xl bg-white/5 hover:bg-white/10 text-white border-none h-12" data-testid={`button-start-workflow-${i}`}>Start Workflow</Button>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Leaderboard Preview */}
         <section id="leaderboard" className="py-32 bg-white/[0.01]">
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
@@ -211,29 +255,31 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Launched Products</h2>
                 <p className="text-xl text-white/40 font-light">The community's top-ranked AI tools, powered by Lightning.</p>
               </div>
-              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8">View All Products</Button>
+              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8" data-testid="button-view-all-products">View All Products</Button>
             </div>
             
             <div className="space-y-4">
-              {[
-                { name: "NeuralFlow v2", category: "LLM Ops", upvotes: 1240, author: "@satoshi_dev" },
-                { name: "Matrix Vision", category: "Computer Vision", upvotes: 982, author: "@hal_finney" },
-                { name: "SatStream AI", category: "Streaming", upvotes: 856, author: "@lightning_ninja" }
-              ].map((product, i) => (
-                <div key={i} className="group flex items-center justify-between p-6 rounded-2xl border border-white/5 bg-black/40 hover:bg-white/[0.05] transition-all">
+              {products.map((product, i) => (
+                <div key={product.id} className="group flex items-center justify-between p-6 rounded-2xl border border-white/5 bg-black/40 hover:bg-white/[0.05] transition-all" data-testid={`product-row-${product.id}`}>
                   <div className="flex items-center gap-6">
                     <div className="text-2xl font-bold text-white/20 w-8">{i + 1}</div>
                     <div>
-                      <h4 className="font-bold text-lg">{product.name}</h4>
+                      <h4 className="font-bold text-lg" data-testid={`text-product-name-${product.id}`}>{product.name}</h4>
                       <p className="text-xs text-white/40 uppercase tracking-widest">{product.category} • by {product.author}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right mr-4">
-                      <div className="text-xl font-bold tracking-tighter">{product.upvotes}</div>
+                      <div className="text-xl font-bold tracking-tighter" data-testid={`text-upvotes-${product.id}`}>{product.upvotes.toLocaleString()}</div>
                       <div className="text-[10px] text-white/40 uppercase tracking-widest">Sats Voted</div>
                     </div>
-                    <Button variant="secondary" className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                    <Button 
+                      variant="secondary" 
+                      className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center group-hover:bg-white group-hover:text-black transition-colors"
+                      onClick={() => upvoteMutation.mutate(product.id)}
+                      disabled={upvoteMutation.isPending}
+                      data-testid={`button-upvote-${product.id}`}
+                    >
                       <Zap className="h-4 w-4" />
                       <span className="text-[8px] font-bold">UP</span>
                     </Button>
@@ -244,11 +290,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Community CTA Section */}
         <section id="community" className="py-40">
           <div className="container mx-auto px-6">
             <div className="max-w-5xl mx-auto border border-dashed border-white/10 p-12 md:p-24 bg-white/[0.02] text-center relative overflow-hidden rounded-[3rem]">
-                {/* Decorative background element */}
                 <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/5 blur-3xl rounded-full"></div>
                 
                 <h2 className="text-5xl lg:text-8xl font-bold tracking-tighter mb-10 tracking-tighter leading-none text-white relative z-10">
@@ -257,14 +301,13 @@ export default function Home() {
                 <p className="text-xl text-white/40 mb-16 font-light max-w-xl mx-auto relative z-10">
                   The next generation of AI tools are being built here. Collaborate, launch, and earn.
                 </p>
-                <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10">
+                <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10" data-testid="button-explore-leaderboard">
                   Explore Leaderboard
                 </Button>
             </div>
           </div>
         </section>
       </main>
-      {/* Footer */}
       <footer className="border-t border-dashed border-white/5 py-12 bg-black/20">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center gap-2">
