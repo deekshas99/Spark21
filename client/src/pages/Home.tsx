@@ -4,12 +4,14 @@ import { ChevronRight, Zap } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 import type { Product } from "@shared/schema";
 
 export default function Home() {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [, navigate] = useLocation();
 
   const { data: products = [] } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -117,7 +119,7 @@ export default function Home() {
                   variant="outline" 
                   className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" 
                   data-testid="button-discover-demo"
-                  onClick={() => document.getElementById("workspace")?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() => navigate("/demo")}
                 >
                   Discover Demo
                 </Button>
