@@ -43,7 +43,7 @@ export default function Home() {
               <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal text-[82px] font-grotesk">
                 See through <br /> the matrix
               </h1>
-              <p className="text-lg md:text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
+              <p className="text-lg md:text-xl max-w-xl mb-12 leading-relaxed font-light text-[#fffffff7]">
                 Move through the chaos with the absolute zero-latency stack. Built for high-performance AI integration.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
