@@ -81,7 +81,7 @@ export default function Dashboard() {
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all ${
-                  activeTab === tab ? "bg-[hsl(215_60%_50%)] text-white" : "text-white/50 hover:text-white"
+                  activeTab === tab ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]" : "text-white/50 hover:text-white"
                 }`}
                 data-testid={`tab-${tab}`}
               >
@@ -253,8 +253,8 @@ export default function Dashboard() {
                   <Button
                     className={`w-full rounded-xl h-10 text-[11px] font-bold tracking-widest uppercase ${
                       wf.progress === 100
-                        ? "bg-[hsl(215_60%_50%/0.15)] text-[hsl(215_70%_60%)] hover:bg-[hsl(215_60%_50%/0.25)] border-none"
-                        : "bg-[hsl(215_30%_15%)] hover:bg-[hsl(215_40%_20%)] text-white border-none"
+                        ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
+                        : "btn-gradient-subtle text-white border border-[hsl(215_40%_20%/0.3)]"
                     }`}
                     data-testid={`button-workflow-action-${i}`}
                   >
@@ -303,7 +303,7 @@ export default function Dashboard() {
                     </div>
                     <Button
                       variant="secondary"
-                      className="rounded-full h-10 w-10 p-0 flex flex-col items-center justify-center bg-[hsl(215_30%_15%)] hover:bg-[hsl(215_60%_50%)] hover:text-white transition-colors"
+                      className="rounded-full h-10 w-10 p-0 flex flex-col items-center justify-center btn-gradient-subtle border border-[hsl(215_40%_20%/0.3)] hover:border-[hsl(215_50%_30%/0.5)] text-white"
                       onClick={() => upvoteMutation.mutate(product.id)}
                       disabled={upvoteMutation.isPending}
                       data-testid={`leaderboard-upvote-${product.id}`}

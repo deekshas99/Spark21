@@ -69,7 +69,7 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" className="text-[12px] font-bold tracking-widest text-white hover:bg-[hsl(215_30%_15%)] rounded-full" data-testid="button-login">Log In</Button>
-            <Button className="bg-[hsl(215_60%_50%)] text-white hover:bg-[hsl(215_60%_45%)] rounded-full h-11 px-6 text-[12px] font-bold tracking-widest" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-testid="button-get-started">Get Started</Button>
+            <Button className="btn-gradient text-white rounded-full h-11 px-6 text-[12px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-testid="button-get-started">Get Started</Button>
           </div>
         </div>
       </nav>
@@ -106,7 +106,7 @@ export default function Home() {
                   />
                   <Button 
                     size="lg" 
-                    className="bg-[hsl(215_60%_50%)] text-white hover:bg-[hsl(215_60%_45%)] rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap" 
+                    className="btn-gradient text-white rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap border border-[hsl(215_50%_30%/0.4)]" 
                     data-testid="button-join-waitlist"
                     onClick={handleWaitlist}
                     disabled={waitlistMutation.isPending}
@@ -117,7 +117,7 @@ export default function Home() {
                 <Button 
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:w-auto border-[hsl(215_40%_25%)] text-white hover:bg-[hsl(215_30%_15%)] rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" 
+                  className="w-full sm:w-auto btn-gradient-subtle text-white rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest border border-[hsl(215_40%_20%/0.5)]" 
                   data-testid="button-discover-demo"
                   onClick={() => navigate("/demo")}
                 >
@@ -195,7 +195,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Workflows</h2>
                 <p className="text-xl text-white/40 font-light">Battle-tested blueprints for rapid AI development.</p>
               </div>
-              <Button variant="outline" className="rounded-full border-[hsl(215_40%_25%)] hover:bg-[hsl(215_30%_15%)] px-8" onClick={() => document.getElementById("workflows")?.scrollIntoView({ behavior: "smooth" })} data-testid="button-browse-workflows">Browse All Workflows</Button>
+              <Button className="rounded-full btn-gradient-subtle text-white px-8 border border-[hsl(215_40%_20%/0.5)]" onClick={() => document.getElementById("workflows")?.scrollIntoView({ behavior: "smooth" })} data-testid="button-browse-workflows">Browse All Workflows</Button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -243,7 +243,7 @@ export default function Home() {
                       <ChevronRight className="h-4 w-4 text-[hsl(215_60%_50%/0.6)]" /> {workflow.time}
                     </div>
                   </div>
-                  <Button className="w-full rounded-xl bg-[hsl(215_30%_15%)] hover:bg-[hsl(215_40%_20%)] text-white border-none h-12" data-testid={`button-start-workflow-${i}`}>Start Workflow</Button>
+                  <Button className="w-full rounded-xl btn-gradient-subtle text-white border border-[hsl(215_40%_20%/0.3)] h-12" data-testid={`button-start-workflow-${i}`}>Start Workflow</Button>
                 </div>
               ))}
             </div>
@@ -257,7 +257,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Launched Products</h2>
                 <p className="text-xl text-white/40 font-light">The community's top-ranked AI tools, powered by Lightning.</p>
               </div>
-              <Button variant="outline" className="rounded-full border-[hsl(215_40%_25%)] hover:bg-[hsl(215_30%_15%)] px-8" data-testid="button-view-all-products" onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}>View All Products</Button>
+              <Button className="rounded-full btn-gradient-subtle text-white px-8 border border-[hsl(215_40%_20%/0.5)]" data-testid="button-view-all-products" onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}>View All Products</Button>
             </div>
             
             <div className="space-y-4">
@@ -277,7 +277,7 @@ export default function Home() {
                     </div>
                     <Button 
                       variant="secondary" 
-                      className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center bg-[hsl(215_30%_15%)] hover:bg-[hsl(215_60%_50%)] hover:text-white transition-colors"
+                      className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center btn-gradient-subtle border border-[hsl(215_40%_20%/0.3)] hover:border-[hsl(215_50%_30%/0.5)] text-white"
                       onClick={() => upvoteMutation.mutate(product.id)}
                       disabled={upvoteMutation.isPending}
                       data-testid={`button-upvote-${product.id}`}
@@ -306,7 +306,7 @@ export default function Home() {
                 </p>
                 <Button 
                   size="lg" 
-                  className="bg-[hsl(215_60%_50%)] text-white hover:bg-[hsl(215_60%_45%)] rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10" 
+                  className="btn-gradient text-white rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10 border border-[hsl(215_50%_30%/0.4)]" 
                   data-testid="button-explore-leaderboard"
                   onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}
                 >
