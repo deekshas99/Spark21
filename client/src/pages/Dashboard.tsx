@@ -143,7 +143,7 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="h-screen overflow-hidden flex">
+    <div className="min-h-screen flex">
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-60 z-50 flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)] backdrop-blur-xl">
         <SidebarContent />
       </aside>
@@ -157,7 +157,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="flex-1 lg:ml-60 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 lg:ml-60 flex flex-col min-h-screen">
         <header className="sticky top-0 z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
