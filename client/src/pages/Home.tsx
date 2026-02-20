@@ -13,9 +13,9 @@ export default function Home() {
               <div className="w-8 h-8 bg-white flex items-center justify-center">
                 <Zap className="h-5 w-5 text-black" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-white uppercase">lightning.ai</span>
+              <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </div>
-            <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold uppercase tracking-widest text-white/50">
+            <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
               <a href="#product" className="hover:text-white transition-colors">Product</a>
               <a href="#workspace" className="hover:text-white transition-colors">Workspace</a>
               <a href="#community" className="hover:text-white transition-colors">Community</a>
@@ -37,20 +37,20 @@ export default function Home() {
           <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[84px] pb-[84px]">
             {/* Content */}
             <div className="w-full max-w-4xl flex flex-col items-center">
-              <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
+              <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5">
                 Matrix Stack v1.0
               </div>
-              <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 uppercase drop-shadow-2xl font-normal text-[82px] font-serif">
-                See Through <br /> The Matrix
+              <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal text-[82px] font-grotesk">
+                See through <br /> the matrix
               </h1>
               <p className="text-lg md:text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
                 Move through the chaos with the absolute zero-latency stack. Built for high-performance AI integration.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-none h-14 px-12 text-[12px] font-bold uppercase tracking-widest">
+                <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-none h-14 px-12 text-[12px] font-bold tracking-widest">
                   Initialize
                 </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-none h-14 px-12 text-[12px] font-bold uppercase tracking-widest">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-none h-14 px-12 text-[12px] font-bold tracking-widest">
                   Documentation
                 </Button>
               </div>
@@ -82,7 +82,7 @@ export default function Home() {
               ].map((stat, i) => (
                 <div key={i} className="space-y-6 group">
                   <div className="text-5xl lg:text-7xl font-bold tracking-tighter transition-transform group-hover:-translate-y-2 text-white">{stat.value}</div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/40">{stat.label}</div>
+                  <div className="text-[11px] font-bold tracking-[0.3em] text-white/40">{stat.label}</div>
                   <div className="w-16 h-px bg-white/20 group-hover:w-24 transition-all duration-300"></div>
                   <p className="text-sm text-white/60 leading-relaxed font-light max-w-xs">
                     {stat.desc}
@@ -100,7 +100,7 @@ export default function Home() {
                 {/* Decorative background element */}
                 <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/5 blur-3xl rounded-full"></div>
                 
-                <h2 className="text-5xl lg:text-8xl font-bold tracking-tighter mb-10 uppercase leading-none text-white relative z-10">
+                <h2 className="text-5xl lg:text-8xl font-bold tracking-tighter mb-10 tracking-tighter leading-none text-white relative z-10">
                   Join the <br className="hidden md:block" /> community
                 </h2>
                 <p className="text-xl text-white/40 mb-16 font-light max-w-xl mx-auto relative z-10">
@@ -120,7 +120,7 @@ export default function Home() {
             <Zap className="h-4 w-4 text-white" />
             <span className="text-sm font-bold tracking-widest text-white uppercase">lightning.ai</span>
           </div>
-          <div className="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-white/30">
+          <div className="flex gap-8 text-[10px] font-bold tracking-widest text-white/30">
             <a href="#" className="hover:text-white transition-colors">Terms</a>
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <a href="#" className="hover:text-white transition-colors">Contact</a>

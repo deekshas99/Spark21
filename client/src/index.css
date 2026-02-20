@@ -69,10 +69,12 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Inter', sans-serif;
   --font-serif: 'Source Serif 4', serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
 
   --font-family-sans: var(--font-sans);
   --font-family-display: var(--font-display);
   --font-family-serif: var(--font-serif);
+  --font-family-grotesk: var(--font-grotesk);
 }
 
 @layer base {
