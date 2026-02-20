@@ -89,12 +89,12 @@ export default function Dashboard() {
     <>
       <div className="p-6 pb-4 border-b border-[hsl(215_30%_12%)]">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer" data-testid="sidebar-logo">
             <div className="w-8 h-8 bg-[hsl(215_60%_50%)] flex items-center justify-center rounded-lg">
               <Zap className="h-5 w-5 text-white" />
             </div>
             <span className="font-bold text-lg tracking-tight text-white">lightning.ai</span>
-          </div>
+          </button>
           {onClose && (
             <button onClick={onClose} className="text-white/40 hover:text-white">
               <X className="h-5 w-5" />
