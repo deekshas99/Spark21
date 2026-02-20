@@ -30,35 +30,40 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* BASETEN INSPIRED LIGHT THEME */
+/* GRADIENT GUIDE INSPIRED THEME */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  /* Colors extracted from the "High Tide" gradient asset */
+  --bg-top: 222 47% 11%;     /* Deep Navy #0F172A */
+  --bg-middle: 30 20% 60%;   /* Dusty Rose/Tan transition */
+  --bg-bottom: 34 40% 75%;   /* Warm Sand/Beige #D6C2A1 */
 
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --background: 34 40% 75%;
+  --foreground: 222 47% 11%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
+  --card: 0 0% 100% / 0.1;
+  --card-foreground: 222 47% 11%;
 
-  --primary: 142.1 76.2% 36.3%; /* Baseten Green */
-  --primary-foreground: 355.7 100% 97.3%;
+  --popover: 34 40% 80%;
+  --popover-foreground: 222 47% 11%;
 
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
+  --primary: 222 47% 11%;    /* Navy for high contrast on sand */
+  --primary-foreground: 34 40% 95%;
 
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
+  --secondary: 30 20% 50%;
+  --secondary-foreground: 222 47% 11%;
 
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
+  --muted: 34 20% 70%;
+  --muted-foreground: 222 20% 30%;
+
+  --accent: 222 47% 11%;
+  --accent-foreground: 34 40% 75%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 142.1 76.2% 36.3%;
+  --border: 222 47% 11% / 0.1;
+  --input: 222 47% 11% / 0.1;
+  --ring: 222 47% 11%;
 
   --radius: 0rem;
   
@@ -74,7 +79,17 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
+    /* Main site gradient inspired by the image */
+    background: linear-gradient(to bottom, 
+      hsl(222 47% 11%) 0%, 
+      hsl(215 30% 25%) 20%, 
+      hsl(30 20% 60%) 50%, 
+      hsl(34 40% 75%) 80%,
+      hsl(34 40% 75%) 100%
+    );
+    background-attachment: fixed;
+    min-height: 100vh;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -84,7 +99,13 @@
 
 @layer utilities {
   .grid-bg {
-    background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
     background-size: 40px 40px;
+  }
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-md border border-white/10;
+  }
+  .glass-light {
+    @apply bg-white/20 backdrop-blur-md border border-black/5;
   }
 }
