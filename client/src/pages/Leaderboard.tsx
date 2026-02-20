@@ -53,23 +53,6 @@ export default function Leaderboard() {
               </div>
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </button>
-            <div className="hidden md:flex items-center gap-1 bg-[hsl(215_20%_8%)] rounded-full p-1 border border-[hsl(215_30%_15%)]">
-              {(["trending", "newest", "top"] as const).map((sort) => (
-                <button
-                  key={sort}
-                  onClick={() => setSortBy(sort)}
-                  className={`px-4 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all flex items-center gap-1.5 ${
-                    sortBy === sort ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]" : "text-white/50 hover:text-white"
-                  }`}
-                  data-testid={`sort-${sort}`}
-                >
-                  {sort === "trending" && <Flame className="h-3 w-3" />}
-                  {sort === "newest" && <Clock className="h-3 w-3" />}
-                  {sort === "top" && <Star className="h-3 w-3" />}
-                  {sort}
-                </button>
-              ))}
-            </div>
           </div>
           <div className="flex items-center gap-4">
             <Button
@@ -148,6 +131,24 @@ export default function Leaderboard() {
               />
             </div>
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              {(["trending", "newest", "top"] as const).map((sort) => (
+                <button
+                  key={sort}
+                  onClick={() => setSortBy(sort)}
+                  className={`px-4 py-2.5 rounded-xl text-[11px] font-bold tracking-widest uppercase whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                    sortBy === sort
+                      ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
+                      : "bg-[hsl(215_20%_8%)] text-white/40 hover:text-white border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_20%)]"
+                  }`}
+                  data-testid={`sort-${sort}`}
+                >
+                  {sort === "trending" && <Flame className="h-3 w-3" />}
+                  {sort === "newest" && <Clock className="h-3 w-3" />}
+                  {sort === "top" && <Star className="h-3 w-3" />}
+                  {sort}
+                </button>
+              ))}
+              <div className="w-px h-6 bg-[hsl(215_30%_15%)] mx-1"></div>
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -171,12 +172,6 @@ export default function Leaderboard() {
               <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-[hsl(215_30%_15%/0.6)] px-2 py-1 rounded-full">
                 {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
               </span>
-            </div>
-            <div className="md:hidden">
-              <button className="flex items-center gap-1.5 text-sm text-white/40 hover:text-white transition-colors">
-                <Filter className="h-4 w-4" />
-                <span className="text-[11px] font-bold tracking-widest uppercase">{sortBy}</span>
-              </button>
             </div>
           </div>
 
