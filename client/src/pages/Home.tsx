@@ -133,6 +133,69 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Workflows Preview */}
+        <section id="workflows" className="py-32 border-b border-dashed border-white/5">
+          <div className="container mx-auto px-6">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+              <div className="max-w-xl">
+                <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Workflows</h2>
+                <p className="text-xl text-white/40 font-light">Battle-tested blueprints for rapid AI development.</p>
+              </div>
+              <Button variant="outline" className="rounded-full border-white/10 hover:bg-white/5 px-8">Browse All Workflows</Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { 
+                  title: "RAG Pipeline Setup", 
+                  steps: 12, 
+                  time: "45m", 
+                  difficulty: "Intermediate",
+                  icon: <Zap className="h-5 w-5" />,
+                  tags: ["Vector DB", "LLM", "Python"]
+                },
+                { 
+                  title: "Lightning APK Deploy", 
+                  steps: 8, 
+                  time: "20m", 
+                  difficulty: "Beginner",
+                  icon: <Zap className="h-5 w-5" />,
+                  tags: ["Android", "Lightning", "Build"]
+                },
+                { 
+                  title: "Multi-Agent Orchestration", 
+                  steps: 24, 
+                  time: "2h", 
+                  difficulty: "Advanced",
+                  icon: <Zap className="h-5 w-5" />,
+                  tags: ["Agents", "Async", "Scale"]
+                }
+              ].map((workflow, i) => (
+                <div key={i} className="group p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                    {workflow.icon}
+                  </div>
+                  <div className="flex gap-2 mb-6">
+                    {workflow.tags.map((tag, j) => (
+                      <span key={j} className="text-[9px] font-bold tracking-widest uppercase px-2 py-1 bg-white/5 rounded-md text-white/40">{tag}</span>
+                    ))}
+                  </div>
+                  <h4 className="text-2xl font-bold mb-4 tracking-tight">{workflow.title}</h4>
+                  <div className="flex items-center gap-6 text-sm text-white/40 mb-8">
+                    <div className="flex items-center gap-2">
+                      <ChevronRight className="h-4 w-4" /> {workflow.steps} steps
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ChevronRight className="h-4 w-4" /> {workflow.time}
+                    </div>
+                  </div>
+                  <Button className="w-full rounded-xl bg-white/5 hover:bg-white/10 text-white border-none h-12">Start Workflow</Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Leaderboard Preview */}
         <section id="leaderboard" className="py-32 bg-white/[0.01]">
           <div className="container mx-auto px-6">
