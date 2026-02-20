@@ -30,40 +30,39 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* GRADIENT GUIDE INSPIRED THEME */
+/* DEEP NAVY & BLACK DOMINANT THEME */
 :root {
-  /* Colors extracted from the "High Tide" gradient asset */
-  --bg-top: 222 47% 11%;     /* Deep Navy #0F172A */
-  --bg-middle: 30 20% 60%;   /* Dusty Rose/Tan transition */
-  --bg-bottom: 34 40% 75%;   /* Warm Sand/Beige #D6C2A1 */
+  --bg-deep-black: 240 10% 2%;    /* Near black #050505 */
+  --bg-navy: 222 47% 6%;         /* Very deep navy #0A0F1E */
+  --bg-sand: 34 25% 45%;         /* Muted sand for subtle transition */
 
-  --background: 34 40% 75%;
-  --foreground: 222 47% 11%;
+  --background: 222 47% 6%;
+  --foreground: 210 40% 98%;
 
-  --card: 0 0% 100% / 0.1;
-  --card-foreground: 222 47% 11%;
+  --card: 0 0% 100% / 0.05;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 34 40% 80%;
-  --popover-foreground: 222 47% 11%;
+  --popover: 222 47% 10%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 222 47% 11%;    /* Navy for high contrast on sand */
-  --primary-foreground: 34 40% 95%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222 47% 6%;
 
-  --secondary: 30 20% 50%;
-  --secondary-foreground: 222 47% 11%;
+  --secondary: 215 20% 65%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 34 20% 70%;
-  --muted-foreground: 222 20% 30%;
+  --muted: 222 47% 15%;
+  --muted-foreground: 215 20% 65%;
 
-  --accent: 222 47% 11%;
-  --accent-foreground: 34 40% 75%;
+  --accent: 210 40% 98%;
+  --accent-foreground: 222 47% 6%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 222 47% 11% / 0.1;
-  --input: 222 47% 11% / 0.1;
-  --ring: 222 47% 11%;
+  --border: 210 40% 98% / 0.1;
+  --input: 210 40% 98% / 0.1;
+  --ring: 210 40% 98%;
 
   --radius: 0rem;
   
@@ -80,13 +79,13 @@
   }
   body {
     @apply font-sans antialiased text-foreground;
-    /* Main site gradient inspired by the image */
+    /* Adjusted gradient: More black/navy, very little sand at the very bottom */
     background: linear-gradient(to bottom, 
-      hsl(222 47% 11%) 0%, 
-      hsl(215 30% 25%) 20%, 
-      hsl(30 20% 60%) 50%, 
-      hsl(34 40% 75%) 80%,
-      hsl(34 40% 75%) 100%
+      hsl(240 10% 2%) 0%, 
+      hsl(222 47% 6%) 40%, 
+      hsl(222 47% 12%) 75%, 
+      hsl(34 25% 40%) 98%,
+      hsl(34 25% 45%) 100%
     );
     background-attachment: fixed;
     min-height: 100vh;
@@ -103,9 +102,9 @@
     background-size: 40px 40px;
   }
   .glass-dark {
-    @apply bg-black/20 backdrop-blur-md border border-white/10;
+    @apply bg-black/40 backdrop-blur-xl border border-white/5;
   }
   .glass-light {
-    @apply bg-white/20 backdrop-blur-md border border-black/5;
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
   }
 }
