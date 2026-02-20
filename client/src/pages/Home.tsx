@@ -47,11 +47,19 @@ export default function Home() {
                 The ultimate milestone-driven dashboard for AI builders. Get workflows, document guides, and Lightning APKs in one unified workspace.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-full h-14 px-12 text-[12px] font-bold tracking-widest">
-                  Initialize
-                </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest">
-                  Documentation
+                <div className="flex w-full sm:w-auto p-1 bg-white/5 rounded-full border border-white/10 backdrop-blur-md">
+                  <input 
+                    type="email" 
+                    placeholder="Enter your email" 
+                    className="bg-transparent border-none outline-none px-6 py-2 text-sm text-white placeholder:text-white/20 w-full sm:w-64"
+                    data-testid="input-waitlist-email"
+                  />
+                  <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap" data-testid="button-join-waitlist">
+                    Join Waitlist
+                  </Button>
+                </div>
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" data-testid="button-discover-demo">
+                  Discover Demo
                 </Button>
               </div>
             </div>
