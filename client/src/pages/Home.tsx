@@ -29,25 +29,25 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section - Centered on Horizon Glow */}
-      <section className="relative overflow-hidden min-h-screen flex items-center justify-center pt-20">
+      {/* Hero Section - Diagonal Mist Gradient Area */}
+      <section className="relative overflow-hidden min-h-screen flex items-center pt-20">
         <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
         
-        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center z-10 translate-y-12">
+        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center z-10">
           {/* Content */}
           <div className="w-full lg:w-1/2 pr-12 text-white">
             <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
-              Horizon Alpha
+              Matrix Stack
             </div>
             <h1 className="text-6xl lg:text-9xl font-bold tracking-tighter leading-[0.8] mb-8 uppercase drop-shadow-2xl">
-              Lightning <br /> is everything
+              See Through <br /> The Matrix
             </h1>
             <p className="text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
-              Experience the absolute zero-latency stack. Powered by the Lightning protocol.
+              Move through the chaos with the absolute zero-latency stack. Powered by the Lightning protocol.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-none h-14 px-10 text-[12px] font-bold uppercase tracking-widest">
-                Get Started
+                Initialize
               </Button>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function Home() {
           {/* Isometric Illustration Area */}
           <div className="w-full lg:w-1/2 relative mt-16 lg:mt-0 flex justify-center">
             <div className="relative w-full max-w-xl aspect-square flex items-center justify-center">
-                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_120px_rgba(255,255,255,0.2)] brightness-125" />
+                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
             </div>
           </div>
         </div>
