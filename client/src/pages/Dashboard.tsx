@@ -34,11 +34,10 @@ const workflows = [
 ];
 
 const sidebarLinks = [
-  { id: "home", label: "Home", icon: <HomeIcon className="h-4 w-4" />, prominent: false, isExternal: true },
-  { id: "overview", label: "Overview", icon: <Layers className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, prominent: false, isExternal: false },
+  { id: "home", label: "Home", icon: <HomeIcon className="h-4 w-4" />, isExternal: true },
+  { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, isExternal: false },
+  { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, isExternal: false },
+  { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, isExternal: false },
 ];
 
 export default function Dashboard() {
@@ -71,7 +70,7 @@ export default function Dashboard() {
     setSidebarOpen(false);
     if (link.id === "home") {
       navigate("/");
-    } else if (link.id === "overview" || link.id === "my-projects") {
+    } else if (link.id === "my-projects") {
       setActiveTab("overview");
     } else if (link.id === "workflows") {
       setActiveTab("workflows");
@@ -79,9 +78,9 @@ export default function Dashboard() {
   };
 
   const getActiveId = () => {
-    if (activeTab === "overview") return "overview";
+    if (activeTab === "overview") return "my-projects";
     if (activeTab === "workflows") return "workflows";
-    return "overview";
+    return "my-projects";
   };
 
   const SidebarContent = ({ onClose }: { onClose?: () => void }) => (
@@ -120,10 +119,10 @@ export default function Dashboard() {
             key={link.id}
             onClick={() => handleSidebarClick(link)}
             data-testid={`sidebar-${link.id}`}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all text-sm ${
               getActiveId() === link.id
-                ? "bg-[hsl(215_30%_15%)] text-white font-semibold text-sm"
-                : "text-white/40 hover:text-white hover:bg-[hsl(215_25%_12%)] text-sm"
+                ? "text-[hsl(215_70%_60%)] font-bold"
+                : "text-white/40 hover:text-white/60"
             }`}
           >
             <span>{link.icon}</span>
