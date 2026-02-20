@@ -38,7 +38,6 @@ const sidebarLinks = [
   { id: "overview", label: "Overview", icon: <Layers className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "community", label: "Community", icon: <Users className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, prominent: false, isExternal: false },
 ];
 
