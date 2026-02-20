@@ -108,7 +108,13 @@ export default function Home() {
                     {waitlistMutation.isPending ? "Joining..." : "Join Waitlist"}
                   </Button>
                 </div>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" data-testid="button-discover-demo">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="w-full sm:w-auto border-white/10 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" 
+                  data-testid="button-discover-demo"
+                  onClick={() => document.getElementById("workspace")?.scrollIntoView({ behavior: "smooth" })}
+                >
                   Discover Demo
                 </Button>
               </div>
