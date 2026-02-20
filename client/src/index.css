@@ -83,25 +83,27 @@
   }
   html {
     background: hsl(0 0% 2%);
-    overscroll-behavior: none;
     overflow-x: hidden;
-    overflow-y: auto;
-    height: auto;
+    overflow-y: scroll !important;
+    height: auto !important;
+    max-height: none !important;
   }
   body {
     @apply font-sans antialiased text-foreground;
     letter-spacing: -0.02em;
     background: hsl(0 0% 2%);
     min-height: 100vh;
-    height: auto;
-    overscroll-behavior: none;
+    height: auto !important;
+    max-height: none !important;
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: scroll !important;
+    position: relative !important;
   }
   #root {
     min-height: 100vh;
-    height: auto;
-    overflow-y: auto;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
   
   h1, h2, h3, h4, h5, h6 {
