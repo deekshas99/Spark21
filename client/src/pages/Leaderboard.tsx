@@ -75,6 +75,56 @@ export default function Leaderboard() {
       </nav>
 
       <main className="flex-grow">
+        <section className="container mx-auto px-6 pt-6 pb-2">
+          <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
+              <input
+                type="text"
+                placeholder="Search products, makers..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[hsl(215_20%_6%/0.5)] border border-[hsl(215_30%_15%)] rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[hsl(215_60%_50%/0.5)] transition-colors"
+                data-testid="input-search"
+              />
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              {(["trending", "newest", "top"] as const).map((sort) => (
+                <button
+                  key={sort}
+                  onClick={() => setSortBy(sort)}
+                  className={`px-4 py-2.5 rounded-xl text-[11px] font-bold tracking-widest uppercase whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                    sortBy === sort
+                      ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
+                      : "bg-[hsl(215_20%_8%)] text-white/40 hover:text-white border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_20%)]"
+                  }`}
+                  data-testid={`sort-${sort}`}
+                >
+                  {sort === "trending" && <Flame className="h-3 w-3" />}
+                  {sort === "newest" && <Clock className="h-3 w-3" />}
+                  {sort === "top" && <Star className="h-3 w-3" />}
+                  {sort}
+                </button>
+              ))}
+              <div className="w-px h-6 bg-[hsl(215_30%_15%)] mx-1"></div>
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2.5 rounded-xl text-[11px] font-bold tracking-widest uppercase whitespace-nowrap transition-all ${
+                    activeCategory === cat
+                      ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
+                      : "bg-[hsl(215_20%_8%)] text-white/40 hover:text-white border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_20%)]"
+                  }`}
+                  data-testid={`category-${cat.toLowerCase()}`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {featuredProduct && (
           <section className="container mx-auto px-6 pt-10 pb-4">
             <div className="rounded-2xl bg-white p-6 md:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.08),0_8px_30px_rgba(0,0,0,0.04)]">
@@ -139,57 +189,9 @@ export default function Leaderboard() {
         )}
 
         <section className="container mx-auto px-6 py-8">
-          <div className="flex flex-col md:flex-row gap-4 mb-8">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
-              <input
-                type="text"
-                placeholder="Search products, makers..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[hsl(215_20%_6%/0.5)] border border-[hsl(215_30%_15%)] rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[hsl(215_60%_50%/0.5)] transition-colors"
-                data-testid="input-search"
-              />
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {(["trending", "newest", "top"] as const).map((sort) => (
-                <button
-                  key={sort}
-                  onClick={() => setSortBy(sort)}
-                  className={`px-4 py-2.5 rounded-xl text-[11px] font-bold tracking-widest uppercase whitespace-nowrap transition-all flex items-center gap-1.5 ${
-                    sortBy === sort
-                      ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
-                      : "bg-[hsl(215_20%_8%)] text-white/40 hover:text-white border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_20%)]"
-                  }`}
-                  data-testid={`sort-${sort}`}
-                >
-                  {sort === "trending" && <Flame className="h-3 w-3" />}
-                  {sort === "newest" && <Clock className="h-3 w-3" />}
-                  {sort === "top" && <Star className="h-3 w-3" />}
-                  {sort}
-                </button>
-              ))}
-              <div className="w-px h-6 bg-[hsl(215_30%_15%)] mx-1"></div>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2.5 rounded-xl text-[11px] font-bold tracking-widest uppercase whitespace-nowrap transition-all ${
-                    activeCategory === cat
-                      ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
-                      : "bg-[hsl(215_20%_8%)] text-white/40 hover:text-white border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_20%)]"
-                  }`}
-                  data-testid={`category-${cat.toLowerCase()}`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-bold tracking-tight">Today's Products</h2>
+              <h2 className="text-2xl font-bold tracking-tight">All Products</h2>
               <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-[hsl(215_30%_15%/0.6)] px-2 py-1 rounded-full">
                 {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
               </span>
@@ -250,6 +252,75 @@ export default function Leaderboard() {
               </div>
               <h3 className="text-xl font-bold mb-2">No products found</h3>
               <p className="text-white/40 text-sm">Try a different search or category.</p>
+            </div>
+          )}
+        </section>
+
+        <section className="container mx-auto px-6 py-8">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <h2 className="text-2xl font-bold tracking-tight">Your Products</h2>
+              <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-[hsl(215_30%_15%/0.6)] px-2 py-1 rounded-full">
+                {products.filter(p => p.author === "@satoshi_dev").length} launched
+              </span>
+            </div>
+            <Button
+              className="btn-gradient text-white rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]"
+              data-testid="button-add-product"
+            >
+              + Add Product
+            </Button>
+          </div>
+
+          {products.filter(p => p.author === "@satoshi_dev").length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {products.filter(p => p.author === "@satoshi_dev").map((product) => (
+                <div
+                  key={product.id}
+                  className="p-5 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.4)] hover:bg-[hsl(215_25%_10%/0.5)] transition-all"
+                  data-testid={`your-product-${product.id}`}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[hsl(215_30%_15%/0.6)] flex items-center justify-center border border-[hsl(215_30%_18%)]">
+                      <Zap className="h-4 w-4 text-[hsl(215_60%_50%)]" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-bold text-sm truncate" data-testid={`your-product-name-${product.id}`}>{product.name}</h4>
+                      <span className="text-[9px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">{product.category}</span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="text-center p-2 rounded-xl bg-[hsl(215_20%_8%)] border border-[hsl(215_30%_15%)]">
+                      <div className="text-lg font-bold tracking-tighter">{product.upvotes.toLocaleString()}</div>
+                      <div className="text-[8px] text-white/30 uppercase tracking-widest">Upvotes</div>
+                    </div>
+                    <div className="text-center p-2 rounded-xl bg-[hsl(215_20%_8%)] border border-[hsl(215_30%_15%)]">
+                      <div className="text-lg font-bold tracking-tighter flex items-center justify-center gap-1">
+                        <Zap className="h-3 w-3 text-[hsl(215_70%_60%)]" />
+                        {(product.upvotes * 21).toLocaleString()}
+                      </div>
+                      <div className="text-[8px] text-white/30 uppercase tracking-widest">Sats Earned</div>
+                    </div>
+                    <div className="text-center p-2 rounded-xl bg-[hsl(215_20%_8%)] border border-[hsl(215_30%_15%)]">
+                      <div className="text-lg font-bold tracking-tighter text-green-400">
+                        #{products.sort((a, b) => b.upvotes - a.upvotes).findIndex(p => p.id === product.id) + 1}
+                      </div>
+                      <div className="text-[8px] text-white/30 uppercase tracking-widest">Rank</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 rounded-2xl border border-dashed border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.2)]">
+              <div className="w-14 h-14 rounded-2xl bg-[hsl(215_30%_15%/0.4)] flex items-center justify-center mx-auto mb-4">
+                <Zap className="h-6 w-6 text-white/20" />
+              </div>
+              <h3 className="text-lg font-bold mb-2">No products yet</h3>
+              <p className="text-white/40 text-sm mb-6">Launch your first AI product and start earning sats.</p>
+              <Button className="btn-gradient text-white rounded-xl h-10 px-6 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" data-testid="button-launch-first">
+                Launch Your First Product
+              </Button>
             </div>
           )}
         </section>
