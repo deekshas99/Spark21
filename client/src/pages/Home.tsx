@@ -34,7 +34,7 @@ export default function Home() {
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
           
-          <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[84px] pb-[84px]">
+          <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
             {/* Content */}
             <div className="w-full max-w-4xl flex flex-col items-center">
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5 rounded-full">
