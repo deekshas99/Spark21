@@ -30,10 +30,11 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* DIAGONAL MIST GRADIENT (Inspiration: Matrix/Chaos Image) */
+/* HORIZON GRADIENT THEME (Inspiration: Incense Image) */
 :root {
   --bg-black: 0 0% 0%;
-  --bg-mist: 200 15% 50%; /* Desaturated blue-gray mist */
+  --bg-glow: 190 20% 40%; 
+  --bg-mist: 190 15% 70%; 
 
   --background: 0 0% 0%;
   --foreground: 0 0% 100%;
@@ -47,7 +48,7 @@
   --primary: 0 0% 100%;
   --primary-foreground: 0 0% 0%;
 
-  --secondary: 200 10% 60%;
+  --secondary: 190 10% 60%;
   --secondary-foreground: 0 0% 100%;
 
   --muted: 0 0% 15%;
@@ -67,9 +68,11 @@
   
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Inter', sans-serif;
+  --font-serif: 'Source Serif 4', serif;
 
   --font-family-sans: var(--font-sans);
   --font-family-display: var(--font-display);
+  --font-family-serif: var(--font-serif);
 }
 
 @layer base {
@@ -78,7 +81,6 @@
   }
   body {
     @apply font-sans antialiased text-foreground;
-    /* Diagonal Gradient: Black top-right, misty blue bottom-left */
     background: linear-gradient(135deg, 
       hsl(0 0% 0%) 0%, 
       hsl(0 0% 0%) 30%, 
