@@ -4,7 +4,6 @@ import { ChevronRight, Zap } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import aiWorkspaceHero from "@/assets/images/ai-workspace-hero.png";
 import type { Product } from "@shared/schema";
 
 export default function Home() {
@@ -75,6 +74,11 @@ export default function Home() {
       <main className="flex-grow">
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
+          <div className="tech-bg-animation">
+            <div className="tech-grid-animated"></div>
+            <div className="tech-particles"></div>
+            <div className="tech-circuit"></div>
+          </div>
           
           <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
             <div className="w-full max-w-4xl flex flex-col items-center">
@@ -120,16 +124,6 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="w-full max-w-2xl relative flex justify-center">
-              <div className="relative w-full aspect-square flex items-center justify-center">
-                  <img src={aiWorkspaceHero} alt="AI Workspace Dashboard" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
-                  
-                  <div className="absolute top-0 right-0 p-4 border border-white/10 bg-black/40 backdrop-blur-md hidden md:block rounded-2xl">
-                    <div className="text-[10px] font-mono text-white/40 mb-1 tracking-widest uppercase">Status</div>
-                    <div className="text-[12px] font-mono text-white font-bold uppercase">System Optimal</div>
-                  </div>
-              </div>
-            </div>
           </div>
         </section>
 
