@@ -260,7 +260,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Launched Products</h2>
                 <p className="text-xl text-white/40 font-light">The community's top-ranked AI tools, powered by Lightning.</p>
               </div>
-              <Button className="rounded-full btn-gradient-subtle text-white px-8 border border-[hsl(215_40%_20%/0.5)]" data-testid="button-view-all-products" onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}>View All Products</Button>
+              <Button className="rounded-full btn-gradient-subtle text-white px-8 border border-[hsl(215_40%_20%/0.5)]" data-testid="button-view-all-products" onClick={() => navigate("/leaderboard")}>View All Products</Button>
             </div>
             
             <div className="space-y-4">
@@ -311,7 +311,7 @@ export default function Home() {
                   size="lg" 
                   className="btn-gradient text-white rounded-full h-16 px-16 text-[12px] font-bold tracking-widest relative z-10 border border-[hsl(215_50%_30%/0.4)]" 
                   data-testid="button-explore-leaderboard"
-                  onClick={() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() => navigate("/leaderboard")}
                 >
                   Explore Leaderboard
                 </Button>

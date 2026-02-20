@@ -38,7 +38,7 @@ const sidebarLinks = [
   { id: "overview", label: "Overview", icon: <Layers className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "leaderboard", label: "Leaderboard", icon: <Trophy className="h-4 w-4" />, prominent: true, isExternal: false },
+  { id: "leaderboard", label: "Leaderboard", icon: <Trophy className="h-4 w-4" />, prominent: true, isExternal: true },
   { id: "community", label: "Community", icon: <Users className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, prominent: false, isExternal: false },
 ];
@@ -46,7 +46,7 @@ const sidebarLinks = [
 export default function Dashboard() {
   const [, navigate] = useLocation();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState<"overview" | "workflows" | "leaderboard">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "workflows">("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { data: products = [] } = useQuery<Product[]>({
@@ -73,19 +73,18 @@ export default function Dashboard() {
     setSidebarOpen(false);
     if (link.id === "home") {
       navigate("/");
+    } else if (link.id === "leaderboard") {
+      navigate("/leaderboard");
     } else if (link.id === "overview" || link.id === "my-projects") {
       setActiveTab("overview");
     } else if (link.id === "workflows") {
       setActiveTab("workflows");
-    } else if (link.id === "leaderboard") {
-      setActiveTab("leaderboard");
     }
   };
 
   const getActiveId = () => {
     if (activeTab === "overview") return "overview";
     if (activeTab === "workflows") return "workflows";
-    if (activeTab === "leaderboard") return "leaderboard";
     return "overview";
   };
 
@@ -352,56 +351,6 @@ export default function Dashboard() {
             </div>
           )}
 
-          {activeTab === "leaderboard" && (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-3xl font-bold tracking-tight mb-1">Community Leaderboard</h2>
-                  <p className="text-sm text-white/40">Top-ranked AI tools built by the community.</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-[hsl(215_60%_50%/0.5)]" />
-                  <span className="text-sm text-white/40">{products.length} products</span>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {products.map((product, i) => (
-                  <div key={product.id} className="group flex items-center justify-between p-5 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] hover:bg-[hsl(215_25%_10%/0.5)] transition-all" data-testid={`leaderboard-product-${product.id}`}>
-                    <div className="flex items-center gap-5">
-                      <div className={`text-2xl font-bold w-8 text-center ${
-                        i === 0 ? "text-[hsl(215_70%_60%)]" : i === 1 ? "text-[hsl(215_50%_45%)]" : i === 2 ? "text-[hsl(215_40%_35%)]" : "text-white/15"
-                      }`}>{i + 1}</div>
-                      <div className="w-10 h-10 rounded-xl bg-[hsl(215_30%_15%/0.6)] flex items-center justify-center">
-                        <TrendingUp className="h-4 w-4 text-[hsl(215_60%_50%/0.5)]" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-base" data-testid={`leaderboard-name-${product.id}`}>{product.name}</h4>
-                        <p className="text-xs text-white/40">{product.category} · {product.author}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-5">
-                      <div className="text-right">
-                        <div className="text-lg font-bold tracking-tighter flex items-center gap-1" data-testid={`leaderboard-upvotes-${product.id}`}>
-                          <Zap className="h-3 w-3 text-[hsl(215_70%_60%)]" />
-                          {product.upvotes.toLocaleString()}
-                        </div>
-                        <div className="text-[9px] text-white/30 uppercase tracking-widest">Sats Voted</div>
-                      </div>
-                      <Button
-                        variant="secondary"
-                        className="rounded-full h-10 w-10 p-0 flex flex-col items-center justify-center btn-gradient-subtle border border-[hsl(215_40%_20%/0.3)] hover:border-[hsl(215_50%_30%/0.5)] text-white"
-                        onClick={() => upvoteMutation.mutate(product.id)}
-                        disabled={upvoteMutation.isPending}
-                        data-testid={`leaderboard-upvote-${product.id}`}
-                      >
-                        <ChevronRight className="h-4 w-4 rotate-[-90deg]" />
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </main>
 
         <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-auto">
