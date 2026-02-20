@@ -28,7 +28,6 @@ export default function Home() {
           </div>
         </div>
       </nav>
-
       {/* Main Content */}
       <main className="flex-grow">
         {/* Hero Section */}
@@ -41,7 +40,7 @@ export default function Home() {
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-white/5 rounded-full">
                 Matrix Stack v1.0
               </div>
-              <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal text-[82px] font-grotesk">
+              <h1 className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal font-grotesk text-[92px]">
                 Build. Launch. <br /> Earn in Sats.
               </h1>
               <p className="text-lg md:text-xl max-w-xl mb-12 leading-relaxed font-light text-[#fffffff7]">
@@ -257,7 +256,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
       {/* Footer */}
       <footer className="border-t border-dashed border-white/5 py-12 bg-black/20">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
