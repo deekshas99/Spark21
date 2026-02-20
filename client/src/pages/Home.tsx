@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Zap } from "lucide-react";
-import heroIsometric from "@/assets/images/hero-isometric.png";
+import aiWorkspaceHero from "@/assets/images/ai-workspace-hero.png";
 
 export default function Home() {
   return (
@@ -60,7 +60,7 @@ export default function Home() {
             {/* Illustration Area */}
             <div className="w-full max-w-2xl relative flex justify-center">
               <div className="relative w-full aspect-square flex items-center justify-center">
-                  <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
+                  <img src={aiWorkspaceHero} alt="AI Workspace Dashboard" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
                   
                   {/* Floating Elements */}
                   <div className="absolute top-0 right-0 p-4 border border-white/10 bg-black/40 backdrop-blur-md hidden md:block rounded-2xl">
