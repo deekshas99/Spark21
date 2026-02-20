@@ -38,7 +38,6 @@ const sidebarLinks = [
   { id: "overview", label: "Overview", icon: <Layers className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, prominent: false, isExternal: false },
-  { id: "leaderboard", label: "Leaderboard", icon: <Trophy className="h-4 w-4" />, prominent: true, isExternal: true },
   { id: "community", label: "Community", icon: <Users className="h-4 w-4" />, prominent: false, isExternal: false },
   { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, prominent: false, isExternal: false },
 ];
@@ -73,8 +72,6 @@ export default function Dashboard() {
     setSidebarOpen(false);
     if (link.id === "home") {
       navigate("/");
-    } else if (link.id === "leaderboard") {
-      navigate("/leaderboard");
     } else if (link.id === "overview" || link.id === "my-projects") {
       setActiveTab("overview");
     } else if (link.id === "workflows") {
@@ -106,27 +103,32 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+      <div className="px-4 pt-4 pb-2">
+        <button
+          onClick={() => { setSidebarOpen(false); navigate("/leaderboard"); }}
+          data-testid="sidebar-leaderboard"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left btn-gradient text-white border border-[hsl(215_50%_30%/0.4)] font-bold text-sm tracking-wide"
+        >
+          <Trophy className="h-4 w-4" />
+          <span>Leaderboard</span>
+          <span className="ml-auto text-[8px] font-bold tracking-widest uppercase bg-white/15 text-white px-1.5 py-0.5 rounded">HOT</span>
+        </button>
+      </div>
+
+      <nav className="flex-1 p-4 pt-2 space-y-1 overflow-y-auto">
         {sidebarLinks.map((link) => (
           <button
             key={link.id}
             onClick={() => handleSidebarClick(link)}
             data-testid={`sidebar-${link.id}`}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${
-              link.prominent
-                ? getActiveId() === link.id
-                  ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.4)] font-bold text-sm tracking-wide"
-                  : "btn-gradient-subtle text-white border border-[hsl(215_40%_20%/0.4)] font-bold text-sm tracking-wide hover:border-[hsl(215_50%_30%/0.5)]"
-                : getActiveId() === link.id
-                  ? "bg-[hsl(215_30%_15%)] text-white font-semibold text-sm"
-                  : "text-white/40 hover:text-white hover:bg-[hsl(215_25%_12%)] text-sm"
+              getActiveId() === link.id
+                ? "bg-[hsl(215_30%_15%)] text-white font-semibold text-sm"
+                : "text-white/40 hover:text-white hover:bg-[hsl(215_25%_12%)] text-sm"
             }`}
           >
-            <span className={link.prominent && getActiveId() !== link.id ? "text-[hsl(215_70%_60%)]" : ""}>{link.icon}</span>
+            <span>{link.icon}</span>
             <span>{link.label}</span>
-            {link.prominent && (
-              <span className="ml-auto text-[8px] font-bold tracking-widest uppercase bg-[hsl(215_60%_50%/0.2)] text-[hsl(215_70%_60%)] px-1.5 py-0.5 rounded">HOT</span>
-            )}
           </button>
         ))}
       </nav>
