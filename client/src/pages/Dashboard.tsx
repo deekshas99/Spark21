@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -62,6 +62,10 @@ export default function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
     },
   });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const totalProgress = Math.round(milestones.reduce((sum, m) => sum + m.progress, 0) / milestones.length);
 
@@ -135,7 +139,7 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="min-h-screen flex">
+    <div className="h-screen overflow-hidden flex">
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-60 z-50 flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)] backdrop-blur-xl">
         <SidebarContent />
       </aside>
@@ -149,7 +153,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="flex-1 lg:ml-60 flex flex-col">
+      <div className="flex-1 lg:ml-60 flex flex-col h-screen overflow-y-auto">
         <header className="sticky top-0 z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
