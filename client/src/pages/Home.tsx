@@ -29,46 +29,33 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section - Deep Black/Navy focus */}
-      <section className="relative overflow-hidden border-b border-dashed border-white/5">
+      {/* Hero Section - Centered on Horizon Glow */}
+      <section className="relative overflow-hidden min-h-screen flex items-center justify-center">
         <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
         
-        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center min-h-[90vh]">
+        <div className="container mx-auto px-6 py-32 flex flex-col lg:flex-row items-center z-10">
           {/* Content */}
-          <div className="w-full lg:w-1/2 pr-12 z-10 text-white">
-            <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.3em] mb-8 bg-white/5">
-              Available Now
+          <div className="w-full lg:w-1/2 pr-12 text-white">
+            <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
+              Horizon Alpha
             </div>
-            <h1 className="text-6xl lg:text-9xl font-bold tracking-tighter leading-[0.85] mb-8 uppercase">
+            <h1 className="text-6xl lg:text-9xl font-bold tracking-tighter leading-[0.8] mb-8 uppercase drop-shadow-2xl">
               Lightning <br /> is everything
             </h1>
-            <p className="text-xl text-white/60 max-w-xl mb-12 leading-relaxed font-light">
-              The fastest AI workflows, cross-chain high availability, and seamless developer experiences. Powered by the Lightning stack.
+            <p className="text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
+              Experience the absolute zero-latency stack. Powered by the Lightning protocol.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-none h-14 px-10 text-[12px] font-bold uppercase tracking-widest flex items-center gap-2">
-                Get Started <ChevronRight className="h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 rounded-none h-14 px-10 text-[12px] font-bold uppercase tracking-widest flex items-center gap-2">
-                Talk to an engineer <ChevronRight className="h-4 w-4" />
+              <Button size="lg" className="bg-white text-black hover:bg-white/90 rounded-none h-14 px-10 text-[12px] font-bold uppercase tracking-widest">
+                Get Started
               </Button>
             </div>
           </div>
 
           {/* Isometric Illustration Area */}
           <div className="w-full lg:w-1/2 relative mt-16 lg:mt-0 flex justify-center">
-            <div className="relative w-full max-w-xl aspect-square">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_50px_rgba(255,255,255,0.1)] brightness-125" />
-              </div>
-              
-              {/* Floating Labels */}
-              <div className="absolute top-1/4 right-10 bg-white/5 backdrop-blur-2xl border border-white/10 text-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em]">
-                LIGHTNING INFRA
-              </div>
-              <div className="absolute bottom-1/3 left-10 bg-black/40 backdrop-blur-2xl border border-white/5 text-white/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em]">
-                YOUR MODELS
-              </div>
+            <div className="relative w-full max-w-xl aspect-square flex items-center justify-center">
+                <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_100px_rgba(255,255,255,0.15)] brightness-125" />
             </div>
           </div>
         </div>
