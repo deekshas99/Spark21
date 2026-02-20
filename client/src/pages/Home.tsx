@@ -185,31 +185,6 @@ const NeuroBackground = () => {
   );
 };
 
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      init();
-    };
-
-    window.addEventListener("resize", handleResize);
-    init();
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none opacity-40"
-      style={{ mixBlendMode: 'screen' }}
-    />
-  );
-};
-
 export default function Home() {
   return (
     <div className="min-h-screen selection:bg-primary selection:text-primary-foreground flex flex-col">
