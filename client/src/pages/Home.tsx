@@ -277,7 +277,7 @@ export default function Home() {
                     </div>
                     <Button 
                       variant="secondary" 
-                      className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center btn-gradient-subtle border border-[hsl(215_40%_20%/0.3)] hover:border-[hsl(215_50%_30%/0.5)] text-white"
+                      className="rounded-full h-12 w-12 p-0 flex flex-col items-center justify-center bg-white text-black hover:bg-white/90"
                       onClick={() => upvoteMutation.mutate(product.id)}
                       disabled={upvoteMutation.isPending}
                       data-testid={`button-upvote-${product.id}`}
