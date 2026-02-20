@@ -35,19 +35,19 @@ export default function Home() {
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-dashed border-white/5">
           <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-white"></div>
           
-          <div className="container mx-auto px-6 py-24 flex flex-col lg:flex-row items-center z-10">
+          <div className="container mx-auto px-6 py-24 flex flex-col items-center text-center z-10">
             {/* Content */}
-            <div className="w-full lg:w-1/2 lg:pr-12 text-center lg:text-left">
+            <div className="w-full max-w-4xl flex flex-col items-center">
               <div className="inline-block border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.4em] mb-8 bg-white/5">
                 Matrix Stack v1.0
               </div>
               <h1 className="text-5xl md:text-7xl lg:text-9xl font-bold tracking-tighter leading-[0.85] mb-8 uppercase drop-shadow-2xl">
                 See Through <br /> The Matrix
               </h1>
-              <p className="text-lg md:text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light mx-auto lg:mx-0">
+              <p className="text-lg md:text-xl text-white/50 max-w-xl mb-12 leading-relaxed font-light">
                 Move through the chaos with the absolute zero-latency stack. Built for high-performance AI integration.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                 <Button size="lg" className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-none h-14 px-12 text-[12px] font-bold uppercase tracking-widest">
                   Initialize
                 </Button>
@@ -58,8 +58,8 @@ export default function Home() {
             </div>
 
             {/* Illustration Area */}
-            <div className="w-full lg:w-1/2 relative mt-16 lg:mt-0 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-lg aspect-square flex items-center justify-center">
+            <div className="w-full max-w-2xl relative flex justify-center">
+              <div className="relative w-full aspect-square flex items-center justify-center">
                   <img src={heroIsometric} alt="AI Infrastructure" className="w-full h-auto drop-shadow-[0_0_150px_rgba(255,255,255,0.1)] brightness-110" />
                   
                   {/* Floating Elements for visual complexity */}
