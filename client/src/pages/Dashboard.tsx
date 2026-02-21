@@ -172,7 +172,12 @@ export default function Dashboard() {
                 </div>
                 <span className="font-bold text-base tracking-tight text-white">Demo Dashboard</span>
               </div>
-              <span className="hidden lg:block text-sm font-bold tracking-tight text-white">Demo Dashboard</span>
+              <div className="hidden lg:flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[hsl(215_60%_50%)] to-[hsl(260_50%_50%)] flex items-center justify-center">
+                  <Users className="h-4 w-4 text-white" />
+                </div>
+                <span className="text-sm font-bold tracking-tight text-white">Demo User</span>
+              </div>
             </div>
             <Button
               className="btn-gradient text-white rounded-full h-10 px-6 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]"
