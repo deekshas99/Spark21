@@ -42,7 +42,7 @@ const sidebarLinks = [
 
 const myProjects = [
   { name: "Lightning Tip Bot", description: "Telegram bot for sending Lightning tips", status: "active" as const, progress: 45, satsEarned: 6800, phase: "Phase 2" },
-  { name: "AI Image Classifier", description: "Custom image classification model with fine-tuning", status: "completed" as const, progress: 100, satsEarned: 24500, phase: "Complete" },
+  { name: "AI Image Classifier", description: "Custom image classification model with fine-tuning", status: "completed" as const, progress: 100, satsEarned: 24500, phase: "" },
   { name: "LN Payment Gateway", description: "Lightning Network payment integration API", status: "paused" as const, progress: 38, satsEarned: 4100, phase: "Phase 2" },
 ];
 
