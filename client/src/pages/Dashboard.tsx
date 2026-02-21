@@ -141,7 +141,14 @@ export default function Dashboard() {
 
   return (
     <div>
-      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-60 z-50 flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)] backdrop-blur-xl">
+      <div className="fixed top-0 left-0 right-0 z-[60] w-full bg-[hsl(215_20%_14%)] border-b border-[hsl(215_30%_18%)] px-6 py-2.5 flex items-center gap-3" data-testid="banner-demo">
+        <div className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
+          <Zap className="h-3 w-3 text-white/40" />
+        </div>
+        <span className="text-[12px] text-white/50 tracking-wide">Explore the Lightning AI Demo.</span>
+        <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-join-waitlist-banner">Join waitlist</button>
+      </div>
+      <aside className="hidden lg:flex fixed left-0 top-[41px] bottom-0 w-60 z-50 flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)] backdrop-blur-xl">
         <SidebarContent />
       </aside>
       {sidebarOpen && (
@@ -152,15 +159,8 @@ export default function Dashboard() {
           </aside>
         </div>
       )}
-      <div className="lg:ml-60 flex flex-col min-h-screen">
-        <div className="w-full bg-[hsl(215_20%_14%)] border-b border-[hsl(215_30%_18%)] px-6 py-2.5 flex items-center gap-3" data-testid="banner-demo">
-          <div className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
-            <Zap className="h-3 w-3 text-white/40" />
-          </div>
-          <span className="text-[12px] text-white/50 tracking-wide">Explore the Lightning AI Demo.</span>
-          <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-join-waitlist-banner">Join waitlist</button>
-        </div>
-        <header className="sticky top-0 z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
+      <div className="lg:ml-60 flex flex-col min-h-screen pt-[41px]">
+        <header className="sticky top-[41px] z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button className="lg:hidden text-white/60 hover:text-white" onClick={() => setSidebarOpen(true)} data-testid="button-menu">
