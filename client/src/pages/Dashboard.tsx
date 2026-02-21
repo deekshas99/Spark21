@@ -41,11 +41,8 @@ const sidebarLinks = [
 ];
 
 const myProjects = [
-  { name: "RAG Knowledge Base", description: "AI-powered document search and retrieval system", status: "active" as const, progress: 72, satsEarned: 12400, phase: "Phase 3" },
   { name: "Lightning Tip Bot", description: "Telegram bot for sending Lightning tips", status: "active" as const, progress: 45, satsEarned: 6800, phase: "Phase 2" },
   { name: "AI Image Classifier", description: "Custom image classification model with fine-tuning", status: "completed" as const, progress: 100, satsEarned: 24500, phase: "Complete" },
-  { name: "Multi-Agent Chat", description: "Orchestrated multi-agent conversation system", status: "active" as const, progress: 25, satsEarned: 3200, phase: "Phase 1" },
-  { name: "Sentiment Analyzer", description: "Real-time social media sentiment analysis tool", status: "completed" as const, progress: 100, satsEarned: 18900, phase: "Complete" },
   { name: "LN Payment Gateway", description: "Lightning Network payment integration API", status: "paused" as const, progress: 38, satsEarned: 4100, phase: "Phase 2" },
 ];
 
