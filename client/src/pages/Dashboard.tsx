@@ -27,10 +27,11 @@ const recentActivity = [
 ];
 
 const workflows = [
-  { title: "RAG Pipeline Setup", progress: 100, steps: 12, completed: 12, category: "LLM" },
-  { title: "Lightning APK Deploy", progress: 62, steps: 8, completed: 5, category: "Lightning" },
-  { title: "Multi-Agent Orchestration", progress: 25, steps: 24, completed: 6, category: "Agents" },
-  { title: "Fine-Tuning Pipeline", progress: 0, steps: 16, completed: 0, category: "ML" },
+  { title: "From Idea to MVP in 7 Days", progress: 100, steps: 8, completed: 8, category: "Beginner", description: "Step-by-step guide to shipping your first AI product from scratch." },
+  { title: "Integrating Lightning Payments", progress: 62, steps: 6, completed: 4, category: "Lightning", description: "Learn how to accept sats in your app using the Lightning Network." },
+  { title: "Building & Deploying AI Agents", progress: 25, steps: 10, completed: 3, category: "Agents", description: "Crash course on creating autonomous AI agents that solve real problems." },
+  { title: "Monetizing Your AI Tool", progress: 0, steps: 5, completed: 0, category: "Growth", description: "Strategies to go from side project to revenue-generating product." },
+  { title: "Prompt Engineering Masterclass", progress: 0, steps: 7, completed: 0, category: "LLM", description: "Craft high-quality prompts that unlock the full potential of LLMs." },
 ];
 
 const sidebarLinks = [
@@ -385,7 +386,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-3xl font-bold tracking-tight mb-1">Workflows</h2>
-                  <p className="text-sm text-white/40">Track and manage your AI development blueprints.</p>
+                  <p className="text-sm text-white/40">Guides and crash courses to take your product from 0 to 1.</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -399,7 +400,7 @@ export default function Dashboard() {
                   />
                 </div>
                 <div className="flex items-center gap-1">
-                  {["All", "Completed", "In Progress", "Not Started"].map((filter) => (
+                  {["All", "Beginner", "Lightning", "Agents", "LLM", "Growth"].map((filter) => (
                     <button
                       key={filter}
                       className="px-3 py-2 rounded-lg text-[11px] font-bold tracking-widest uppercase text-white/40 hover:text-white/60 hover:bg-white/5 transition-colors whitespace-nowrap"
@@ -424,7 +425,8 @@ export default function Dashboard() {
                       )}
                     </div>
                     <h4 className="text-xl font-bold tracking-tight mb-2">{wf.title}</h4>
-                    <div className="text-sm text-white/40 mb-4">{wf.completed} of {wf.steps} steps completed</div>
+                    <p className="text-xs text-white/35 mb-3">{wf.description}</p>
+                    <div className="text-sm text-white/40 mb-4">{wf.completed} of {wf.steps} lessons completed</div>
                     <div className="w-full h-2 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-4">
                       <div
                         className={`h-full rounded-full transition-all ${
