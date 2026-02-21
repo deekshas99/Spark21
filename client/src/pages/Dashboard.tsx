@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import {
-  Zap, ArrowLeft, TrendingUp, Target, Clock, FileText,
+  Zap, ArrowLeft, TrendingUp, Target, Clock, FileText, Search,
   ChevronRight, Trophy, Users, Activity, BarChart3, Layers,
   CheckCircle2, Circle, ArrowUpRight, Home as HomeIcon,
   FolderOpen, BookOpen, Menu, X
@@ -306,17 +306,30 @@ export default function Dashboard() {
                   <h2 className="text-3xl font-bold tracking-tight mb-1">My Projects</h2>
                   <p className="text-sm text-white/40">Your ongoing and completed builds.</p>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2 text-sm text-white/40">
-                    <span className="text-white font-bold">{myProjects.filter(p => p.status === "active").length}</span> active
-                    <span className="mx-1">·</span>
-                    <span className="text-white font-bold">{myProjects.filter(p => p.status === "completed").length}</span> completed
-                    <span className="mx-1">·</span>
-                    <span className="text-white/40 font-bold">{myProjects.filter(p => p.status === "paused").length}</span> paused
-                  </div>
-                  <Button className="btn-gradient text-white rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" data-testid="button-start-new-project">
-                    + Start New Project
-                  </Button>
+                <Button className="btn-gradient text-white rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" data-testid="button-start-new-project">
+                  + Start New Project
+                </Button>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30" />
+                  <input
+                    type="text"
+                    placeholder="Search projects..."
+                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-[hsl(215_30%_15%)] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/20 transition-colors"
+                    data-testid="input-search-projects"
+                  />
+                </div>
+                <div className="flex items-center gap-1">
+                  {["All", "Active", "Completed", "Paused"].map((filter) => (
+                    <button
+                      key={filter}
+                      className="px-3 py-2 rounded-lg text-[11px] font-bold tracking-widest uppercase text-white/40 hover:text-white/60 hover:bg-white/5 transition-colors"
+                      data-testid={`filter-${filter.toLowerCase()}`}
+                    >
+                      {filter}
+                    </button>
+                  ))}
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
