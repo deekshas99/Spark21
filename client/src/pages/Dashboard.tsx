@@ -424,15 +424,16 @@ export default function Dashboard() {
 
         </main>
 
-        <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-8">
-          <div className="px-6 lg:px-8 flex items-center justify-between">
-            <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Demo Mode · Data resets periodically</div>
-            <Button variant="ghost" className="text-[10px] font-bold tracking-widest text-white/30 hover:text-[hsl(215_70%_60%)] rounded-full" onClick={() => navigate("/")} data-testid="button-footer-home">
-              Back to Home
-            </Button>
-          </div>
-        </footer>
       </div>
+
+      <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-8">
+        <div className="px-6 lg:px-8 flex items-center justify-between">
+          <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Demo Mode · Data resets periodically</div>
+          <Button variant="ghost" className="text-[10px] font-bold tracking-widest text-white/30 hover:text-[hsl(215_70%_60%)] rounded-full" onClick={() => navigate("/")} data-testid="button-footer-home">
+            Back to Home
+          </Button>
+        </div>
+      </footer>
     </div>
   );
 }
