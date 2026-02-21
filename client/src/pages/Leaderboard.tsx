@@ -44,6 +44,13 @@ export default function Leaderboard() {
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-accent selection:text-accent-foreground">
+      <div className="w-full bg-[hsl(215_20%_14%)] border-b border-[hsl(215_30%_18%)] px-6 py-2.5 flex items-center gap-3" data-testid="banner-demo">
+        <div className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
+          <Zap className="h-3 w-3 text-white/40" />
+        </div>
+        <span className="text-[12px] text-white/50 tracking-wide">Explore the Lightning AI Demo.</span>
+        <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-customize-experience">Customize your experience</button>
+      </div>
       <nav className="border-b border-[hsl(215_30%_15%)] sticky top-0 z-50 bg-black/60 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-8">
