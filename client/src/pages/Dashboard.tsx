@@ -355,10 +355,6 @@ export default function Dashboard() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-white/30">{project.progress}% complete</span>
-                      <div className="flex items-center gap-1 text-white/50">
-                        <Zap className="h-3 w-3" />
-                        <span className="text-xs font-bold">{project.satsEarned.toLocaleString()}</span>
-                      </div>
                     </div>
                   </div>
                 ))}
