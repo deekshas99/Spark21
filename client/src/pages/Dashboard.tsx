@@ -154,7 +154,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="lg:ml-60">
+      <div className="lg:ml-60 flex flex-col min-h-screen">
         <header className="sticky top-0 z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -179,7 +179,7 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <main className="flex-grow px-6 lg:px-8 py-8">
+        <main className="flex-1 px-6 lg:px-8 py-8">
           {activeTab === "dashboard" && (
             <div className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -424,7 +424,7 @@ export default function Dashboard() {
 
         </main>
 
-        <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-8">
+        <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-auto">
           <div className="px-6 lg:px-8 flex items-center justify-between">
             <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Demo Mode · Data resets periodically</div>
             <Button variant="ghost" className="text-[10px] font-bold tracking-widest text-white/30 hover:text-[hsl(215_70%_60%)] rounded-full" onClick={() => navigate("/")} data-testid="button-footer-home">
