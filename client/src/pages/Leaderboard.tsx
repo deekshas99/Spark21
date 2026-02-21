@@ -49,7 +49,7 @@ export default function Leaderboard() {
           <Zap className="h-3 w-3 text-white/40" />
         </div>
         <span className="text-[12px] text-white/50 tracking-wide">Explore the Lightning AI Demo.</span>
-        <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-customize-experience">Customize your experience</button>
+        <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-join-waitlist-banner">Join waitlist</button>
       </div>
       <nav className="border-b border-[hsl(215_30%_15%)] sticky top-0 z-50 bg-black/60 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
