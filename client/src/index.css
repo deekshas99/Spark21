@@ -84,9 +84,13 @@
   html {
     background: hsl(0 0% 2%);
     overflow-x: hidden;
-    overflow-y: scroll !important;
+    overflow-y: auto !important;
     height: auto !important;
     max-height: none !important;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply font-sans antialiased text-foreground;
@@ -96,8 +100,12 @@
     height: auto !important;
     max-height: none !important;
     overflow-x: hidden;
-    overflow-y: scroll !important;
+    overflow-y: auto !important;
     position: relative !important;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
   }
   #root {
     min-height: 100vh;
