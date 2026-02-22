@@ -115,8 +115,7 @@ export default function Home() {
 
   const waitlistMutation = useMutation({
     mutationFn: async (data: { email: string; question1?: string; question2?: string; question3?: string }) => {
-      const res = await apiRequest("POST", "/api/waitlist", data);
-      return res.json();
+      return apiRequest("POST", "/api/waitlist", data);
     },
     onSuccess: (_, variables) => {
       if (!variables.question1 && !variables.question2 && !variables.question3) {
@@ -158,7 +157,13 @@ export default function Home() {
   });
 
   const handleEmailSubmit = () => {
-    if (!email.trim()) return;
+    console.log("EMAIL STATE:", email);
+  
+    if (!email.trim()) {
+      console.log("Email empty, not submitting");
+      return;
+    }
+  
     waitlistMutation.mutate({ email });
   };
 
@@ -395,9 +400,21 @@ export default function Home() {
             </div>
             <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
               {[
-                { label: "Workspace", href: "#workspace" },
-                { label: "Leaderboard", action: () => navigate("/leaderboard") },
                 { label: "Blog", action: () => navigate("/blog") },
+                { label: "Leaderboard", action: () => navigate("/leaderboard") },
+                { label: "Waitlist", action: () => {
+                  const element = document.getElementById("waitlist-input");
+                  const input = document.querySelector('[data-testid="input-waitlist-email"]') as HTMLInputElement;
+                  if (element) {
+                    const yOffset = -100; // Account for fixed navbar
+                    const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    setTimeout(() => {
+                      input?.focus();
+                    }, 500);
+                  }
+                }},
+                { label: "Workspace", href: "#workspace" },
               ].map((item) => (
                 <motion.a
                   key={item.label}
@@ -420,7 +437,7 @@ export default function Home() {
         </div>
       </nav>
       <main className="flex-grow">
-        <section className="relative overflow-hidden min-h-[90vh] flex items-center">
+        <section id="waitlist" className="relative overflow-hidden min-h-[90vh] flex items-center">
           <video src={heroVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-30" />
           <div className="absolute inset-0 bg-black/50 pointer-events-none" />
           <div className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
@@ -453,6 +470,7 @@ export default function Home() {
                 The ultimate milestone-driven dashboard for AI builders. Get workflows, document guides, and Lightning APKs in one unified workspace.
               </motion.p>
               <motion.div 
+                id="waitlist-input"
                 className="flex flex-col items-center justify-center gap-6 mb-16 w-full max-w-lg"
                 variants={itemVariants}
               >
@@ -597,7 +615,7 @@ export default function Home() {
 
         <section 
           id="workspace" 
-          className="relative py-20 border-b border-white/[0.06] overflow-hidden"
+          className="relative py-20 overflow-hidden"
           style={{ background: 'linear-gradient(to bottom, #000 0%, rgba(15,25,50,0.5) 20%, rgba(30,55,100,0.4) 40%, rgba(35,65,120,0.35) 50%, rgba(30,55,100,0.4) 60%, rgba(15,25,50,0.5) 80%, #000 100%)' }}
         >
           <div className="ambient-orb-orange-sm" style={{ top: '60px', left: '5%' }}></div>
@@ -801,13 +819,8 @@ export default function Home() {
                   </div>
                     </div>
           </div>
-        </section>
 
-        <section 
-          id="product" 
-          className="relative py-20 border-b border-white/[0.06] bg-black"
-        >
-          <div className="max-w-[1040px] mx-auto px-6">
+          <div className="max-w-[1040px] mx-auto px-6 mt-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="p-8 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all">
                 <div className="w-10 h-10 bg-[hsl(215_60%_50%)] rounded-xl flex items-center justify-center mb-6">
@@ -907,8 +920,9 @@ export default function Home() {
               <motion.div
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
                 initial="hidden"
+                animate="visible"
                 whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, margin: "-100px" }}
                 variants={containerVariants}
               >
                 {displayProducts.slice(0, 3).map((product, i) => (
@@ -941,7 +955,7 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="p-5">
+                    <div className="p-5 text-black">
                       <div className="flex items-start justify-between mb-3 gap-3">
                         <div className="flex-1 min-w-0">
                           <h4 className="font-medium text-base mb-1 text-black line-clamp-1 break-words tracking-tight" data-testid={`text-product-name-${product.id}`}>

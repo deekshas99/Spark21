@@ -44,7 +44,22 @@ export default function Blog() {
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </a>
             <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
-              <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-home">Home</a>
+              <a href="/" onClick={(e) => { 
+                e.preventDefault(); 
+                navigate("/");
+                setTimeout(() => {
+                  const element = document.getElementById("waitlist-input");
+                  const input = document.querySelector('[data-testid="input-waitlist-email"]') as HTMLInputElement;
+                  if (element) {
+                    const yOffset = -100; // Account for fixed navbar
+                    const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    setTimeout(() => {
+                      input?.focus();
+                    }, 500);
+                  }
+                }, 100);
+              }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-waitlist">Waitlist</a>
               <a href="/leaderboard" onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-leaderboard">Leaderboard</a>
               <span className="text-[hsl(215_70%_60%)]" data-testid="link-blog-active">Blog</span>
             </div>
