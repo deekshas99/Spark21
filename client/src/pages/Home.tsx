@@ -451,7 +451,7 @@ export default function Home() {
                 variants={itemVariants}
               >
                 <motion.div 
-                  className="flex w-full sm:w-auto p-1 bg-[hsl(215_20%_10%/0.6)] rounded-full border border-white/[0.08] backdrop-blur-md"
+                  className="flex w-full sm:w-auto p-1 rounded-full border border-white/[0.08] backdrop-blur-md bg-[#000000]"
                   whileHover={{ scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
