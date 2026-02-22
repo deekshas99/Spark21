@@ -397,7 +397,7 @@ export default function Home() {
               {[
                 { label: "Workspace", href: "#workspace" },
                 { label: "Leaderboard", action: () => navigate("/leaderboard") },
-                { label: "Blogs", href: "#blogs" },
+                { label: "Blog", action: () => navigate("/blog") },
               ].map((item) => (
                 <motion.a
                   key={item.label}
@@ -1282,7 +1282,7 @@ export default function Home() {
               <h4 className="text-sm font-medium tracking-widest uppercase text-white/60 mb-4">Resources</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="#blogs" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">Blogs</a>
+                  <a href="/blog" onClick={(e: React.MouseEvent) => { e.preventDefault(); navigate("/blog"); }} className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer">Blog</a>
                 </li>
                 <li>
                   <a href="#" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">API Reference</a>
