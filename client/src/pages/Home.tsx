@@ -8,7 +8,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Product } from "@shared/schema";
-import heroBg from "@assets/download_(50)_1771762508645.jpg";
+import heroBg from "@/assets/images/hero-cosmic-horizon.png";
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
