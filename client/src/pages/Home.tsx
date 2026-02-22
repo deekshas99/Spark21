@@ -476,17 +476,6 @@ export default function Home() {
                   </Button>
                   </motion.div>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="w-full sm:w-auto bg-white/[0.08] border-2 border-white/30 text-white hover:bg-white/15 hover:border-white/50 rounded-full h-14 px-14 text-sm font-bold uppercase tracking-widest backdrop-blur-sm shadow-[0_0_30px_rgba(255,255,255,0.04)]" 
-                  data-testid="button-discover-demo"
-                  onClick={() => navigate("/demo")}
-                >
-                  Discover Demo
-                </Button>
-                </motion.div>
               </motion.div>
             </motion.div>
 
