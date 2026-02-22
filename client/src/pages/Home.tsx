@@ -591,7 +591,8 @@ export default function Home() {
 
         <section 
           id="workspace" 
-          className="relative py-20 border-b border-white/[0.06] bg-black"
+          className="relative py-20 border-b border-white/[0.06] overflow-hidden"
+          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(30,40,60,0.5) 0%, rgba(25,18,12,0.3) 40%, #000 80%)' }}
         >
           <div className="ambient-orb-orange-sm" style={{ top: '60px', left: '5%' }}></div>
           <div className="ambient-orb-blue-sm" style={{ bottom: '80px', right: '8%' }}></div>
