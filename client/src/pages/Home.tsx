@@ -676,7 +676,7 @@ export default function Home() {
                       <div className="flex-1 min-w-0">
                         <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-white mb-1.5" data-testid={`stat-value-${i}`}>{stat.value}</div>
                         <div className="text-xs text-white/50 font-light">{stat.subtitle}</div>
-                      </div>
+                  </div>
                       <div className="px-2 md:px-2.5 py-1 bg-[hsl(215_40%_20%/0.5)] rounded-full text-[9px] md:text-[10px] font-bold text-[hsl(215_70%_60%)] tracking-wide md:tracking-widest uppercase whitespace-nowrap self-start sm:self-auto">{stat.trend}</div>
                     </div>
                   </div>
@@ -720,23 +720,23 @@ export default function Home() {
                     <div className="flex items-start gap-3">
                       <div className="relative flex-shrink-0 w-10 h-10 rounded-xl bg-[hsl(215_60%_50%/0.2)] border border-[hsl(215_60%_50%/0.4)] flex items-center justify-center text-lg font-bold text-[hsl(215_70%_60%)] z-10">
                         {item.icon}
-                      </div>
+                  </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-4 mb-4">
                           <span className="text-[10px] font-bold tracking-widest uppercase text-white/30">{item.step}</span>
                           <span className="px-2 py-0.5 bg-[hsl(40_80%_50%/0.15)] border border-[hsl(40_80%_50%/0.3)] rounded-full text-[9px] font-bold tracking-widest uppercase text-[hsl(40_80%_60%)]">{item.sats}</span>
-                        </div>
+                    </div>
                         <h4 className="text-lg font-bold mb-2 tracking-tight">{item.title}</h4>
                         <p className="text-sm text-white/50 leading-relaxed font-light">{item.desc}</p>
-                      </div>
                     </div>
+                  </div>
                     {i < 2 && (
                       <div className="hidden md:block absolute top-5 left-10 right-[-3rem] h-0.5 border-t-2 border-dashed border-[hsl(215_30%_20%)] z-0"></div>
                     )}
-                  </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
+          </div>
 
             {/* Example Progress Card - Compact */}
             <div className="bg-gradient-to-br from-[hsl(215_30%_12%/0.6)] to-[hsl(215_20%_6%/0.4)] border border-[hsl(215_30%_15%)] rounded-[2rem] p-6 md:p-8">
@@ -744,13 +744,13 @@ export default function Home() {
                 <div>
                   <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-1">Example: Building Your First AI Product</h3>
                   <p className="text-sm text-white/50">See how sats accumulate as you progress</p>
-                </div>
+              </div>
                 <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[hsl(215_60%_50%/0.15)] border border-[hsl(215_60%_50%/0.3)] rounded-full">
                   <Zap className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" />
                   <span className="text-xs font-bold text-[hsl(215_70%_60%)]">750 sats earned</span>
                 </div>
-              </div>
-              
+            </div>
+            
               <div className="space-y-2.5 mb-6">
                 {[
                   { step: "Setup Project Foundation", completed: true, sats: 200, progress: 100 },
@@ -802,17 +802,17 @@ export default function Home() {
             </div>
               
               <div className="pt-6 border-t border-[hsl(215_30%_15%)] flex items-center justify-between">
-                <div>
+                    <div>
                   <div className="text-xs text-white/40 mb-0.5">Total Potential Earnings</div>
                   <div className="text-2xl font-bold text-[hsl(40_80%_60%)]">2,250 sats</div>
-          </div>
+                    </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button className="btn-gradient text-white rounded-xl px-6 h-10 text-xs font-bold tracking-wider border border-[hsl(215_50%_30%/0.4)]" data-testid="button-start-earning">
                     Start Earning
                   </Button>
                 </motion.div>
-              </div>
-            </div>
+                  </div>
+                    </div>
           </div>
         </motion.section>
 
@@ -912,7 +912,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, duration: 0.5 }}
               >
-                <Button 
+                    <Button 
                   className="group bg-gradient-to-r from-white to-white/90 text-black rounded-full h-14 px-8 text-sm font-bold tracking-wide shadow-2xl shadow-white/20 hover:shadow-white/30 transition-all duration-300 whitespace-nowrap" 
                   data-testid="button-view-all-products" 
                   onClick={() => navigate("/leaderboard")}
@@ -928,23 +928,24 @@ export default function Home() {
             {/* Products in Single Row */}
             {displayProducts.length > 0 ? (
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={containerVariants}
               >
                 {/* Featured Product */}
                 <motion.div
+                  key={displayProducts[0].id}
                   variants={itemVariants}
-                  className="md:col-span-2 lg:col-span-1"
+                  className="w-full sm:col-span-2 xl:col-span-1"
                 >
-                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-3xl overflow-hidden p-1 h-full">
+                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-3xl overflow-hidden p-1 h-full w-full">
                     <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-transparent to-transparent opacity-50"></div>
                     <div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-yellow-500/30 to-transparent blur-3xl rounded-full"></div>
                     <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-gradient-to-tl from-yellow-500/20 to-transparent blur-3xl rounded-full"></div>
                     
-                    <div className="relative bg-black/80 backdrop-blur-xl rounded-3xl p-6 md:p-8 h-full flex flex-col">
+                    <div className="relative bg-black/80 backdrop-blur-xl rounded-3xl p-6 md:p-8 h-full w-full flex flex-col overflow-hidden">
                       {/* Button in top right corner */}
                       <div className="absolute top-6 right-6 z-10">
                         {hasRealProducts ? (
@@ -975,28 +976,28 @@ export default function Home() {
                           </motion.div>
                         )}
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 w-full min-w-0">
                         <div className="flex items-center gap-2 mb-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20 flex-shrink-0">
                             <Trophy className="h-5 w-5 text-yellow-400" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-[10px] font-bold tracking-widest uppercase text-yellow-400 mb-0.5">#1 Top Product</div>
                             <div className="flex items-center gap-1.5">
-                              <Flame className="h-3.5 w-3.5 text-yellow-400" />
-                              <span className="text-xs text-white/60">Most Voted</span>
+                              <Flame className="h-3.5 w-3.5 text-yellow-400 flex-shrink-0" />
+                              <span className="text-xs text-white/60 truncate">Most Voted</span>
                             </div>
                           </div>
                         </div>
-                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight" data-testid={`text-product-name-${displayProducts[0].id}`}>
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2 tracking-tight line-clamp-2 break-words" data-testid={`text-product-name-${displayProducts[0].id}`}>
                           {displayProducts[0].name}
                         </h3>
-                        <p className="text-xs text-white/50 uppercase tracking-wider mb-4">
+                        <p className="text-xs text-white/50 uppercase tracking-wider mb-4 truncate">
                           {displayProducts[0].category} • by {displayProducts[0].author}
                         </p>
-                        <div className="flex items-center gap-3">
-                          <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl px-4 py-3 backdrop-blur-sm border border-white/10">
-                            <div className="text-3xl font-bold text-white mb-0.5" data-testid={`text-upvotes-${displayProducts[0].id}`}>
+                        <div className="flex items-center gap-3 flex-wrap">
+                          <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl px-4 py-3 backdrop-blur-sm border border-white/10 min-w-0">
+                            <div className="text-2xl md:text-3xl font-bold text-white mb-0.5 truncate" data-testid={`text-upvotes-${displayProducts[0].id}`}>
                               ${displayProducts[0].upvotes.toLocaleString()}
                             </div>
                             <div className="text-[10px] text-white/50 uppercase tracking-wider">Total Dollars</div>
@@ -1013,17 +1014,17 @@ export default function Home() {
                   key={product.id}
                   variants={itemVariants}
                   whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                  className="group relative"
+                  className="group relative w-full"
                 >
-                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-1 h-full">
+                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-1 h-full w-full">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-white/10 to-transparent blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 h-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300">
+                    <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 h-full w-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300 overflow-hidden">
                       {/* Rank Badge */}
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold ${
+                      <div className="flex items-center justify-between mb-4 gap-2 min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold flex-shrink-0 ${
                             i === 0 ? 'bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 text-yellow-400 border border-yellow-500/20' :
                             i === 1 ? 'bg-gradient-to-br from-gray-400/30 to-gray-500/20 text-gray-300 border border-gray-400/20' :
                             i === 2 ? 'bg-gradient-to-br from-orange-500/30 to-orange-600/20 text-orange-400 border border-orange-500/20' :
@@ -1032,14 +1033,14 @@ export default function Home() {
                             #{i + 2}
                           </div>
                           {i < 3 && (
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center gap-1 flex-shrink-0">
                               <TrendingUp className="h-4 w-4 text-white/60" />
                               <span className="text-xs text-white/60 font-medium">Trending</span>
                             </div>
                           )}
                         </div>
-                        <div className="text-right">
-                          <div className="text-2xl font-bold text-white mb-1" data-testid={`text-upvotes-${product.id}`}>
+                        <div className="text-right flex-shrink-0 min-w-0">
+                          <div className="text-xl md:text-2xl font-bold text-white mb-1 truncate" data-testid={`text-upvotes-${product.id}`}>
                             ${product.upvotes.toLocaleString()}
                           </div>
                           <div className="text-[10px] text-white/50 uppercase tracking-wider">Dollars</div>
@@ -1047,14 +1048,14 @@ export default function Home() {
                       </div>
 
                       {/* Product Info */}
-                      <div className="flex-1 mb-4">
-                        <h4 className="font-bold text-lg mb-2 text-white" data-testid={`text-product-name-${product.id}`}>
+                      <div className="flex-1 mb-4 min-w-0 w-full">
+                        <h4 className="font-bold text-base md:text-lg mb-2 text-white line-clamp-2 break-words" data-testid={`text-product-name-${product.id}`}>
                           {product.name}
                         </h4>
-                        <p className="text-xs text-white/50 uppercase tracking-wider mb-3">
+                        <p className="text-xs text-white/50 uppercase tracking-wider mb-3 truncate">
                           {product.category}
                         </p>
-                        <p className="text-sm text-white/60">
+                        <p className="text-sm text-white/60 truncate">
                           by {product.author}
                         </p>
                       </div>
@@ -1087,8 +1088,8 @@ export default function Home() {
                           </Button>
                         </motion.div>
                       )}
-                    </div>
                   </div>
+                </div>
                 </motion.div>
                 ))}
               </motion.div>
@@ -1102,7 +1103,7 @@ export default function Home() {
               >
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-white/10 to-white/5 mb-6 border border-white/10">
                   <Trophy className="h-10 w-10 text-white/40" />
-                </div>
+            </div>
                 <h3 className="text-2xl font-bold text-white mb-3">No products yet</h3>
                 <p className="text-white/60 mb-6">Be the first to launch your product on the leaderboard!</p>
                 <Button
@@ -1135,7 +1136,7 @@ export default function Home() {
                 </Button>
               </motion.div>
             )}
-            </div>
+          </div>
         </motion.section>
 
         <motion.section 
