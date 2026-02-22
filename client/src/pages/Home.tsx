@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Product } from "@shared/schema";
 import heroVideo from "@assets/Video_Project-11_1771765494609.mp4";
-import leaderboardBg from "@/assets/images/leaderboard-bg.png";
+import leaderboardBg from "@assets/Gemini_Generated_Image_jc5n04jc5n04jc5n_1771769795470.png";
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
