@@ -1110,7 +1110,7 @@ export default function Home() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.1, duration: 0.5 }}
-                      className="text-5xl lg:text-8xl font-light tracking-tight mb-6 leading-none text-white relative z-10"
+                      className="text-5xl lg:text-8xl tracking-tight mb-6 leading-none text-white relative z-10 font-medium"
                     >
                       Join the <br className="hidden md:block" /> Leaderboard
                     </motion.h2>
