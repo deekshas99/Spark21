@@ -482,13 +482,9 @@ export default function Home() {
           </div>
         </section>
 
-        <motion.section 
+        <section 
           id="workflows" 
           className="relative py-20 border-b border-white/[0.06] bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="ambient-orb-blue-sm" style={{ top: '40px', right: '10%' }}></div>
           <div className="max-w-[1040px] mx-auto px-6">
@@ -591,15 +587,11 @@ export default function Home() {
               ))}
             </motion.div>
               </div>
-        </motion.section>
+        </section>
 
-        <motion.section 
+        <section 
           id="workspace" 
           className="relative py-20 border-b border-white/[0.06] bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="ambient-orb-orange-sm" style={{ top: '60px', left: '5%' }}></div>
           <div className="ambient-orb-blue-sm" style={{ bottom: '80px', right: '8%' }}></div>
@@ -802,15 +794,11 @@ export default function Home() {
                   </div>
                     </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section 
+        <section 
           id="product" 
           className="relative py-20 border-b border-white/[0.06] bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="max-w-[1040px] mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -840,15 +828,11 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section 
+        <section 
           id="leaderboard" 
           className="relative py-20 bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="ambient-orb-blue-sm" style={{ top: '20%', left: '5%' }}></div>
           <div className="ambient-orb-orange-sm" style={{ bottom: '15%', right: '8%' }}></div>
@@ -1035,14 +1019,10 @@ export default function Home() {
               </motion.div>
             )}
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section 
+        <section 
           className="relative py-20 bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="max-w-[1040px] mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
@@ -1095,15 +1075,11 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section 
+        <section 
           id="community" 
           className="relative py-20 bg-black"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={sectionVariants}
         >
           <div className="ambient-orb-blue" style={{ top: '-100px', right: '10%' }}></div>
           <div className="ambient-orb-orange" style={{ bottom: '-80px', left: '15%' }}></div>
@@ -1232,7 +1208,7 @@ export default function Home() {
           </div>
             </div>
           </div>
-        </motion.section>
+        </section>
       </main>
       <footer className="border-t border-white/[0.06] bg-black">
         <div className="max-w-[1040px] mx-auto px-6 py-16">
