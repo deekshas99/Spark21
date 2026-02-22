@@ -8,7 +8,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Product } from "@shared/schema";
-import heroBg from "@/assets/images/hero-cosmic-horizon.png";
+import heroVideo from "@assets/Video_Project-11_1771765494609.mp4";
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
@@ -415,9 +415,8 @@ export default function Home() {
       </nav>
       <main className="flex-grow">
         <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-white/[0.06]">
-          <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent pointer-events-none" />
+          <video src={heroVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+          <div className="absolute inset-0 bg-black/60 pointer-events-none" />
           
           <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
             <motion.div 
