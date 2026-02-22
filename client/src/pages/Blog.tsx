@@ -44,9 +44,9 @@ export default function Blog() {
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </a>
             <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
-              <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer">Home</a>
-              <a href="/leaderboard" onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer">Leaderboard</a>
-              <span className="text-[hsl(215_70%_60%)]">Blog</span>
+              <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-home">Home</a>
+              <a href="/leaderboard" onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-leaderboard">Leaderboard</a>
+              <span className="text-[hsl(215_70%_60%)]" data-testid="link-blog-active">Blog</span>
             </div>
           </div>
           <div className="flex items-center gap-4">

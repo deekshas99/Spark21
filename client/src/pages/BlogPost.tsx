@@ -34,50 +34,71 @@ export default function BlogPost() {
     const lines = content.split("\n");
     const elements: React.ReactElement[] = [];
     let key = 0;
+    let listBuffer: { type: "ul" | "ol"; items: string[] } | null = null;
+
+    const flushList = () => {
+      if (!listBuffer) return;
+      const Tag = listBuffer.type === "ul" ? "ul" : "ol";
+      const listClass = listBuffer.type === "ul" ? "list-disc" : "list-decimal";
+      elements.push(
+        <Tag key={key++} className={`${listClass} ml-6 mb-4 space-y-1`}>
+          {listBuffer.items.map((item, i) => (
+            <li key={i} className="text-base text-white/60 font-normal leading-[1.8]">
+              {item}
+            </li>
+          ))}
+        </Tag>
+      );
+      listBuffer = null;
+    };
 
     for (const line of lines) {
-      if (line.startsWith("## ")) {
-        elements.push(
-          <h2 key={key++} className="text-2xl font-light tracking-tight text-white mt-12 mb-4">
-            {line.replace("## ", "")}
-          </h2>
-        );
-      } else if (line.startsWith("**") && line.endsWith("**")) {
-        elements.push(
-          <p key={key++} className="text-base text-white/80 font-medium mt-6 mb-2">
-            {line.replace(/\*\*/g, "")}
-          </p>
-        );
-      } else if (line.startsWith("**")) {
-        const parts = line.split("**");
-        elements.push(
-          <p key={key++} className="text-base text-white/60 font-normal leading-[1.8] mb-4">
-            <strong className="text-white/80">{parts[1]}</strong>
-            {parts[2]}
-          </p>
-        );
-      } else if (line.startsWith("- ")) {
-        elements.push(
-          <li key={key++} className="text-base text-white/60 font-normal leading-[1.8] ml-4 mb-1 list-disc list-inside">
-            {line.replace("- ", "")}
-          </li>
-        );
+      if (line.startsWith("- ")) {
+        if (!listBuffer || listBuffer.type !== "ul") {
+          flushList();
+          listBuffer = { type: "ul", items: [] };
+        }
+        listBuffer.items.push(line.replace("- ", ""));
       } else if (line.match(/^\d+\. /)) {
-        elements.push(
-          <li key={key++} className="text-base text-white/60 font-normal leading-[1.8] ml-4 mb-1 list-decimal list-inside">
-            {line.replace(/^\d+\. /, "")}
-          </li>
-        );
-      } else if (line.trim() === "") {
-        elements.push(<div key={key++} className="h-2" />);
+        if (!listBuffer || listBuffer.type !== "ol") {
+          flushList();
+          listBuffer = { type: "ol", items: [] };
+        }
+        listBuffer.items.push(line.replace(/^\d+\. /, ""));
       } else {
-        elements.push(
-          <p key={key++} className="text-base text-white/60 font-normal leading-[1.8] mb-4">
-            {line}
-          </p>
-        );
+        flushList();
+        if (line.startsWith("## ")) {
+          elements.push(
+            <h2 key={key++} className="text-2xl font-light tracking-tight text-white mt-12 mb-4">
+              {line.replace("## ", "")}
+            </h2>
+          );
+        } else if (line.startsWith("**") && line.endsWith("**")) {
+          elements.push(
+            <p key={key++} className="text-base text-white/80 font-medium mt-6 mb-2">
+              {line.replace(/\*\*/g, "")}
+            </p>
+          );
+        } else if (line.startsWith("**")) {
+          const parts = line.split("**");
+          elements.push(
+            <p key={key++} className="text-base text-white/60 font-normal leading-[1.8] mb-4">
+              <strong className="text-white/80">{parts[1]}</strong>
+              {parts[2]}
+            </p>
+          );
+        } else if (line.trim() === "") {
+          elements.push(<div key={key++} className="h-2" />);
+        } else {
+          elements.push(
+            <p key={key++} className="text-base text-white/60 font-normal leading-[1.8] mb-4">
+              {line}
+            </p>
+          );
+        }
       }
     }
+    flushList();
 
     return elements;
   };
@@ -94,9 +115,9 @@ export default function BlogPost() {
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </a>
             <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
-              <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer">Home</a>
-              <a href="/leaderboard" onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer">Leaderboard</a>
-              <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-[hsl(215_70%_60%)] cursor-pointer">Blog</a>
+              <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-home">Home</a>
+              <a href="/leaderboard" onClick={(e) => { e.preventDefault(); navigate("/leaderboard"); }} className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer" data-testid="link-leaderboard">Leaderboard</a>
+              <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-[hsl(215_70%_60%)] cursor-pointer" data-testid="link-blog">Blog</a>
             </div>
           </div>
           <div className="flex items-center gap-4">
