@@ -420,49 +420,62 @@ export default function Home() {
           <div className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
           <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-black pointer-events-none" />
           
-          <div className="max-w-[1040px] mx-auto px-6 z-10 pt-[140px] pb-[80px]">
+          <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[120px] pb-[64px]">
             <motion.div 
-              className="w-full max-w-3xl flex flex-col items-start"
+              className="w-full max-w-4xl flex flex-col items-center"
               initial="hidden"
               animate="visible"
               variants={containerVariants}
             >
+              <motion.div 
+                className="inline-block border border-[hsl(215_40%_30%)] px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-[hsl(215_30%_15%/0.5)] text-[hsl(215_70%_60%)] rounded-full"
+                variants={itemVariants}
+                whileHover={{ scale: 1.05 }}
+              >
+                Matrix Stack v1.0
+              </motion.div>
               <motion.h1 
-                className="text-5xl md:text-7xl lg:text-8xl tracking-tight mb-6 font-light text-white"
+                className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal font-grotesk text-[92px]"
                 variants={itemVariants}
               >
                 Build. Launch. <br /> Earn in Sats.
               </motion.h1>
               <motion.p 
-                className="text-base md:text-lg max-w-xl mb-10 leading-relaxed font-normal text-white/70"
+                className="text-lg md:text-xl max-w-xl mb-12 leading-relaxed font-light text-white/70"
                 variants={itemVariants}
               >
                 The ultimate milestone-driven dashboard for AI builders. Get workflows, document guides, and Lightning APKs in one unified workspace.
               </motion.p>
               <motion.div 
-                className="flex flex-col sm:flex-row items-start gap-4 w-full max-w-lg"
+                className="flex flex-col items-center justify-center gap-6 mb-16 w-full max-w-lg"
                 variants={itemVariants}
               >
-                <div className="flex w-full sm:w-auto p-1 rounded-full border border-white/20 backdrop-blur-xl bg-white/[0.06]">
+                <motion.div 
+                  className="flex w-full p-1.5 rounded-full border border-white/20 backdrop-blur-xl bg-white/[0.06] shadow-[0_0_40px_rgba(255,255,255,0.06)]"
+                  whileHover={{ scale: 1.02, borderColor: 'rgba(255,255,255,0.3)' }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
                   <input 
                     type="email" 
                     placeholder="Enter your email" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleEmailSubmit()}
-                    className="bg-transparent border-none outline-none px-5 py-2.5 text-sm text-white placeholder:text-white/30 w-full sm:w-56"
+                    className="bg-transparent border-none outline-none px-6 py-3 text-base text-white placeholder:text-white/30 w-full"
                     data-testid="input-waitlist-email"
                   />
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
-                    size="sm" 
-                    className="bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 rounded-full h-10 px-6 text-sm font-medium whitespace-nowrap" 
+                    size="lg" 
+                    className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-10 text-sm font-bold tracking-wide whitespace-nowrap shadow-lg" 
                     data-testid="button-join-waitlist"
                     onClick={handleEmailSubmit}
                     disabled={waitlistMutation.isPending}
                   >
                     {waitlistMutation.isPending ? "Joining..." : "Join Waitlist"}
                   </Button>
-                </div>
+                  </motion.div>
+                </motion.div>
               </motion.div>
             </motion.div>
 
@@ -484,11 +497,11 @@ export default function Home() {
                   <PixelIcon type="code" className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" />
                   <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Tested & Proven</span>
             </div>
-                <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Tested Workflows</h2>
-                <p className="text-xl text-white/60 font-light leading-relaxed mb-4">
+                <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Tested Workflows</h2>
+                <p className="text-base md:text-lg text-white/70 font-normal leading-relaxed mb-4">
                   Dedicated workflows to build and launch your AI product from <span className="text-[hsl(215_70%_60%)] font-medium">0 to 1</span> using tested methods and proven approaches.
                 </p>
-                <p className="text-base text-white/40 font-light">
+                <p className="text-sm md:text-base text-white/50 font-normal leading-relaxed">
                   Each workflow is a complete blueprint—from initial concept to production launch. Follow step-by-step guides that have been validated by successful AI products.
                   </p>
                 </div>
@@ -589,11 +602,11 @@ export default function Home() {
                 <PixelIcon type="lightning" className="h-3.5 w-3.5 text-[hsl(25_90%_60%)]" />
                 <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(25_90%_60%)]">Gamified Earning</span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-grotesk tracking-tighter mb-6">Milestone Workspace</h2>
-              <p className="text-xl text-white/60 max-w-3xl leading-relaxed mb-4">
+              <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Milestone Workspace</h2>
+              <p className="text-base md:text-lg text-white/70 max-w-3xl leading-relaxed mb-4 font-normal">
                 <span className="text-[hsl(215_70%_60%)] font-medium">Earn sats as you build.</span> Complete steps in your workflows to unlock dedicated sats that power your product development. Every milestone reached = more sats earned.
               </p>
-              <p className="text-base text-white/40 max-w-2xl">
+              <p className="text-sm md:text-base text-white/50 max-w-2xl font-normal leading-relaxed">
                 A gamified journey where progress rewards you with real value. Use your earned sats to deploy, scale, and launch your AI products.
               </p>
             </div>
@@ -660,7 +673,7 @@ export default function Home() {
             </motion.div>
 
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 mb-12">
-              <h3 className="text-2xl md:text-3xl font-grotesk tracking-tighter mb-8 text-center">How Step-Based Earning Works</h3>
+              <h3 className="text-2xl md:text-3xl font-light tracking-tight mb-8 text-center text-white">How Step-Based Earning Works</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   {
@@ -794,7 +807,7 @@ export default function Home() {
                 <div className="w-10 h-10 bg-[hsl(215_60%_50%)] rounded-xl flex items-center justify-center mb-6">
                   <PixelIcon type="rocket" className="h-5 w-5 text-white" />
               </div>
-                <h3 className="text-2xl font-bold mb-3 tracking-tight">Lightning APKs</h3>
+                <h3 className="text-2xl font-light mb-3 tracking-tight text-white">Lightning APKs</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-6">Deploy native Android packages with integrated Lightning payments. Scale your AI tool with global, instant settlement.</p>
                 <ul className="space-y-3 text-sm text-white/60">
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Automated build pipeline</span></li>
@@ -806,7 +819,7 @@ export default function Home() {
                 <div className="w-10 h-10 bg-white/[0.06] rounded-xl flex items-center justify-center mb-6">
                   <ChevronRight className="text-[hsl(215_70%_60%)] h-5 w-5" />
                 </div>
-                <h3 className="text-2xl font-bold mb-3 tracking-tight">Workflows & Guides</h3>
+                <h3 className="text-2xl font-light mb-3 tracking-tight text-white">Workflows & Guides</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-6">A comprehensive library of AI development blueprints. Move from idea to execution with milestone-driven guidance.</p>
                 <ul className="space-y-3 text-sm text-white/60">
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Visual workflow builder</span></li>
@@ -844,7 +857,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1, duration: 0.5 }}
-                  className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6 text-white"
+                  className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white"
                 >
                   Launched Products
                 </motion.h2>
@@ -853,7 +866,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2, duration: 0.5 }}
-                  className="text-xl text-white/70 font-light leading-relaxed mb-4"
+                  className="text-base md:text-lg text-white/70 font-normal leading-relaxed mb-4"
                 >
                   Launch your AI product, get community feedback, and climb the leaderboard. Top-ranked products earn recognition and sats from the community.
                 </motion.p>
@@ -862,7 +875,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.25, duration: 0.5 }}
-                  className="text-base text-white/50 font-light"
+                  className="text-sm md:text-base text-white/50 font-normal leading-relaxed"
                 >
                   See what the community is building, vote with sats, and showcase your own creations.
                 </motion.p>
@@ -1021,8 +1034,8 @@ export default function Home() {
           </div>
                   <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_60%_50%)]">Ongoing Cohorts</span>
                 </div>
-                <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Join a Builder Cohort</h2>
-                <p className="text-xl text-white/40 font-light max-w-xl">Structured programs for creators and developers to build, ship, and earn together.</p>
+                <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Join a Builder Cohort</h2>
+                <p className="text-base md:text-lg text-white/70 font-normal max-w-xl leading-relaxed">Structured programs for creators and developers to build, ship, and earn together.</p>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1097,7 +1110,7 @@ export default function Home() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.1, duration: 0.5 }}
-                      className="text-5xl lg:text-8xl font-bold tracking-tighter mb-6 leading-none text-white relative z-10"
+                      className="text-5xl lg:text-8xl font-light tracking-tight mb-6 leading-none text-white relative z-10"
                     >
                       Join the <br className="hidden md:block" /> Leaderboard
                     </motion.h2>
@@ -1107,7 +1120,7 @@ export default function Home() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.2, duration: 0.5 }}
-                      className="text-xl text-white/70 mb-3 font-light max-w-2xl mx-auto leading-relaxed relative z-10"
+                      className="text-base md:text-lg text-white/70 mb-3 font-normal max-w-2xl mx-auto leading-relaxed relative z-10"
                     >
                       Launch your product, get community feedback, and compete for the top spot.
                     </motion.p>
@@ -1116,7 +1129,7 @@ export default function Home() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.25, duration: 0.5 }}
-                      className="text-base text-white/50 mb-12 font-light max-w-xl mx-auto relative z-10"
+                      className="text-sm md:text-base text-white/50 mb-12 font-normal max-w-xl mx-auto leading-relaxed relative z-10"
                     >
                       Vote with sats, share feedback, and watch your product climb the ranks.
                     </motion.p>
