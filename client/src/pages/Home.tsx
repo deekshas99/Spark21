@@ -10,6 +10,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import type { Product } from "@shared/schema";
 import heroVideo from "@assets/Video_Project-11_1771765494609.mp4";
 import leaderboardBg from "@assets/Gemini_Generated_Image_jc5n04jc5n04jc5n_1771769795470.png";
+import productBanner1 from "@/assets/images/product-banner-1.png";
+import productBanner2 from "@/assets/images/product-banner-2.png";
+import productBanner3 from "@/assets/images/product-banner-3.png";
+
+const productBanners = [productBanner1, productBanner2, productBanner3];
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
@@ -913,43 +918,50 @@ export default function Home() {
                   whileHover={{ y: -6, transition: { duration: 0.2 } }}
                   className="group relative w-full"
                 >
-                  <div className="relative rounded-2xl overflow-hidden p-px h-full w-full">
-                    
-                    <div className="relative bg-black/[0.02] rounded-2xl p-4 h-full w-full flex flex-col border border-black/[0.08] group-hover:border-black/[0.15] group-hover:bg-black/[0.04] transition-all duration-300 overflow-hidden">
-                      <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 ${
-                            i === 0 ? 'bg-[hsl(25_80%_50%/0.12)] text-[hsl(25_80%_45%)] border border-[hsl(25_80%_50%/0.2)]' :
-                            i === 1 ? 'bg-gray-100 text-gray-500 border border-gray-200' :
-                            'bg-[hsl(215_60%_50%/0.1)] text-[hsl(215_60%_45%)] border border-[hsl(215_60%_50%/0.2)]'
-                          }`}>
-                            #{i + 1}
-                          </div>
-                          <div className="flex items-center gap-1 flex-shrink-0">
-                            <TrendingUp className="h-3 w-3 text-black/40" />
-                            <span className="text-[11px] text-black/40">Trending</span>
-                          </div>
-                        </div>
-                        <div className="text-right flex-shrink-0">
-                          <div className="text-lg font-light text-black truncate" data-testid={`text-upvotes-${product.id}`}>
-                            ${product.upvotes.toLocaleString()}
-                          </div>
-                          <div className="text-[9px] text-black/35 uppercase tracking-wider">Dollars</div>
+                  <div className="relative rounded-2xl overflow-hidden h-full w-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-black/[0.06] group-hover:border-black/[0.12] transition-all duration-300">
+                    <div className="relative h-40 overflow-hidden">
+                      <img 
+                        src={productBanners[i % productBanners.length]} 
+                        alt={product.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <div className={`px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide backdrop-blur-md ${
+                          i === 0 ? 'bg-[hsl(25_80%_50%/0.9)] text-white' :
+                          i === 1 ? 'bg-white/90 text-black/70' :
+                          'bg-[hsl(215_60%_50%/0.9)] text-white'
+                        }`}>
+                          #{i + 1}
                         </div>
                       </div>
+                      <div className="absolute top-3 right-3">
+                        <div className="px-2 py-1 rounded-lg text-[10px] font-bold tracking-widest uppercase backdrop-blur-md bg-black/50 text-white/90">
+                          {product.category}
+                        </div>
+                      </div>
+                    </div>
 
-                      <div className="flex-1 mb-3 min-w-0 w-full">
-                        <h4 className="font-normal text-sm mb-1 text-black line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
-                          {product.name}
-                        </h4>
-                        <p className="text-[11px] text-black/40 truncate">
-                          {product.category} · by {product.author}
-                        </p>
+                    <div className="p-5">
+                      <div className="flex items-start justify-between mb-3 gap-3">
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-medium text-base mb-1 text-black line-clamp-1 break-words tracking-tight" data-testid={`text-product-name-${product.id}`}>
+                            {product.name}
+                          </h4>
+                          <p className="text-xs text-black/45">
+                            by {product.author}
+                          </p>
+                        </div>
+                        <div className="text-right flex-shrink-0">
+                          <div className="text-xl font-light text-black tracking-tight" data-testid={`text-upvotes-${product.id}`}>
+                            {product.upvotes.toLocaleString()}
+                          </div>
+                          <div className="text-[9px] text-black/35 uppercase tracking-wider">votes</div>
+                        </div>
                       </div>
 
                       {hasRealProducts ? (
                         <Button
-                          className="w-full bg-black/[0.04] text-black rounded-xl h-9 text-xs font-medium border border-black/[0.08] hover:bg-black/[0.08] hover:border-black/[0.15] transition-all duration-300"
+                          className="w-full bg-black text-white rounded-xl h-10 text-xs font-bold tracking-wide hover:bg-black/85 transition-all duration-300"
                           data-testid={`button-upvote-${product.id}`}
                           onClick={() => upvoteMutation.mutate(product.id)}
                           disabled={upvoteMutation.isPending}
@@ -961,7 +973,7 @@ export default function Home() {
                         </Button>
                       ) : (
                         <Button
-                          className="w-full bg-black/[0.04] text-black rounded-xl h-9 text-xs font-medium border border-black/[0.08] hover:bg-black/[0.08] hover:border-black/[0.15] transition-all duration-300"
+                          className="w-full bg-black text-white rounded-xl h-10 text-xs font-bold tracking-wide hover:bg-black/85 transition-all duration-300"
                           data-testid={`button-view-product-${product.id}`}
                           onClick={() => navigate("/leaderboard")}
                         >
