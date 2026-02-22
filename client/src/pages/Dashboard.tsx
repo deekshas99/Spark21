@@ -38,7 +38,7 @@ const sidebarLinks = [
   { id: "dashboard", label: "Dashboard", icon: <Layers className="h-4 w-4" />, isExternal: false },
   { id: "my-projects", label: "My Projects", icon: <FolderOpen className="h-4 w-4" />, isExternal: false },
   { id: "workflows", label: "Workflows", icon: <FileText className="h-4 w-4" />, isExternal: false },
-  { id: "docs", label: "Docs", icon: <BookOpen className="h-4 w-4" />, isExternal: false },
+  { id: "blogs", label: "Blogs", icon: <BookOpen className="h-4 w-4" />, isExternal: false },
 ];
 
 const myProjects = [

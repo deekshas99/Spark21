@@ -389,25 +389,27 @@ export default function Home() {
               <span className="font-bold text-xl tracking-tight text-white">lightning.ai</span>
             </div>
             <div className="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-widest text-white/50">
-              {["Product", "Workspace", "Leaderboard", "Docs"].map((item, i) => (
+              {[
+                { label: "Workspace", href: "#workspace" },
+                { label: "Leaderboard", action: () => navigate("/leaderboard") },
+                { label: "Blogs", href: "#blogs" },
+              ].map((item) => (
                 <motion.a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="hover:text-[hsl(215_70%_60%)] transition-colors"
+                  key={item.label}
+                  href={item.href || "#"}
+                  onClick={item.action ? (e: React.MouseEvent) => { e.preventDefault(); item.action(); } : undefined}
+                  className="hover:text-[hsl(215_70%_60%)] transition-colors cursor-pointer"
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {item}
+                  {item.label}
                 </motion.a>
               ))}
             </div>
           </div>
           <div className="flex items-center gap-4">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button variant="ghost" className="text-[12px] font-bold tracking-widest text-white hover:bg-[hsl(215_30%_15%)] rounded-full" data-testid="button-login">Log In</Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button className="btn-gradient text-white rounded-full h-11 px-6 text-[12px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-testid="button-get-started">Get Started</Button>
+              <Button className="btn-gradient text-white rounded-full h-11 px-6 text-[12px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" onClick={() => navigate("/demo")} data-testid="button-explore-demo">Explore Demo Product</Button>
             </motion.div>
           </div>
         </div>
@@ -1313,7 +1315,7 @@ export default function Home() {
               <h4 className="text-sm font-bold tracking-widest uppercase text-white/60 mb-4">Resources</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="#docs" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">Documentation</a>
+                  <a href="#blogs" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">Blogs</a>
                 </li>
                 <li>
                   <a href="#" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">API Reference</a>
