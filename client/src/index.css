@@ -30,19 +30,20 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* DARK BLUE ACCENT THEME */
 :root {
   --accent-blue: 215 60% 50%;
   --accent-blue-muted: 215 40% 30%;
   --accent-blue-bright: 215 70% 60%;
+  --accent-orange: 25 90% 55%;
+  --accent-orange-muted: 25 70% 45%;
 
-  --background: 0 0% 2%;
+  --background: 220 25% 5%;
   --foreground: 0 0% 100%;
 
   --card: 215 30% 8%;
   --card-foreground: 0 0% 100%;
 
-  --popover: 215 20% 6%;
+  --popover: 220 25% 6%;
   --popover-foreground: 0 0% 100%;
 
   --primary: 0 0% 100%;
@@ -60,7 +61,7 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 215 30% 20%;
+  --border: 215 20% 16%;
   --input: 215 20% 18%;
   --ring: 215 60% 50%;
 
@@ -82,7 +83,7 @@
     @apply border-border;
   }
   html {
-    background: hsl(0 0% 2%);
+    background: hsl(220 25% 5%);
     overflow-x: hidden;
     overflow-y: auto !important;
     height: auto !important;
@@ -95,7 +96,7 @@
   body {
     @apply font-sans antialiased text-foreground;
     letter-spacing: -0.02em;
-    background: hsl(0 0% 2%);
+    background: hsl(220 25% 5%);
     min-height: 100vh;
     height: auto !important;
     max-height: none !important;
@@ -129,124 +130,72 @@
     background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
     background-size: 40px 40px;
   }
+
   .glass-dark {
     @apply bg-black/60 backdrop-blur-2xl border border-white/5;
   }
 
-  .btn-gradient {
-    background: linear-gradient(135deg, hsl(215 60% 50%) 0%, hsl(215 50% 30%) 50%, hsl(0 0% 5%) 100%);
-    transition: all 0.3s ease;
-  }
-  .btn-gradient:hover {
-    background: linear-gradient(135deg, hsl(215 65% 55%) 0%, hsl(215 55% 35%) 50%, hsl(0 0% 8%) 100%);
-  }
-
-  .btn-gradient-subtle {
-    background: linear-gradient(135deg, hsl(215 40% 25%) 0%, hsl(215 30% 12%) 60%, hsl(0 0% 4%) 100%);
-    transition: all 0.3s ease;
-  }
-  .btn-gradient-subtle:hover {
-    background: linear-gradient(135deg, hsl(215 45% 30%) 0%, hsl(215 35% 16%) 60%, hsl(0 0% 6%) 100%);
-  }
-
-  .hero-gradient {
+  .hero-radial {
     background:
-      radial-gradient(ellipse 90% 50% at 75% 30%, hsla(215 55% 22% / 0.8), transparent 70%),
-      radial-gradient(ellipse 70% 60% at 90% 60%, hsla(220 50% 16% / 0.6), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 20% 50%, hsla(225 45% 14% / 0.4), transparent 60%),
-      linear-gradient(180deg,
-        hsl(220 30% 8%) 0%,
-        hsl(218 40% 12%) 15%,
-        hsl(215 45% 15%) 30%,
-        hsl(215 35% 10%) 55%,
-        hsl(220 20% 5%) 75%,
-        hsl(0 0% 2%) 100%
-      );
+      radial-gradient(ellipse 80% 60% at 70% 30%, hsla(215 40% 18% / 0.8), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 70%, hsla(25 50% 15% / 0.4), transparent 50%),
+      radial-gradient(ellipse 90% 80% at 50% 50%, hsla(220 25% 8% / 1), hsla(220 20% 4% / 1));
   }
-  
-  /* Tech animation background */
-  .tech-bg-animation {
+
+  .section-radial {
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 40%, hsla(215 35% 15% / 0.6), transparent),
+      radial-gradient(ellipse 50% 40% at 10% 60%, hsla(25 40% 12% / 0.3), transparent),
+      hsl(220 25% 6%);
+  }
+
+  .section-radial-alt {
+    background:
+      radial-gradient(ellipse 60% 45% at 30% 30%, hsla(215 30% 14% / 0.5), transparent),
+      radial-gradient(ellipse 50% 60% at 85% 70%, hsla(25 45% 14% / 0.25), transparent),
+      hsl(220 25% 5%);
+  }
+
+  .ambient-orb-blue {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsla(215 60% 40% / 0.15), transparent 70%);
     pointer-events: none;
+    filter: blur(60px);
   }
-  
-  .tech-grid-animated {
+
+  .ambient-orb-orange {
     position: absolute;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridMove 20s linear infinite;
-    opacity: 0.4;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsla(25 80% 40% / 0.1), transparent 70%);
+    pointer-events: none;
+    filter: blur(60px);
   }
-  
-  .tech-grid-animated::before {
-    content: '';
+
+  .ambient-orb-blue-sm {
     position: absolute;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 120px 120px;
-    animation: gridMove 30s linear infinite reverse;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsla(215 60% 40% / 0.12), transparent 70%);
+    pointer-events: none;
+    filter: blur(40px);
   }
-  
-  .tech-particles {
+
+  .ambient-orb-orange-sm {
     position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 200px 200px;
-    animation: particleFloat 25s ease-in-out infinite;
-    opacity: 0.3;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsla(25 80% 40% / 0.08), transparent 70%);
+    pointer-events: none;
+    filter: blur(40px);
   }
-  
-  .tech-circuit {
-    position: absolute;
-    inset: 0;
-    background: 
-      linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%),
-      linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
-    background-size: 300px 300px;
-    animation: circuitPulse 15s ease-in-out infinite;
-    opacity: 0.2;
-  }
-  
-  @keyframes gridMove {
-    0% {
-      transform: translate(0, 0);
-    }
-    100% {
-      transform: translate(60px, 60px);
-    }
-  }
-  
-  @keyframes particleFloat {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -30px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-  }
-  
-  @keyframes circuitPulse {
-    0%, 100% {
-      opacity: 0.1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.3;
-      transform: scale(1.05);
-    }
-  }
-  
-  /* Scroll animations */
+
   @keyframes fadeInUp {
     from {
       opacity: 0;
@@ -259,12 +208,8 @@
   }
   
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   
   @keyframes scaleIn {
@@ -275,37 +220,6 @@
     to {
       opacity: 1;
       transform: scale(1);
-    }
-  }
-  
-  @keyframes slideInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  @keyframes shimmer {
-    0% {
-      background-position: -1000px 0;
-    }
-    100% {
-      background-position: 1000px 0;
     }
   }
   
@@ -321,15 +235,6 @@
     animation: scaleIn 0.5s ease-out forwards;
   }
   
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
-  }
-  
-  .animate-slide-in-right {
-    animation: slideInRight 0.6s ease-out forwards;
-  }
-  
-  /* Card hover effects */
   .card-hover {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -337,45 +242,14 @@
   .card-hover:hover {
     transform: translateY(-4px);
   }
-  
-  /* Button pulse effect */
-  .btn-pulse {
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .btn-pulse::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-  }
-  
-  .btn-pulse:hover::before {
-    width: 300px;
-    height: 300px;
-  }
-  
-  /* Shimmer effect for stats */
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.1),
-      transparent
-    );
-    background-size: 1000px 100%;
-    animation: shimmer 2s infinite;
-  }
-  
-  /* Radial gradient utility */
+
   .bg-gradient-radial {
     background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  .pixel-icon {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
   }
 }

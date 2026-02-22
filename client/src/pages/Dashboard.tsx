@@ -11,6 +11,21 @@ import {
 } from "lucide-react";
 import type { Product } from "@shared/schema";
 
+const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
+  const icons: Record<string, string> = {
+    lightning: "M6 1V5H3V7H6V9H4V11H6V15H8V11H11V9H8V7H10V5H8V1H6Z",
+    rocket: "M7 1H9V3H11V5H13V7H15V9H13V11H11V13H9V15H7V13H5V11H3V9H1V7H3V5H5V3H7V1ZM7 5V7H5V9H7V11H9V9H11V7H9V5H7Z",
+    trophy: "M4 1H12V3H14V5H14V7H12V9H10V11H10V13H12V15H4V13H6V11H6V9H4V7H2V5H2V3H4V1ZM6 3V7H10V3H6Z",
+    code: "M5 3L3 5V7L5 9V7H7V5H5V3ZM11 3V5H9V7H11V9L13 7V5L11 3ZM7 11H9V13H7V11Z",
+    chart: "M2 13V15H14V13H2ZM2 7H4V12H2V7ZM6 9H8V12H6V9ZM10 5H12V12H10V5ZM6 3H8V5H6V3Z",
+  };
+  return (
+    <svg viewBox="0 0 16 16" className={`pixel-icon ${className}`} fill="currentColor">
+      <path d={icons[type]} />
+    </svg>
+  );
+};
+
 const milestones = [
   { phase: "Phase 1", title: "Foundation", progress: 100, tasks: ["Schema Design", "Auth Setup", "Base UI"], status: "complete" },
   { phase: "Phase 2", title: "Core Features", progress: 100, tasks: ["Workflows Engine", "Doc Guides", "API Layer"], status: "complete" },
@@ -88,11 +103,11 @@ export default function Dashboard() {
 
   const SidebarContent = ({ onClose }: { onClose?: () => void }) => (
     <>
-      <div className="p-6 pb-4 border-b border-[hsl(215_30%_12%)]">
+      <div className="p-6 pb-4 border-b border-white/[0.06]">
         <div className="flex items-center justify-between">
           <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer" data-testid="sidebar-logo">
             <div className="w-8 h-8 bg-[hsl(215_60%_50%)] flex items-center justify-center rounded-lg">
-              <Zap className="h-5 w-5 text-white" />
+              <PixelIcon type="lightning" className="h-5 w-5 text-white" />
             </div>
             <span className="font-bold text-lg tracking-tight text-white">lightning.ai</span>
           </button>
@@ -108,11 +123,11 @@ export default function Dashboard() {
         <button
           onClick={() => { setSidebarOpen(false); navigate("/leaderboard"); }}
           data-testid="sidebar-leaderboard"
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left btn-gradient text-white border border-[hsl(215_50%_30%/0.4)] font-bold text-sm tracking-wide"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left bg-[hsl(215_60%_50%)] text-white font-bold text-sm tracking-wide"
         >
           <Trophy className="h-4 w-4" />
           <span>Leaderboard</span>
-          <span className="ml-auto text-[8px] font-bold tracking-widest uppercase bg-white/15 text-white px-1.5 py-0.5 rounded">HOT</span>
+          <span className="ml-auto text-[8px] font-bold tracking-widest uppercase bg-[hsl(25_80%_50%/0.2)] text-[hsl(25_90%_60%)] px-1.5 py-0.5 rounded">HOT</span>
         </button>
       </div>
 
@@ -134,7 +149,7 @@ export default function Dashboard() {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-[hsl(215_30%_12%)]">
+      <div className="p-4 border-t border-white/[0.06]">
         <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest px-3">Demo Mode</div>
       </div>
     </>
@@ -142,26 +157,26 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="fixed top-0 left-0 right-0 z-[60] w-full bg-[hsl(215_20%_14%)] border-b border-[hsl(215_30%_18%)] px-6 py-2.5 flex items-center gap-3" data-testid="banner-demo">
+      <div className="fixed top-0 left-0 right-0 z-[60] w-full bg-[hsl(215_20%_14%)] border-b border-white/[0.06] px-6 py-2.5 flex items-center gap-3" data-testid="banner-demo">
         <div className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
           <Zap className="h-3 w-3 text-white/40" />
         </div>
         <span className="text-[12px] text-white/50 tracking-wide">Explore the Lightning AI Demo.</span>
         <button className="text-[12px] text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors" onClick={() => navigate("/")} data-testid="link-join-waitlist-banner">Join waitlist</button>
       </div>
-      <aside className="hidden lg:flex fixed left-0 top-[41px] bottom-0 w-60 z-50 flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)] backdrop-blur-xl">
+      <aside className="hidden lg:flex fixed left-0 top-[41px] bottom-0 w-60 z-50 flex-col border-r border-white/[0.06] bg-[hsl(220_25%_5%)] backdrop-blur-xl">
         <SidebarContent />
       </aside>
       {sidebarOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative w-64 flex flex-col border-r border-[hsl(215_30%_12%)] bg-[hsl(215_15%_4%)]">
+          <aside className="relative w-64 flex flex-col border-r border-white/[0.06] bg-[hsl(220_25%_5%)]">
             <SidebarContent onClose={() => setSidebarOpen(false)} />
           </aside>
         </div>
       )}
       <div className="lg:ml-60 flex flex-col min-h-screen pt-[41px]">
-        <header className="sticky top-[41px] z-40 border-b border-[hsl(215_30%_12%)] bg-black/60 backdrop-blur-xl">
+        <header className="sticky top-[41px] z-40 border-b border-white/[0.06] bg-[hsl(220_25%_5%/0.8)] backdrop-blur-xl">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button className="lg:hidden text-white/60 hover:text-white" onClick={() => setSidebarOpen(true)} data-testid="button-menu">
@@ -169,19 +184,19 @@ export default function Dashboard() {
               </button>
               <div className="lg:hidden flex items-center gap-2">
                 <div className="w-7 h-7 bg-[hsl(215_60%_50%)] flex items-center justify-center rounded-lg">
-                  <Zap className="h-4 w-4 text-white" />
+                  <PixelIcon type="lightning" className="h-4 w-4 text-white" />
                 </div>
                 <span className="font-bold text-base tracking-tight text-white">Demo Dashboard</span>
               </div>
               <div className="hidden lg:flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[hsl(215_60%_50%)] to-[hsl(260_50%_50%)] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-[hsl(215_60%_50%)] flex items-center justify-center">
                   <Users className="h-4 w-4 text-white" />
                 </div>
                 <span className="text-sm font-bold tracking-tight text-white">Demo User</span>
               </div>
             </div>
             <Button
-              className="btn-gradient text-white rounded-full h-10 px-6 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]"
+              className="bg-white text-black hover:bg-white/90 rounded-full h-10 px-6 text-[11px] font-bold tracking-widest border-0"
               onClick={() => navigate("/")}
               data-testid="button-join-waitlist-header"
             >
@@ -190,19 +205,21 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <main className="flex-1 px-6 lg:px-8 py-8">
+        <main className="flex-1 px-6 lg:px-8 py-8 section-radial">
           {activeTab === "dashboard" && (
             <div className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {[
-                  { label: "Overall Progress", value: `${totalProgress}%`, icon: <Target className="h-4 w-4" />, trend: "On Track" },
-                  { label: "Sats Earned", value: "48,250", icon: <Zap className="h-4 w-4" />, trend: "+1,250 today" },
-                  { label: "Workflows Done", value: "1 / 4", icon: <Layers className="h-4 w-4" />, trend: "3 in progress" },
-                  { label: "Active Phase", value: "Phase 3", icon: <Activity className="h-4 w-4" />, trend: "Lightning" },
+                  { label: "Overall Progress", value: `${totalProgress}%`, icon: <Target className="h-4 w-4" />, trend: "On Track", pixelIcon: false },
+                  { label: "Sats Earned", value: "48,250", icon: null, trend: "+1,250 today", pixelIcon: true },
+                  { label: "Workflows Done", value: "1 / 4", icon: <Layers className="h-4 w-4" />, trend: "3 in progress", pixelIcon: false },
+                  { label: "Active Phase", value: "Phase 3", icon: <Activity className="h-4 w-4" />, trend: "Lightning", pixelIcon: false },
                 ].map((stat, i) => (
-                  <div key={i} className="p-5 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.5)] hover:bg-[hsl(215_25%_10%/0.6)] transition-all" data-testid={`dashboard-stat-${i}`}>
+                  <div key={i} className="p-5 rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all" data-testid={`dashboard-stat-${i}`}>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="text-white/50">{stat.icon}</div>
+                      <div className="text-white/50">
+                        {stat.pixelIcon ? <PixelIcon type="lightning" className="h-4 w-4" /> : stat.icon}
+                      </div>
                       <span className="text-[9px] font-bold tracking-widest uppercase text-white/50 bg-white/5 px-2 py-0.5 rounded-full">{stat.trend}</span>
                     </div>
                     <div className="text-3xl font-bold tracking-tighter text-white mb-1">{stat.value}</div>
@@ -212,7 +229,7 @@ export default function Dashboard() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
+                <div className="lg:col-span-2 p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-bold tracking-tight">Milestone Progress</h3>
                     <span className="text-[10px] font-bold tracking-widest uppercase text-white/50">4 Phases</span>
@@ -220,7 +237,7 @@ export default function Dashboard() {
                   <div className="space-y-4">
                     {milestones.map((m, i) => (
                       <div key={i} className={`p-4 rounded-xl border transition-all ${
-                        m.status === "active" ? "border-[hsl(215_60%_50%/0.4)] bg-[hsl(215_40%_15%/0.3)]" : "border-[hsl(215_30%_12%)] bg-[hsl(215_20%_5%/0.3)]"
+                        m.status === "active" ? "border-[hsl(215_60%_50%/0.3)] bg-[hsl(215_40%_15%/0.2)]" : "border-white/[0.06] bg-white/[0.02]"
                       }`} data-testid={`milestone-${i}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
@@ -238,17 +255,17 @@ export default function Dashboard() {
                             m.progress === 100 ? "text-white/60" : m.progress > 0 ? "text-white" : "text-white/20"
                           }`}>{m.progress}%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-3">
+                        <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-3">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
-                              m.progress === 100 ? "bg-white/40" : m.progress > 0 ? "bg-white/25" : "bg-transparent"
+                              m.progress === 100 ? "bg-[hsl(25_80%_50%)]" : m.progress > 0 ? "bg-[hsl(215_60%_50%/0.6)]" : "bg-transparent"
                             }`}
                             style={{ width: `${m.progress}%` }}
                           />
                         </div>
                         <div className="flex gap-2">
                           {m.tasks.map((task, j) => (
-                            <span key={j} className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-[hsl(215_30%_15%/0.5)] rounded text-white/30">{task}</span>
+                            <span key={j} className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-white/[0.05] rounded text-white/30">{task}</span>
                           ))}
                         </div>
                       </div>
@@ -256,7 +273,7 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
+                <div className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-bold tracking-tight">Recent Activity</h3>
                     <Clock className="h-4 w-4 text-white/30" />
@@ -270,7 +287,7 @@ export default function Dashboard() {
                           item.type === "doc" ? "bg-white/5 text-white/50" :
                           "bg-white/5 text-white/50"
                         }`}>
-                          {item.type === "sats" ? <Zap className="h-3 w-3" /> :
+                          {item.type === "sats" ? <PixelIcon type="lightning" className="h-3 w-3" /> :
                            item.type === "deploy" ? <ArrowUpRight className="h-3 w-3" /> :
                            item.type === "doc" ? <FileText className="h-3 w-3" /> :
                            <Trophy className="h-3 w-3" />}
@@ -285,7 +302,7 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)]">
+              <div className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-lg font-bold tracking-tight">Sats Rewards Summary</h3>
                   <BarChart3 className="h-4 w-4 text-white/30" />
@@ -297,9 +314,9 @@ export default function Dashboard() {
                     { label: "Community Upvotes", amount: "8,200" },
                     { label: "Milestone Bonuses", amount: "3,250" },
                   ].map((reward, i) => (
-                    <div key={i} className="p-4 rounded-xl bg-[hsl(215_20%_8%/0.5)] border border-[hsl(215_30%_15%)]">
-                      <div className="flex items-center gap-1 text-white/70 mb-2">
-                        <Zap className="h-3 w-3" />
+                    <div key={i} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+                      <div className="flex items-center gap-1 text-[hsl(25_90%_55%)] mb-2">
+                        <PixelIcon type="lightning" className="h-3 w-3" />
                         <span className="text-lg font-bold tracking-tight">{reward.amount}</span>
                       </div>
                       <div className="text-[10px] font-bold tracking-widest uppercase text-white/30">{reward.label}</div>
@@ -317,7 +334,7 @@ export default function Dashboard() {
                   <h2 className="text-3xl font-bold tracking-tight mb-1">My Projects</h2>
                   <p className="text-sm text-white/40">Your ongoing and completed builds.</p>
                 </div>
-                <Button className="btn-gradient text-white rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border border-[hsl(215_50%_30%/0.4)]" data-testid="button-start-new-project">
+                <Button className="bg-white text-black hover:bg-white/90 rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border-0" data-testid="button-start-new-project">
                   + Start New Project
                 </Button>
               </div>
@@ -327,7 +344,7 @@ export default function Dashboard() {
                   <input
                     type="text"
                     placeholder="Search projects..."
-                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-[hsl(215_30%_15%)] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/20 transition-colors"
+                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-white/[0.08] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/20 transition-colors"
                     data-testid="input-search-projects"
                   />
                 </div>
@@ -345,12 +362,12 @@ export default function Dashboard() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {myProjects.map((project, i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] hover:bg-[hsl(215_25%_10%/0.4)] transition-all flex flex-col" data-testid={`project-card-${i}`}>
+                  <div key={i} className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all flex flex-col" data-testid={`project-card-${i}`}>
                     <div className="flex items-center justify-between mb-3">
                       <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${
                         project.status === "active" ? "bg-[hsl(215_60%_50%/0.15)] text-[hsl(215_70%_60%)]" :
-                        project.status === "completed" ? "bg-[hsl(140_50%_40%/0.15)] text-[hsl(140_60%_60%)]" :
-                        "bg-[hsl(40_60%_50%/0.15)] text-[hsl(40_70%_60%)]"
+                        project.status === "completed" ? "bg-[hsl(25_80%_50%/0.15)] text-[hsl(25_90%_60%)]" :
+                        "bg-white/10 text-white/50"
                       }`}>
                         {project.status}
                       </span>
@@ -358,10 +375,10 @@ export default function Dashboard() {
                     </div>
                     <h4 className="text-lg font-bold tracking-tight mb-1">{project.name}</h4>
                     <p className="text-xs text-white/40 mb-4 flex-1">{project.description}</p>
-                    <div className="w-full h-1.5 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-3">
+                    <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-3">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          project.progress === 100 ? "bg-[hsl(140_50%_45%)]" : "bg-[hsl(215_60%_50%/0.6)]"
+                          project.progress === 100 ? "bg-[hsl(25_80%_50%)]" : "bg-[hsl(215_60%_50%/0.6)]"
                         }`}
                         style={{ width: `${project.progress}%` }}
                       />
@@ -369,8 +386,8 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-white/30">{project.progress}% complete</span>
                       {project.status === "completed" && (
-                        <div className="flex items-center gap-1 text-white/50">
-                          <Zap className="h-3 w-3" />
+                        <div className="flex items-center gap-1 text-[hsl(25_90%_55%)]">
+                          <PixelIcon type="lightning" className="h-3 w-3" />
                           <span className="text-xs font-bold">{project.satsEarned.toLocaleString()}</span>
                         </div>
                       )}
@@ -395,7 +412,7 @@ export default function Dashboard() {
                   <input
                     type="text"
                     placeholder="Search workflows..."
-                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-[hsl(215_30%_15%)] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/20 transition-colors"
+                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-white/[0.08] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/20 transition-colors"
                     data-testid="input-search-workflows"
                   />
                 </div>
@@ -413,7 +430,7 @@ export default function Dashboard() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {workflows.map((wf, i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.3)] hover:bg-[hsl(215_25%_10%/0.4)] transition-all" data-testid={`dashboard-workflow-${i}`}>
+                  <div key={i} className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all" data-testid={`dashboard-workflow-${i}`}>
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-white/5 rounded text-white/50">{wf.category}</span>
                       {wf.progress === 100 ? (
@@ -427,10 +444,10 @@ export default function Dashboard() {
                     <h4 className="text-xl font-bold tracking-tight mb-2">{wf.title}</h4>
                     <p className="text-xs text-white/35 mb-3">{wf.description}</p>
                     <div className="text-sm text-white/40 mb-4">{wf.completed} of {wf.steps} lessons completed</div>
-                    <div className="w-full h-2 bg-[hsl(215_20%_10%)] rounded-full overflow-hidden mb-4">
+                    <div className="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden mb-4">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          wf.progress === 100 ? "bg-white/40" : wf.progress > 0 ? "bg-white/25" : "bg-transparent"
+                          wf.progress === 100 ? "bg-[hsl(25_80%_50%)]" : wf.progress > 0 ? "bg-[hsl(215_60%_50%/0.6)]" : "bg-transparent"
                         }`}
                         style={{ width: `${wf.progress}%` }}
                       />
@@ -438,8 +455,8 @@ export default function Dashboard() {
                     <Button
                       className={`w-full rounded-xl h-10 text-[11px] font-bold tracking-widest uppercase ${
                         wf.progress === 100
-                          ? "btn-gradient text-white border border-[hsl(215_50%_30%/0.3)]"
-                          : "btn-gradient-subtle text-white border border-[hsl(215_40%_20%/0.3)]"
+                          ? "bg-[hsl(215_60%_50%)] text-white hover:bg-[hsl(215_60%_45%)]"
+                          : "bg-white/5 border border-white/10 text-white hover:bg-white/10"
                       }`}
                       data-testid={`button-workflow-action-${i}`}
                     >
@@ -453,7 +470,7 @@ export default function Dashboard() {
 
         </main>
 
-        <footer className="border-t border-[hsl(215_30%_12%)] py-6 mt-auto pt-[5px] pb-[5px]">
+        <footer className="border-t border-white/[0.06] py-6 mt-auto pt-[5px] pb-[5px]">
           <div className="px-6 lg:px-8 flex items-center justify-between">
             <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Demo Mode · Data resets periodically</div>
             <Button variant="ghost" className="text-[10px] font-bold tracking-widest text-white/30 hover:text-[hsl(215_70%_60%)] rounded-full" onClick={() => navigate("/")} data-testid="button-footer-home">
