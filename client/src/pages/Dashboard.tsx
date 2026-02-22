@@ -222,7 +222,7 @@ export default function Dashboard() {
                       </div>
                       <span className="text-[9px] font-bold tracking-widest uppercase text-white/50 bg-white/5 px-2 py-0.5 rounded-full">{stat.trend}</span>
                     </div>
-                    <div className="text-3xl font-bold tracking-tighter text-white mb-1">{stat.value}</div>
+                    <div className="text-3xl font-light tracking-tight text-white mb-1">{stat.value}</div>
                     <div className="text-[10px] font-bold tracking-[0.3em] text-white/30 uppercase">{stat.label}</div>
                   </div>
                 ))}
@@ -231,7 +231,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-lg font-bold tracking-tight">Milestone Progress</h3>
+                    <h3 className="text-lg font-light tracking-tight">Milestone Progress</h3>
                     <span className="text-[10px] font-bold tracking-widest uppercase text-white/50">4 Phases</span>
                   </div>
                   <div className="space-y-4">
@@ -249,7 +249,7 @@ export default function Dashboard() {
                               <Circle className="h-4 w-4 text-white/20" />
                             )}
                             <span className="text-[10px] font-bold tracking-widest uppercase text-white/40">{m.phase}</span>
-                            <span className="font-bold text-sm">{m.title}</span>
+                            <span className="font-normal text-sm">{m.title}</span>
                           </div>
                           <span className={`text-sm font-bold tracking-tight ${
                             m.progress === 100 ? "text-white/60" : m.progress > 0 ? "text-white" : "text-white/20"
@@ -275,7 +275,7 @@ export default function Dashboard() {
 
                 <div className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-lg font-bold tracking-tight">Recent Activity</h3>
+                    <h3 className="text-lg font-light tracking-tight">Recent Activity</h3>
                     <Clock className="h-4 w-4 text-white/30" />
                   </div>
                   <div className="space-y-4">
@@ -304,7 +304,7 @@ export default function Dashboard() {
 
               <div className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03]">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-bold tracking-tight">Sats Rewards Summary</h3>
+                  <h3 className="text-lg font-light tracking-tight">Sats Rewards Summary</h3>
                   <BarChart3 className="h-4 w-4 text-white/30" />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -317,7 +317,7 @@ export default function Dashboard() {
                     <div key={i} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
                       <div className="flex items-center gap-1 text-[hsl(25_90%_55%)] mb-2">
                         <PixelIcon type="lightning" className="h-3 w-3" />
-                        <span className="text-lg font-bold tracking-tight">{reward.amount}</span>
+                        <span className="text-lg font-light tracking-tight">{reward.amount}</span>
                       </div>
                       <div className="text-[10px] font-bold tracking-widest uppercase text-white/30">{reward.label}</div>
                     </div>
@@ -331,7 +331,7 @@ export default function Dashboard() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-3xl font-bold tracking-tight mb-1">My Projects</h2>
+                  <h2 className="text-3xl font-light tracking-tight mb-1">My Projects</h2>
                   <p className="text-sm text-white/40">Your ongoing and completed builds.</p>
                 </div>
                 <Button className="bg-white text-black hover:bg-white/90 rounded-xl h-10 px-5 text-[11px] font-bold tracking-widest border-0" data-testid="button-start-new-project">
@@ -373,7 +373,7 @@ export default function Dashboard() {
                       </span>
                       <span className="text-[10px] font-bold tracking-widest uppercase text-white/50">{project.phase}</span>
                     </div>
-                    <h4 className="text-lg font-bold tracking-tight mb-1">{project.name}</h4>
+                    <h4 className="text-lg font-light tracking-tight mb-1">{project.name}</h4>
                     <p className="text-xs text-white/40 mb-4 flex-1">{project.description}</p>
                     <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-3">
                       <div
@@ -402,7 +402,7 @@ export default function Dashboard() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-3xl font-bold tracking-tight mb-1">Workflows</h2>
+                  <h2 className="text-3xl font-light tracking-tight mb-1">Workflows</h2>
                   <p className="text-sm text-white/40">Guides and crash courses to take your product from 0 to 1.</p>
                 </div>
               </div>
@@ -441,7 +441,7 @@ export default function Dashboard() {
                         <Circle className="h-4 w-4 text-white/20" />
                       )}
                     </div>
-                    <h4 className="text-xl font-bold tracking-tight mb-2">{wf.title}</h4>
+                    <h4 className="text-xl font-light tracking-tight mb-2">{wf.title}</h4>
                     <p className="text-xs text-white/35 mb-3">{wf.description}</p>
                     <div className="text-sm text-white/40 mb-4">{wf.completed} of {wf.steps} lessons completed</div>
                     <div className="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden mb-4">

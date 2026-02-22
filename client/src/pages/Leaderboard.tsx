@@ -165,7 +165,7 @@ export default function Leaderboard() {
                     <PixelIcon type="lightning" className="h-7 w-7 text-[hsl(215_60%_50%)]" />
                   </div>
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-1 text-gray-900" data-testid="featured-product-name">{featuredProduct.name}</h2>
+                    <h2 className="text-2xl md:text-3xl font-light tracking-tight mb-1 text-gray-900" data-testid="featured-product-name">{featuredProduct.name}</h2>
                     <p className="text-gray-400 text-sm">
                       {featuredProduct.category} · Built by <span className="text-gray-600">{featuredProduct.author}</span>
                     </p>
@@ -173,7 +173,7 @@ export default function Leaderboard() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div className="text-2xl font-bold tracking-tighter flex items-center gap-2 text-gray-900" data-testid="featured-upvotes">
+                    <div className="text-2xl font-light tracking-tight flex items-center gap-2 text-gray-900" data-testid="featured-upvotes">
                       <PixelIcon type="lightning" className="h-4 w-4 text-[hsl(215_60%_50%)]" />
                       {featuredProduct.upvotes.toLocaleString()}
                     </div>
@@ -216,7 +216,7 @@ export default function Leaderboard() {
         <section className="container mx-auto px-6 py-8">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-bold tracking-tight">All Products</h2>
+              <h2 className="text-2xl font-light tracking-tight">All Products</h2>
               <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-white/[0.06] px-2 py-1 rounded-full">
                 {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
               </span>
@@ -231,7 +231,7 @@ export default function Leaderboard() {
                 data-testid={`product-row-${product.id}`}
               >
                 <div className="flex items-center gap-4 md:gap-6 flex-1 min-w-0">
-                  <div className={`text-2xl font-bold w-8 text-center shrink-0 ${
+                  <div className={`text-2xl font-light w-8 text-center shrink-0 ${
                     i === 0 ? "text-[hsl(215_70%_60%)]" : i === 1 ? "text-[hsl(215_50%_45%)]" : i === 2 ? "text-[hsl(25_70%_50%)]" : "text-white/15"
                   }`}>{i + 1}</div>
                   <div className="w-12 h-12 rounded-xl bg-white/[0.03] flex items-center justify-center shrink-0 border border-white/[0.08]">
@@ -239,7 +239,7 @@ export default function Leaderboard() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-bold text-base md:text-lg truncate" data-testid={`text-product-name-${product.id}`}>{product.name}</h4>
+                      <h4 className="font-normal text-base md:text-lg truncate" data-testid={`text-product-name-${product.id}`}>{product.name}</h4>
                       {product.url && (
                         <ExternalLink className="h-3 w-3 text-white/20 shrink-0" />
                       )}
@@ -252,7 +252,7 @@ export default function Leaderboard() {
                 </div>
                 <div className="flex items-center gap-4 md:gap-6 shrink-0 ml-4">
                   <div className="text-right hidden sm:block">
-                    <div className="text-xl font-bold tracking-tighter" data-testid={`text-upvotes-${product.id}`}>{product.upvotes.toLocaleString()}</div>
+                    <div className="text-xl font-light tracking-tight" data-testid={`text-upvotes-${product.id}`}>{product.upvotes.toLocaleString()}</div>
                     <div className="text-[9px] text-white/30 uppercase tracking-widest">Sats</div>
                   </div>
                   <Button
@@ -275,7 +275,7 @@ export default function Leaderboard() {
               <div className="w-16 h-16 rounded-2xl bg-white/[0.03] flex items-center justify-center mx-auto mb-6 border border-white/[0.08]">
                 <Search className="h-6 w-6 text-white/20" />
               </div>
-              <h3 className="text-xl font-bold mb-2">No products found</h3>
+              <h3 className="text-xl font-light mb-2">No products found</h3>
               <p className="text-white/40 text-sm">Try a different search or category.</p>
             </div>
           )}
@@ -284,7 +284,7 @@ export default function Leaderboard() {
         <section className="container mx-auto px-6 py-8">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-bold tracking-tight">Your Products</h2>
+              <h2 className="text-2xl font-light tracking-tight">Your Products</h2>
               <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)] bg-white/[0.06] px-2 py-1 rounded-full">
                 {products.filter(p => p.author === "@satoshi_dev").length} launched
               </span>
@@ -310,24 +310,24 @@ export default function Leaderboard() {
                       <PixelIcon type="lightning" className="h-4 w-4 text-[hsl(215_60%_50%)]" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-bold text-sm truncate" data-testid={`your-product-name-${product.id}`}>{product.name}</h4>
+                      <h4 className="font-normal text-sm truncate" data-testid={`your-product-name-${product.id}`}>{product.name}</h4>
                       <span className="text-[9px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">{product.category}</span>
                     </div>
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     <div className="text-center p-2 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                      <div className="text-lg font-bold tracking-tighter">{product.upvotes.toLocaleString()}</div>
+                      <div className="text-lg font-light tracking-tight">{product.upvotes.toLocaleString()}</div>
                       <div className="text-[8px] text-white/30 uppercase tracking-widest">Upvotes</div>
                     </div>
                     <div className="text-center p-2 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                      <div className="text-lg font-bold tracking-tighter flex items-center justify-center gap-1">
+                      <div className="text-lg font-light tracking-tight flex items-center justify-center gap-1">
                         <PixelIcon type="lightning" className="h-3 w-3 text-[hsl(25_90%_55%)]" />
                         {(product.upvotes * 21).toLocaleString()}
                       </div>
                       <div className="text-[8px] text-white/30 uppercase tracking-widest">Sats Earned</div>
                     </div>
                     <div className="text-center p-2 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                      <div className="text-lg font-bold tracking-tighter text-[hsl(25_90%_55%)]">
+                      <div className="text-lg font-light tracking-tight text-[hsl(25_90%_55%)]">
                         #{products.sort((a, b) => b.upvotes - a.upvotes).findIndex(p => p.id === product.id) + 1}
                       </div>
                       <div className="text-[8px] text-white/30 uppercase tracking-widest">Rank</div>
@@ -341,7 +341,7 @@ export default function Leaderboard() {
               <div className="w-14 h-14 rounded-2xl bg-white/[0.03] flex items-center justify-center mx-auto mb-4 border border-white/[0.08]">
                 <PixelIcon type="lightning" className="h-6 w-6 text-white/20" />
               </div>
-              <h3 className="text-lg font-bold mb-2">No products yet</h3>
+              <h3 className="text-lg font-light mb-2">No products yet</h3>
               <p className="text-white/40 text-sm mb-6">Launch your first AI product and start earning sats.</p>
               <Button className="bg-[hsl(25_90%_55%)] text-white hover:bg-[hsl(25_85%_50%)] rounded-xl h-10 px-6 text-[11px] font-bold tracking-widest" data-testid="button-launch-first">
                 Launch Your First Product
@@ -360,7 +360,7 @@ export default function Leaderboard() {
                   </div>
                   <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_60%_50%)]">Ongoing Cohorts</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">Join a Builder Cohort</h2>
+                <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-2">Join a Builder Cohort</h2>
                 <p className="text-sm text-white/40 max-w-lg">Structured programs for creators and developers to build, ship, and earn together.</p>
               </div>
             </div>
@@ -377,7 +377,7 @@ export default function Leaderboard() {
                     </span>
                     <span className="text-[10px] text-white/30 font-bold tracking-widest uppercase">{cohort.duration}</span>
                   </div>
-                  <h3 className="text-xl font-bold tracking-tight mb-4">{cohort.title}</h3>
+                  <h3 className="text-xl font-light tracking-tight mb-4">{cohort.title}</h3>
                   <div className="space-y-2.5 mb-6 flex-1">
                     {cohort.features.map((feature, j) => (
                       <div key={j} className="flex items-center gap-2.5 text-sm text-white/50">

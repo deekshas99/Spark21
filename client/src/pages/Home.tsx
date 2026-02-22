@@ -561,8 +561,8 @@ export default function Home() {
                       <span key={j} className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-white/[0.06] rounded text-[hsl(215_70%_60%)]">{tag}</span>
               ))}
             </div>
-                  <h4 className="text-xl font-bold mb-2 tracking-tight text-white">{workflow.title}</h4>
-                  <p className="text-sm text-white/50 mb-4 leading-relaxed font-light">{workflow.description}</p>
+                  <h4 className="text-xl font-light mb-2 tracking-tight text-white">{workflow.title}</h4>
+                  <p className="text-sm text-white/60 mb-4 leading-relaxed font-normal">{workflow.description}</p>
                   <div className="flex items-center gap-4 text-xs text-white/40 mb-4">
                     <div className="flex items-center gap-1.5">
                       <ChevronRight className="h-3.5 w-3.5 text-[hsl(215_60%_50%/0.6)]" /> <span>{workflow.steps} steps</span>
@@ -657,8 +657,8 @@ export default function Home() {
                   <div className="mb-3">
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
                       <div className="flex-1 min-w-0">
-                        <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-white mb-1.5" data-testid={`stat-value-${i}`}>{stat.value}</div>
-                        <div className="text-xs text-white/50 font-light">{stat.subtitle}</div>
+                        <div className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-1.5" data-testid={`stat-value-${i}`}>{stat.value}</div>
+                        <div className="text-xs text-white/50 font-normal">{stat.subtitle}</div>
                   </div>
                       <div className="px-2 md:px-2.5 py-1 bg-white/[0.06] rounded-full text-[9px] md:text-[10px] font-bold text-[hsl(215_70%_60%)] tracking-wide md:tracking-widest uppercase whitespace-nowrap self-start sm:self-auto">{stat.trend}</div>
                     </div>
@@ -708,8 +708,8 @@ export default function Home() {
                           <span className="text-[10px] font-bold tracking-widest uppercase text-white/30">{item.step}</span>
                           <span className="px-2 py-0.5 bg-[hsl(25_80%_50%/0.15)] border border-[hsl(25_80%_50%/0.3)] rounded-full text-[9px] font-bold tracking-widest uppercase text-[hsl(25_90%_60%)]">{item.sats}</span>
                     </div>
-                        <h4 className="text-lg font-bold mb-2 tracking-tight">{item.title}</h4>
-                        <p className="text-sm text-white/50 leading-relaxed font-light">{item.desc}</p>
+                        <h4 className="text-lg font-light mb-2 tracking-tight text-white">{item.title}</h4>
+                        <p className="text-sm text-white/60 leading-relaxed font-normal">{item.desc}</p>
                     </div>
                   </div>
                     {i < 2 && (
@@ -723,8 +723,8 @@ export default function Home() {
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-[2rem] p-6 md:p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-1">Example: Building Your First AI Product</h3>
-                  <p className="text-sm text-white/50">See how sats accumulate as you progress</p>
+                  <h3 className="text-xl md:text-2xl font-light tracking-tight mb-1 text-white">Example: Building Your First AI Product</h3>
+                  <p className="text-sm text-white/60 font-normal">See how sats accumulate as you progress</p>
               </div>
                 <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[hsl(215_60%_50%/0.15)] border border-[hsl(215_60%_50%/0.3)] rounded-full">
                   <Zap className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" />
@@ -759,7 +759,7 @@ export default function Home() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1.5">
-                        <h4 className="text-sm font-bold text-white truncate">{item.step}</h4>
+                        <h4 className="text-sm font-normal text-white truncate">{item.step}</h4>
                         <div className={`ml-2 px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${
                           item.completed 
                             ? "bg-[hsl(25_80%_50%/0.2)] border border-[hsl(25_80%_50%/0.4)] text-[hsl(25_90%_60%)]" 
@@ -785,7 +785,7 @@ export default function Home() {
               <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
                     <div>
                   <div className="text-xs text-white/40 mb-0.5">Total Potential Earnings</div>
-                  <div className="text-2xl font-bold text-[hsl(25_90%_55%)]">2,250 sats</div>
+                  <div className="text-2xl font-light text-[hsl(25_90%_55%)]">2,250 sats</div>
                     </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button className="bg-[hsl(25_90%_55%)] text-white hover:bg-[hsl(25_85%_50%)] rounded-xl px-6 h-10 text-xs font-bold tracking-wider" data-testid="button-start-earning">
@@ -808,7 +808,7 @@ export default function Home() {
                   <PixelIcon type="rocket" className="h-5 w-5 text-white" />
               </div>
                 <h3 className="text-2xl font-light mb-3 tracking-tight text-white">Lightning APKs</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-6">Deploy native Android packages with integrated Lightning payments. Scale your AI tool with global, instant settlement.</p>
+                <p className="text-sm text-white/60 leading-relaxed mb-6 font-normal">Deploy native Android packages with integrated Lightning payments. Scale your AI tool with global, instant settlement.</p>
                 <ul className="space-y-3 text-sm text-white/60">
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Automated build pipeline</span></li>
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Pre-built SATs wallet integration</span></li>
@@ -820,7 +820,7 @@ export default function Home() {
                   <ChevronRight className="text-[hsl(215_70%_60%)] h-5 w-5" />
                 </div>
                 <h3 className="text-2xl font-light mb-3 tracking-tight text-white">Workflows & Guides</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-6">A comprehensive library of AI development blueprints. Move from idea to execution with milestone-driven guidance.</p>
+                <p className="text-sm text-white/60 leading-relaxed mb-6 font-normal">A comprehensive library of AI development blueprints. Move from idea to execution with milestone-driven guidance.</p>
                 <ul className="space-y-3 text-sm text-white/60">
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Visual workflow builder</span></li>
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Interactive document guides</span></li>
@@ -932,7 +932,7 @@ export default function Home() {
                           </div>
                         </div>
                         <div className="text-right flex-shrink-0">
-                          <div className="text-lg font-bold text-white truncate" data-testid={`text-upvotes-${product.id}`}>
+                          <div className="text-lg font-light text-white truncate" data-testid={`text-upvotes-${product.id}`}>
                             ${product.upvotes.toLocaleString()}
                           </div>
                           <div className="text-[9px] text-white/40 uppercase tracking-wider">Dollars</div>
@@ -940,7 +940,7 @@ export default function Home() {
                       </div>
 
                       <div className="flex-1 mb-3 min-w-0 w-full">
-                        <h4 className="font-bold text-sm mb-1 text-white line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
+                        <h4 className="font-normal text-sm mb-1 text-white line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
                           {product.name}
                         </h4>
                         <p className="text-[11px] text-white/40 truncate">
@@ -988,7 +988,7 @@ export default function Home() {
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/[0.06] mb-6 border border-white/[0.08]">
                   <Trophy className="h-10 w-10 text-white/40" />
             </div>
-                <h3 className="text-2xl font-bold text-white mb-3">No products yet</h3>
+                <h3 className="text-2xl font-light text-white mb-3">No products yet</h3>
                 <p className="text-white/60 mb-6">Be the first to launch your product on the leaderboard!</p>
                 <Button
                   className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 font-bold"
@@ -1051,7 +1051,7 @@ export default function Home() {
                     </span>
                     <span className="text-[10px] text-white/30 font-bold tracking-widest uppercase">{cohort.duration}</span>
                   </div>
-                  <h3 className="text-xl font-bold tracking-tight mb-3">{cohort.title}</h3>
+                  <h3 className="text-xl font-light tracking-tight mb-3 text-white">{cohort.title}</h3>
                   <div className="space-y-2 mb-5 flex-1">
                     {cohort.features.map((feature, j) => (
                       <div key={j} className="flex items-center gap-2 text-sm text-white/50">
@@ -1162,7 +1162,7 @@ export default function Home() {
                               <stat.icon className="h-6 w-6 text-white" />
                             </div>
                             <div>
-                              <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                              <div className="text-3xl font-light text-white mb-1">{stat.value}</div>
                               <div className="text-xs text-white/60 font-medium uppercase tracking-wider">{stat.label}</div>
                             </div>
                           </div>
@@ -1230,7 +1230,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold tracking-widest uppercase text-white/60 mb-4">Product</h4>
+              <h4 className="text-sm font-medium tracking-widest uppercase text-white/60 mb-4">Product</h4>
               <ul className="space-y-3">
                 <li>
                   <a href="#workflows" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">Tested Workflows</a>
@@ -1248,7 +1248,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold tracking-widest uppercase text-white/60 mb-4">Community</h4>
+              <h4 className="text-sm font-medium tracking-widest uppercase text-white/60 mb-4">Community</h4>
               <ul className="space-y-3">
                 <li>
                   <a href="#leaderboard" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">View Leaderboard</a>
@@ -1266,7 +1266,7 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold tracking-widest uppercase text-white/60 mb-4">Resources</h4>
+              <h4 className="text-sm font-medium tracking-widest uppercase text-white/60 mb-4">Resources</h4>
               <ul className="space-y-3">
                 <li>
                   <a href="#blogs" className="text-sm text-white/50 hover:text-[hsl(215_70%_60%)] transition-colors">Blogs</a>
@@ -1314,7 +1314,7 @@ export default function Home() {
                   <div className="text-xs text-white/40 uppercase tracking-widest mb-3 font-medium">
                     Question {currentQuestion} of 3
                   </div>
-                  <DialogTitle className="text-3xl font-bold text-white mb-0 leading-tight tracking-tight">
+                  <DialogTitle className="text-3xl font-light text-white mb-0 leading-tight tracking-tight">
                     {currentQuestion === 1 && "What stage are you currently in?"}
                     {currentQuestion === 2 && "What is your biggest problem you face right now while creating an AI product?"}
                     {currentQuestion === 3 && "What best describes your build intensity?"}
@@ -1523,7 +1523,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-4xl font-bold text-white text-center mb-4 tracking-tight"
+              className="text-4xl font-light text-white text-center mb-4 tracking-tight"
             >
               You're on the list!
             </motion.h3>
