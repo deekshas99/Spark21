@@ -939,20 +939,20 @@ export default function Home() {
                             </span>
                           </Button>
                         )}
-                      </div>
+                  </div>
                       <div className="flex-1 w-full min-w-0">
                         <div className="flex items-center gap-2 mb-3">
                           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20 flex-shrink-0">
                             <Trophy className="h-5 w-5 text-yellow-400" />
-                          </div>
+                  </div>
                           <div className="min-w-0">
                             <div className="text-[10px] font-bold tracking-widest uppercase text-yellow-400 mb-0.5">#1 Top Product</div>
                             <div className="flex items-center gap-1.5">
                               <Flame className="h-3.5 w-3.5 text-yellow-400 flex-shrink-0" />
                               <span className="text-xs text-white/60 truncate">Most Voted</span>
-                            </div>
-                          </div>
-                        </div>
+                    </div>
+                    </div>
+                  </div>
                         <h3 className="text-xl md:text-2xl font-bold text-white mb-2 tracking-tight line-clamp-2 break-words" data-testid={`text-product-name-${displayProducts[0].id}`}>
                           {displayProducts[0].name}
                         </h3>
@@ -963,94 +963,94 @@ export default function Home() {
                           <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl px-4 py-3 backdrop-blur-sm border border-white/10 min-w-0">
                             <div className="text-2xl md:text-3xl font-bold text-white mb-0.5 truncate" data-testid={`text-upvotes-${displayProducts[0].id}`}>
                               ${displayProducts[0].upvotes.toLocaleString()}
-                            </div>
+                </div>
                             <div className="text-[10px] text-white/50 uppercase tracking-wider">Total Dollars</div>
+            </div>
+          </div>
+              </div>
+                    </div>
+                  </div>
+            </div>
+            
+                {/* Other Products */}
+                {displayProducts.slice(1, 4).map((product, i) => (
+                <div
+                  key={product.id}
+                  className="group relative w-full transition-transform duration-200 hover:-translate-y-2"
+                >
+                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-1 h-full w-full min-h-[350px]">
+                    <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 h-full w-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300 overflow-hidden">
+                      {/* Rank Badge */}
+                      <div className="flex items-center justify-between mb-4 gap-2 min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold flex-shrink-0 ${
+                            i === 0 ? 'bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 text-yellow-400 border border-yellow-500/20' :
+                            i === 1 ? 'bg-gradient-to-br from-gray-400/30 to-gray-500/20 text-gray-300 border border-gray-400/20' :
+                            i === 2 ? 'bg-gradient-to-br from-orange-500/30 to-orange-600/20 text-orange-400 border border-orange-500/20' :
+                            'bg-gradient-to-br from-white/10 to-white/5 text-white/60 border border-white/10'
+                          }`}>
+                            #{i + 2}
+                    </div>
+                          {i < 3 && (
+                            <div className="flex items-center gap-1 flex-shrink-0">
+                              <TrendingUp className="h-4 w-4 text-white/60" />
+                              <span className="text-xs text-white/60 font-medium">Trending</span>
+                  </div>
+                          )}
+                    </div>
+                        <div className="text-right flex-shrink-0 min-w-0">
+                          <div className="text-xl md:text-2xl font-bold text-white mb-1 truncate" data-testid={`text-upvotes-${product.id}`}>
+                            ${product.upvotes.toLocaleString()}
                           </div>
+                          <div className="text-[10px] text-white/50 uppercase tracking-wider">Dollars</div>
                         </div>
+                      </div>
+
+                      {/* Product Info */}
+                      <div className="flex-1 mb-4 min-w-0 w-full">
+                        <h4 className="font-bold text-base md:text-lg mb-2 text-white line-clamp-2 break-words" data-testid={`text-product-name-${product.id}`}>
+                          {product.name}
+                        </h4>
+                        <p className="text-xs text-white/50 uppercase tracking-wider mb-3 truncate">
+                          {product.category}
+                        </p>
+                        <p className="text-sm text-white/60 truncate">
+                          by {product.author}
+                        </p>
+                      </div>
+
+                      {/* Button */}
+                      <div className="mt-auto">
+                        {hasRealProducts ? (
+                    <Button 
+                            className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-10 text-xs font-bold tracking-wide transition-all duration-300"
+                            data-testid={`button-upvote-${product.id}`}
+                      onClick={() => upvoteMutation.mutate(product.id)}
+                      disabled={upvoteMutation.isPending}
+                          >
+                            <span className="flex items-center gap-2">
+                              <TrendingUp className="h-3.5 w-3.5" />
+                              Upvote
+                            </span>
+                    </Button>
+                        ) : (
+                          <Button
+                            className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-10 text-xs font-bold tracking-wide transition-all duration-300"
+                            data-testid={`button-view-product-${product.id}`}
+                            onClick={() => navigate("/leaderboard")}
+                          >
+                            <span className="flex items-center gap-2">
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              View Product
+                            </span>
+                          </Button>
+                        )}
                       </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Other Products */}
-                {displayProducts.slice(1, 4).map((product, i) => (
-                  <div
-                    key={product.id}
-                    className="group relative w-full transition-transform duration-200 hover:-translate-y-2"
-                  >
-                    <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-1 h-full w-full min-h-[350px]">
-                      <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 h-full w-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300 overflow-hidden">
-                        {/* Rank Badge */}
-                        <div className="flex items-center justify-between mb-4 gap-2 min-w-0">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold flex-shrink-0 ${
-                              i === 0 ? 'bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 text-yellow-400 border border-yellow-500/20' :
-                              i === 1 ? 'bg-gradient-to-br from-gray-400/30 to-gray-500/20 text-gray-300 border border-gray-400/20' :
-                              i === 2 ? 'bg-gradient-to-br from-orange-500/30 to-orange-600/20 text-orange-400 border border-orange-500/20' :
-                              'bg-gradient-to-br from-white/10 to-white/5 text-white/60 border border-white/10'
-                            }`}>
-                              #{i + 2}
-                            </div>
-                            {i < 3 && (
-                              <div className="flex items-center gap-1 flex-shrink-0">
-                                <TrendingUp className="h-4 w-4 text-white/60" />
-                                <span className="text-xs text-white/60 font-medium">Trending</span>
-                              </div>
-                            )}
-                          </div>
-                          <div className="text-right flex-shrink-0 min-w-0">
-                            <div className="text-xl md:text-2xl font-bold text-white mb-1 truncate" data-testid={`text-upvotes-${product.id}`}>
-                              ${product.upvotes.toLocaleString()}
-                            </div>
-                            <div className="text-[10px] text-white/50 uppercase tracking-wider">Dollars</div>
-                          </div>
-                        </div>
-
-                        {/* Product Info */}
-                        <div className="flex-1 mb-4 min-w-0 w-full">
-                          <h4 className="font-bold text-base md:text-lg mb-2 text-white line-clamp-2 break-words" data-testid={`text-product-name-${product.id}`}>
-                            {product.name}
-                          </h4>
-                          <p className="text-xs text-white/50 uppercase tracking-wider mb-3 truncate">
-                            {product.category}
-                          </p>
-                          <p className="text-sm text-white/60 truncate">
-                            by {product.author}
-                          </p>
-                        </div>
-
-                        {/* Button */}
-                        <div className="mt-auto">
-                          {hasRealProducts ? (
-                            <Button
-                              className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-10 text-xs font-bold tracking-wide transition-all duration-300"
-                              data-testid={`button-upvote-${product.id}`}
-                              onClick={() => upvoteMutation.mutate(product.id)}
-                              disabled={upvoteMutation.isPending}
-                            >
-                              <span className="flex items-center gap-2">
-                                <TrendingUp className="h-3.5 w-3.5" />
-                                Upvote
-                              </span>
-                            </Button>
-                          ) : (
-                            <Button
-                              className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-10 text-xs font-bold tracking-wide transition-all duration-300"
-                              data-testid={`button-view-product-${product.id}`}
-                              onClick={() => navigate("/leaderboard")}
-                            >
-                              <span className="flex items-center gap-2">
-                                <ArrowUpRight className="h-3.5 w-3.5" />
-                                View Product
-                              </span>
-                            </Button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              ))}
+            </div>
             ) : (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -1061,7 +1061,7 @@ export default function Home() {
               >
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/[0.04] mb-6 border border-white/[0.08]">
                   <Trophy className="h-10 w-10 text-white/30" />
-                </div>
+            </div>
                 <h3 className="text-2xl font-light text-white mb-3">No products yet</h3>
                 <p className="text-white/50 mb-6">Be the first to launch your product on the leaderboard!</p>
                 <Button
