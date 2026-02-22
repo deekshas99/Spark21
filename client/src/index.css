@@ -30,39 +30,38 @@
   --color-ring: hsl(var(--ring));
 }
 
-/* DARK BLUE ACCENT THEME */
 :root {
-  --accent-blue: 215 60% 50%;
-  --accent-blue-muted: 215 40% 30%;
-  --accent-blue-bright: 215 70% 60%;
+  --accent-warm: 30 70% 50%;
+  --accent-warm-muted: 25 40% 30%;
+  --accent-warm-bright: 35 80% 60%;
 
   --background: 0 0% 2%;
   --foreground: 0 0% 100%;
 
-  --card: 215 30% 8%;
+  --card: 20 15% 8%;
   --card-foreground: 0 0% 100%;
 
-  --popover: 215 20% 6%;
+  --popover: 15 10% 6%;
   --popover-foreground: 0 0% 100%;
 
   --primary: 0 0% 100%;
   --primary-foreground: 0 0% 0%;
 
-  --secondary: 215 30% 15%;
+  --secondary: 20 15% 15%;
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 215 15% 12%;
+  --muted: 15 10% 12%;
   --muted-foreground: 0 0% 60%;
 
-  --accent: 215 60% 50%;
+  --accent: 30 70% 50%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 215 30% 20%;
-  --input: 215 20% 18%;
-  --ring: 215 60% 50%;
+  --border: 20 15% 18%;
+  --input: 15 10% 16%;
+  --ring: 30 70% 50%;
 
   --radius: 1.5rem;
   
@@ -134,37 +133,37 @@
   }
 
   .btn-gradient {
-    background: linear-gradient(135deg, hsl(215 60% 50%) 0%, hsl(215 50% 30%) 50%, hsl(0 0% 5%) 100%);
+    background: linear-gradient(135deg, hsl(30 70% 50%) 0%, hsl(25 50% 30%) 50%, hsl(0 0% 5%) 100%);
     transition: all 0.3s ease;
   }
   .btn-gradient:hover {
-    background: linear-gradient(135deg, hsl(215 65% 55%) 0%, hsl(215 55% 35%) 50%, hsl(0 0% 8%) 100%);
+    background: linear-gradient(135deg, hsl(35 75% 55%) 0%, hsl(28 55% 35%) 50%, hsl(0 0% 8%) 100%);
   }
 
   .btn-gradient-subtle {
-    background: linear-gradient(135deg, hsl(215 40% 25%) 0%, hsl(215 30% 12%) 60%, hsl(0 0% 4%) 100%);
+    background: linear-gradient(135deg, hsl(25 40% 25%) 0%, hsl(20 25% 12%) 60%, hsl(0 0% 4%) 100%);
     transition: all 0.3s ease;
   }
   .btn-gradient-subtle:hover {
-    background: linear-gradient(135deg, hsl(215 45% 30%) 0%, hsl(215 35% 16%) 60%, hsl(0 0% 6%) 100%);
+    background: linear-gradient(135deg, hsl(28 45% 30%) 0%, hsl(22 30% 16%) 60%, hsl(0 0% 6%) 100%);
   }
 
   .hero-gradient {
     background:
-      radial-gradient(ellipse 90% 50% at 75% 30%, hsla(215 55% 22% / 0.8), transparent 70%),
-      radial-gradient(ellipse 70% 60% at 90% 60%, hsla(220 50% 16% / 0.6), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 20% 50%, hsla(225 45% 14% / 0.4), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 20%, hsla(30 60% 25% / 0.6), transparent 60%),
+      radial-gradient(ellipse 90% 50% at 75% 40%, hsla(20 50% 18% / 0.5), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 20% 60%, hsla(15 40% 12% / 0.4), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 60% 80%, hsla(25 45% 10% / 0.3), transparent 50%),
       linear-gradient(180deg,
-        hsl(220 30% 8%) 0%,
-        hsl(218 40% 12%) 15%,
-        hsl(215 45% 15%) 30%,
-        hsl(215 35% 10%) 55%,
-        hsl(220 20% 5%) 75%,
+        hsl(20 20% 6%) 0%,
+        hsl(25 30% 10%) 15%,
+        hsl(30 35% 14%) 30%,
+        hsl(20 25% 8%) 55%,
+        hsl(15 15% 4%) 75%,
         hsl(0 0% 2%) 100%
       );
   }
   
-  /* Tech animation background */
   .tech-bg-animation {
     position: absolute;
     inset: 0;
@@ -176,8 +175,8 @@
     position: absolute;
     inset: 0;
     background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(255, 200, 120, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 200, 120, 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
     animation: gridMove 20s linear infinite;
     opacity: 0.4;
@@ -188,8 +187,8 @@
     position: absolute;
     inset: 0;
     background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      linear-gradient(rgba(255, 200, 120, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 200, 120, 0.02) 1px, transparent 1px);
     background-size: 120px 120px;
     animation: gridMove 30s linear infinite reverse;
   }
@@ -197,7 +196,7 @@
   .tech-particles {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(255, 180, 100, 0.1) 1px, transparent 1px);
     background-size: 200px 200px;
     animation: particleFloat 25s ease-in-out infinite;
     opacity: 0.3;
@@ -207,143 +206,69 @@
     position: absolute;
     inset: 0;
     background: 
-      linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%),
-      linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+      linear-gradient(90deg, transparent 0%, rgba(255, 200, 120, 0.04) 50%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, rgba(255, 200, 120, 0.04) 50%, transparent 100%);
     background-size: 300px 300px;
     animation: circuitPulse 15s ease-in-out infinite;
     opacity: 0.2;
   }
   
   @keyframes gridMove {
-    0% {
-      transform: translate(0, 0);
-    }
-    100% {
-      transform: translate(60px, 60px);
-    }
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
   }
   
   @keyframes particleFloat {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -30px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
   }
   
   @keyframes circuitPulse {
-    0%, 100% {
-      opacity: 0.1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.3;
-      transform: scale(1.05);
-    }
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.05); }
   }
   
-  /* Scroll animations */
   @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   
   @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
   }
   
   @keyframes slideInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
   }
   
   @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
   }
   
   @keyframes shimmer {
-    0% {
-      background-position: -1000px 0;
-    }
-    100% {
-      background-position: 1000px 0;
-    }
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
   }
   
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
+  .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+  .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+  .animate-scale-in { animation: scaleIn 0.5s ease-out forwards; }
+  .animate-slide-in-left { animation: slideInLeft 0.6s ease-out forwards; }
+  .animate-slide-in-right { animation: slideInRight 0.6s ease-out forwards; }
   
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-  }
+  .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-hover:hover { transform: translateY(-4px); }
   
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
-  }
-  
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
-  }
-  
-  .animate-slide-in-right {
-    animation: slideInRight 0.6s ease-out forwards;
-  }
-  
-  /* Card hover effects */
-  .card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .card-hover:hover {
-    transform: translateY(-4px);
-  }
-  
-  /* Button pulse effect */
-  .btn-pulse {
-    position: relative;
-    overflow: hidden;
-  }
-  
+  .btn-pulse { position: relative; overflow: hidden; }
   .btn-pulse::before {
     content: '';
     position: absolute;
@@ -356,25 +281,14 @@
     transform: translate(-50%, -50%);
     transition: width 0.6s, height 0.6s;
   }
+  .btn-pulse:hover::before { width: 300px; height: 300px; }
   
-  .btn-pulse:hover::before {
-    width: 300px;
-    height: 300px;
-  }
-  
-  /* Shimmer effect for stats */
   .shimmer {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.1),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
     background-size: 1000px 100%;
     animation: shimmer 2s infinite;
   }
   
-  /* Radial gradient utility */
   .bg-gradient-radial {
     background: radial-gradient(circle, var(--tw-gradient-stops));
   }
