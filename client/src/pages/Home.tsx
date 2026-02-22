@@ -934,162 +934,73 @@ export default function Home() {
                 viewport={{ once: true, margin: "-50px" }}
                 variants={containerVariants}
               >
-                {/* Featured Product */}
-                <motion.div
-                  key={displayProducts[0].id}
-                  variants={itemVariants}
-                  className="w-full"
-                >
-                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-3xl overflow-hidden p-1 h-full w-full">
-                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-transparent to-transparent opacity-50"></div>
-                    <div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-yellow-500/30 to-transparent blur-3xl rounded-full"></div>
-                    <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-gradient-to-tl from-yellow-500/20 to-transparent blur-3xl rounded-full"></div>
-                    
-                    <div className="relative bg-black/80 backdrop-blur-xl rounded-3xl p-5 h-full w-full flex flex-col overflow-hidden">
-                      {/* Button in top right corner */}
-                      <div className="absolute top-5 right-5 z-10">
-                        {hasRealProducts ? (
-                          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Button 
-                              className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black rounded-full h-10 px-6 text-sm font-bold shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all"
-                              onClick={() => upvoteMutation.mutate(displayProducts[0].id)}
-                              disabled={upvoteMutation.isPending}
-                              data-testid={`button-upvote-${displayProducts[0].id}`}
-                            >
-                              <span className="flex items-center gap-2">
-                                <Zap className="h-3.5 w-3.5" />
-                                Vote
-                              </span>
-                            </Button>
-                          </motion.div>
-                        ) : (
-                          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Button
-                              className="bg-gradient-to-r from-white to-white/90 text-black rounded-full h-10 px-6 text-sm font-bold shadow-lg shadow-white/20 hover:shadow-white/30 transition-all"
-                              onClick={() => navigate("/leaderboard")}
-                            >
-                              <span className="flex items-center gap-2">
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                View Product
-                              </span>
-                            </Button>
-                          </motion.div>
-                        )}
-                      </div>
-                      <div className="flex-1 w-full min-w-0">
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20 flex-shrink-0">
-                            <Trophy className="h-5 w-5 text-yellow-400" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-[10px] font-bold tracking-widest uppercase text-yellow-400 mb-0.5">#1 Top Product</div>
-                            <div className="flex items-center gap-1.5">
-                              <Flame className="h-3.5 w-3.5 text-yellow-400 flex-shrink-0" />
-                              <span className="text-xs text-white/60 truncate">Most Voted</span>
-                            </div>
-                          </div>
-                        </div>
-                        <h3 className="text-lg font-bold text-white mb-1.5 tracking-tight line-clamp-2 break-words" data-testid={`text-product-name-${displayProducts[0].id}`}>
-                          {displayProducts[0].name}
-                        </h3>
-                        <p className="text-xs text-white/50 uppercase tracking-wider mb-3 truncate">
-                          {displayProducts[0].category} • by {displayProducts[0].author}
-                        </p>
-                        <div className="flex items-center gap-3 flex-wrap">
-                          <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl px-4 py-3 backdrop-blur-sm border border-white/10 min-w-0">
-                            <div className="text-2xl font-bold text-white mb-0.5 truncate" data-testid={`text-upvotes-${displayProducts[0].id}`}>
-                              ${displayProducts[0].upvotes.toLocaleString()}
-                            </div>
-                            <div className="text-[10px] text-white/50 uppercase tracking-wider">Total Dollars</div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Other Products */}
-                {displayProducts.slice(1, 4).map((product, i) => (
+                {displayProducts.slice(0, 3).map((product, i) => (
                 <motion.div
                   key={product.id}
                   variants={itemVariants}
-                  whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
                   className="group relative w-full"
                 >
-                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-1 h-full w-full">
+                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-2xl overflow-hidden p-px h-full w-full">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-white/10 to-transparent blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-5 h-full w-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300 overflow-hidden">
-                      {/* Rank Badge */}
-                      <div className="flex items-center justify-between mb-4 gap-2 min-w-0">
+                    <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-4 h-full w-full flex flex-col border border-white/10 group-hover:border-white/20 transition-all duration-300 overflow-hidden">
+                      <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
                         <div className="flex items-center gap-2 min-w-0">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold flex-shrink-0 ${
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 ${
                             i === 0 ? 'bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 text-yellow-400 border border-yellow-500/20' :
                             i === 1 ? 'bg-gradient-to-br from-gray-400/30 to-gray-500/20 text-gray-300 border border-gray-400/20' :
-                            i === 2 ? 'bg-gradient-to-br from-orange-500/30 to-orange-600/20 text-orange-400 border border-orange-500/20' :
-                            'bg-gradient-to-br from-white/10 to-white/5 text-white/60 border border-white/10'
+                            'bg-gradient-to-br from-orange-500/30 to-orange-600/20 text-orange-400 border border-orange-500/20'
                           }`}>
-                            #{i + 2}
+                            #{i + 1}
                           </div>
-                          {i < 3 && (
-                            <div className="flex items-center gap-1 flex-shrink-0">
-                              <TrendingUp className="h-4 w-4 text-white/60" />
-                              <span className="text-xs text-white/60 font-medium">Trending</span>
-                            </div>
-                          )}
+                          <div className="flex items-center gap-1 flex-shrink-0">
+                            <TrendingUp className="h-3 w-3 text-white/50" />
+                            <span className="text-[11px] text-white/50">Trending</span>
+                          </div>
                         </div>
-                        <div className="text-right flex-shrink-0 min-w-0">
-                          <div className="text-xl font-bold text-white mb-1 truncate" data-testid={`text-upvotes-${product.id}`}>
+                        <div className="text-right flex-shrink-0">
+                          <div className="text-lg font-bold text-white truncate" data-testid={`text-upvotes-${product.id}`}>
                             ${product.upvotes.toLocaleString()}
                           </div>
-                          <div className="text-[10px] text-white/50 uppercase tracking-wider">Dollars</div>
+                          <div className="text-[9px] text-white/40 uppercase tracking-wider">Dollars</div>
                         </div>
                       </div>
 
-                      {/* Product Info */}
                       <div className="flex-1 mb-3 min-w-0 w-full">
-                        <h4 className="font-bold text-base mb-1.5 text-white line-clamp-2 break-words" data-testid={`text-product-name-${product.id}`}>
+                        <h4 className="font-bold text-sm mb-1 text-white line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
                           {product.name}
                         </h4>
-                        <p className="text-xs text-white/50 uppercase tracking-wider mb-3 truncate">
-                          {product.category}
-                        </p>
-                        <p className="text-sm text-white/60 truncate">
-                          by {product.author}
+                        <p className="text-[11px] text-white/40 truncate">
+                          {product.category} · by {product.author}
                         </p>
                       </div>
 
-                      {/* Action Button */}
                       {hasRealProducts ? (
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button
-                            className="w-full bg-gradient-to-r from-white/10 to-white/5 text-white rounded-xl h-11 font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-sm transition-all duration-300"
-                      onClick={() => upvoteMutation.mutate(product.id)}
-                      disabled={upvoteMutation.isPending}
-                      data-testid={`button-upvote-${product.id}`}
-                    >
-                            <span className="flex items-center justify-center gap-2">
-                      <Zap className="h-4 w-4" />
-                              Vote with Dollars
-                            </span>
-                    </Button>
-                        </motion.div>
+                        <Button
+                          className="w-full bg-white/5 text-white rounded-xl h-9 text-xs font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                          onClick={() => upvoteMutation.mutate(product.id)}
+                          disabled={upvoteMutation.isPending}
+                          data-testid={`button-upvote-${product.id}`}
+                        >
+                          <span className="flex items-center justify-center gap-1.5">
+                            <Zap className="h-3 w-3" />
+                            Vote
+                          </span>
+                        </Button>
                       ) : (
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button
-                            className="w-full bg-gradient-to-r from-white/10 to-white/5 text-white rounded-xl h-11 font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-sm transition-all duration-300"
-                            onClick={() => navigate("/leaderboard")}
-                          >
-                            <span className="flex items-center justify-center gap-2">
-                              <ExternalLink className="h-4 w-4" />
-                              View Product
-                            </span>
-                          </Button>
-                        </motion.div>
+                        <Button
+                          className="w-full bg-white/5 text-white rounded-xl h-9 text-xs font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                          onClick={() => navigate("/leaderboard")}
+                        >
+                          <span className="flex items-center justify-center gap-1.5">
+                            <ExternalLink className="h-3 w-3" />
+                            View
+                          </span>
+                        </Button>
                       )}
+                    </div>
                   </div>
-                </div>
                 </motion.div>
                 ))}
               </motion.div>
