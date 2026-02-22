@@ -113,3 +113,12 @@ postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres?sslm
 3. Start your server: `npm run dev`
 4. Your app will now use Supabase as the backend!
 
+
+
+
+
+
+
+
+
+

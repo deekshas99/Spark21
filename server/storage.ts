@@ -15,6 +15,7 @@ export interface IStorage {
 
   // Waitlist operations
   addToWaitlist(entry: InsertWaitlist): Promise<Waitlist>;
+  updateWaitlistQuestions(email: string, questions: { question_1?: string | null; question_2?: string | null; question_3?: string | null }): Promise<Waitlist>;
 
   // Product operations
   getLaunchedProducts(): Promise<Product[]>;
@@ -55,6 +56,16 @@ export class DatabaseStorage implements IStorage {
   async addToWaitlist(entry: InsertWaitlist): Promise<Waitlist> {
     const [waitlistEntry] = await db.insert(waitlist).values(entry).returning();
     return waitlistEntry;
+  }
+
+  async updateWaitlistQuestions(email: string, questions: { question_1?: string | null; question_2?: string | null; question_3?: string | null }): Promise<Waitlist> {
+    const [updated] = await db
+      .update(waitlist)
+      .set(questions)
+      .where(eq(waitlist.email, email))
+      .returning();
+    if (!updated) throw new Error("Waitlist entry not found");
+    return updated;
   }
 
   async getLaunchedProducts(): Promise<Product[]> {

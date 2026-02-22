@@ -22,6 +22,9 @@ export const projects = pgTable("projects", {
 export const waitlist = pgTable("waitlist", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
+  question_1: text("question_1"),
+  question_2: text("question_2"),
+  question_3: text("question_3"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

@@ -40,3 +40,12 @@ echo ""
 echo "Or run: npm run db:push (after setting DATABASE_URL)"
 echo ""
 
+
+
+
+
+
+
+
+
+

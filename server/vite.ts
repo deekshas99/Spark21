@@ -29,9 +29,20 @@ export async function setupVite(server: Server, app: Express) {
     appType: "custom",
   });
 
-  app.use(vite.middlewares);
+  // Skip Vite middleware for API routes
+  app.use((req, res, next) => {
+    if (req.path.startsWith("/api")) {
+      return next();
+    }
+    vite.middlewares(req, res, next);
+  });
 
+  // Only serve HTML for non-API routes
   app.use("/{*path}", async (req, res, next) => {
+    // Skip API routes - let them be handled by the API routes registered earlier
+    if (req.path.startsWith("/api")) {
+      return next();
+    }
     const url = req.originalUrl;
 
     try {

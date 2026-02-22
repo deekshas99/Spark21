@@ -87,3 +87,12 @@ npm run db:studio
 4. Run `npm run db:push`
 5. Start your server: `npm run dev`
 
+
+
+
+
+
+
+
+
+

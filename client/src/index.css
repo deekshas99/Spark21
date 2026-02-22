@@ -373,4 +373,9 @@
     background-size: 1000px 100%;
     animation: shimmer 2s infinite;
   }
+  
+  /* Radial gradient utility */
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
 }

@@ -60,3 +60,12 @@ npm run db:studio
 Access your project dashboard:
 https://supabase.com/dashboard/project/irwhznqfkudczvcpeyap
 
+
+
+
+
+
+
+
+
+
