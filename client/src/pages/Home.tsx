@@ -592,7 +592,7 @@ export default function Home() {
         <section 
           id="workspace" 
           className="relative py-20 border-b border-white/[0.06] overflow-hidden"
-          style={{ background: 'linear-gradient(to bottom, #000 0%, rgba(15,30,30,0.6) 35%, rgba(40,70,70,0.4) 50%, rgba(15,30,30,0.5) 65%, #000 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, #000 0%, rgba(15,25,50,0.5) 20%, rgba(30,55,100,0.4) 40%, rgba(35,65,120,0.35) 50%, rgba(30,55,100,0.4) 60%, rgba(15,25,50,0.5) 80%, #000 100%)' }}
         >
           <div className="ambient-orb-orange-sm" style={{ top: '60px', left: '5%' }}></div>
           <div className="ambient-orb-blue-sm" style={{ bottom: '80px', right: '8%' }}></div>
