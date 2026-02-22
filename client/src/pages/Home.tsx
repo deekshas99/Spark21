@@ -8,6 +8,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Product } from "@shared/schema";
+import heroBg from "@assets/download_(50)_1771762508645.jpg";
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
@@ -413,10 +414,10 @@ export default function Home() {
         </div>
       </nav>
       <main className="flex-grow">
-        <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-white/[0.06] hero-radial">
-          <div className="absolute inset-0 grid-bg opacity-5 pointer-events-none text-[hsl(215_70%_60%)]"></div>
-          <div className="ambient-orb-blue" style={{ top: '-100px', right: '-50px' }}></div>
-          <div className="ambient-orb-orange" style={{ bottom: '-80px', left: '-60px' }}></div>
+        <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-white/[0.06]">
+          <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent pointer-events-none" />
           
           <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
             <motion.div 
