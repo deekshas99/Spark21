@@ -834,10 +834,8 @@ export default function Home() {
 
         <section 
           id="leaderboard" 
-          className="relative py-20 bg-black"
+          className="relative py-20 bg-white"
         >
-          <div className="ambient-orb-blue-sm" style={{ top: '20%', left: '5%' }}></div>
-          <div className="ambient-orb-orange-sm" style={{ bottom: '15%', right: '8%' }}></div>
           <div className="max-w-[1040px] mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-start mb-16 gap-8">
               <div className="max-w-2xl">
@@ -846,19 +844,19 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-white/[0.06] rounded-full backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-black/[0.04] rounded-full"
                 >
-                  <div className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center">
-                    <PixelIcon type="trophy" className="h-4 w-4 text-white" />
+                  <div className="w-8 h-8 rounded-full bg-black/[0.06] flex items-center justify-center">
+                    <PixelIcon type="trophy" className="h-4 w-4 text-black" />
                   </div>
-                  <span className="text-[11px] font-bold tracking-widest uppercase text-white/90">Leaderboard</span>
+                  <span className="text-[11px] font-bold tracking-widest uppercase text-black/70">Leaderboard</span>
                 </motion.div>
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1, duration: 0.5 }}
-                  className="text-5xl md:text-7xl tracking-tight mb-6 text-white font-normal"
+                  className="text-5xl md:text-7xl tracking-tight mb-6 text-black font-normal"
                 >
                   Launched Products
                 </motion.h2>
@@ -867,7 +865,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2, duration: 0.5 }}
-                  className="text-base md:text-lg text-white/70 font-normal leading-relaxed mb-4"
+                  className="text-base md:text-lg text-black/60 font-normal leading-relaxed mb-4"
                 >
                   Launch your AI product, get community feedback, and climb the leaderboard. Top-ranked products earn recognition and sats from the community.
                 </motion.p>
@@ -876,7 +874,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.25, duration: 0.5 }}
-                  className="text-sm md:text-base text-white/50 font-normal leading-relaxed"
+                  className="text-sm md:text-base text-black/40 font-normal leading-relaxed"
                 >
                   See what the community is building, vote with sats, and showcase your own creations.
                 </motion.p>
@@ -888,7 +886,7 @@ export default function Home() {
                 transition={{ delay: 0.3, duration: 0.5 }}
               >
                     <Button 
-                  className="group bg-white text-black hover:bg-white/90 rounded-full h-14 px-8 text-sm font-bold tracking-wide whitespace-nowrap" 
+                  className="group bg-black text-white hover:bg-black/90 rounded-full h-14 px-8 text-sm font-bold tracking-wide whitespace-nowrap" 
                   data-testid="button-view-all-products" 
                   onClick={() => navigate("/leaderboard")}
                 >
@@ -917,41 +915,41 @@ export default function Home() {
                 >
                   <div className="relative rounded-2xl overflow-hidden p-px h-full w-full">
                     
-                    <div className="relative bg-white/[0.03] backdrop-blur-sm rounded-2xl p-4 h-full w-full flex flex-col border border-white/[0.08] group-hover:border-white/[0.12] group-hover:bg-white/[0.06] transition-all duration-300 overflow-hidden">
+                    <div className="relative bg-black/[0.02] rounded-2xl p-4 h-full w-full flex flex-col border border-black/[0.08] group-hover:border-black/[0.15] group-hover:bg-black/[0.04] transition-all duration-300 overflow-hidden">
                       <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
                         <div className="flex items-center gap-2 min-w-0">
                           <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 ${
-                            i === 0 ? 'bg-[hsl(25_80%_50%/0.2)] text-[hsl(25_90%_60%)] border border-[hsl(25_80%_50%/0.2)]' :
-                            i === 1 ? 'bg-gradient-to-br from-gray-400/30 to-gray-500/20 text-gray-300 border border-gray-400/20' :
-                            'bg-[hsl(215_60%_50%/0.2)] text-[hsl(215_70%_60%)] border border-[hsl(215_60%_50%/0.2)]'
+                            i === 0 ? 'bg-[hsl(25_80%_50%/0.12)] text-[hsl(25_80%_45%)] border border-[hsl(25_80%_50%/0.2)]' :
+                            i === 1 ? 'bg-gray-100 text-gray-500 border border-gray-200' :
+                            'bg-[hsl(215_60%_50%/0.1)] text-[hsl(215_60%_45%)] border border-[hsl(215_60%_50%/0.2)]'
                           }`}>
                             #{i + 1}
                           </div>
                           <div className="flex items-center gap-1 flex-shrink-0">
-                            <TrendingUp className="h-3 w-3 text-white/50" />
-                            <span className="text-[11px] text-white/50">Trending</span>
+                            <TrendingUp className="h-3 w-3 text-black/40" />
+                            <span className="text-[11px] text-black/40">Trending</span>
                           </div>
                         </div>
                         <div className="text-right flex-shrink-0">
-                          <div className="text-lg font-light text-white truncate" data-testid={`text-upvotes-${product.id}`}>
+                          <div className="text-lg font-light text-black truncate" data-testid={`text-upvotes-${product.id}`}>
                             ${product.upvotes.toLocaleString()}
                           </div>
-                          <div className="text-[9px] text-white/40 uppercase tracking-wider">Dollars</div>
+                          <div className="text-[9px] text-black/35 uppercase tracking-wider">Dollars</div>
                         </div>
                       </div>
 
                       <div className="flex-1 mb-3 min-w-0 w-full">
-                        <h4 className="font-normal text-sm mb-1 text-white line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
+                        <h4 className="font-normal text-sm mb-1 text-black line-clamp-1 break-words" data-testid={`text-product-name-${product.id}`}>
                           {product.name}
                         </h4>
-                        <p className="text-[11px] text-white/40 truncate">
+                        <p className="text-[11px] text-black/40 truncate">
                           {product.category} · by {product.author}
                         </p>
                       </div>
 
                       {hasRealProducts ? (
                         <Button
-                          className="w-full bg-white/5 text-white rounded-xl h-9 text-xs font-medium border border-white/[0.08] hover:bg-white/10 hover:border-white/[0.12] transition-all duration-300"
+                          className="w-full bg-black/[0.04] text-black rounded-xl h-9 text-xs font-medium border border-black/[0.08] hover:bg-black/[0.08] hover:border-black/[0.15] transition-all duration-300"
                           data-testid={`button-upvote-${product.id}`}
                           onClick={() => upvoteMutation.mutate(product.id)}
                           disabled={upvoteMutation.isPending}
@@ -963,7 +961,7 @@ export default function Home() {
                         </Button>
                       ) : (
                         <Button
-                          className="w-full bg-white/5 text-white rounded-xl h-9 text-xs font-medium border border-white/[0.08] hover:bg-white/10 hover:border-white/[0.12] transition-all duration-300"
+                          className="w-full bg-black/[0.04] text-black rounded-xl h-9 text-xs font-medium border border-black/[0.08] hover:bg-black/[0.08] hover:border-black/[0.15] transition-all duration-300"
                           data-testid={`button-view-product-${product.id}`}
                           onClick={() => navigate("/leaderboard")}
                         >
@@ -986,13 +984,13 @@ export default function Home() {
                 transition={{ duration: 0.6 }}
                 className="text-center py-16"
               >
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/[0.06] mb-6 border border-white/[0.08]">
-                  <Trophy className="h-10 w-10 text-white/40" />
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-black/[0.04] mb-6 border border-black/[0.08]">
+                  <Trophy className="h-10 w-10 text-black/30" />
             </div>
-                <h3 className="text-2xl font-light text-white mb-3">No products yet</h3>
-                <p className="text-white/60 mb-6">Be the first to launch your product on the leaderboard!</p>
+                <h3 className="text-2xl font-light text-black mb-3">No products yet</h3>
+                <p className="text-black/50 mb-6">Be the first to launch your product on the leaderboard!</p>
                 <Button
-                  className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 font-bold"
+                  className="bg-black text-white hover:bg-black/90 rounded-full h-12 px-8 font-bold"
                   onClick={() => navigate("/leaderboard")}
                 >
                   Launch Your Product
@@ -1010,7 +1008,7 @@ export default function Home() {
               >
                 <Button
                   variant="ghost"
-                  className="text-white/60 hover:text-white hover:bg-white/5 rounded-full px-8 py-6"
+                  className="text-black/50 hover:text-black hover:bg-black/5 rounded-full px-8 py-6"
                   onClick={() => navigate("/leaderboard")}
                 >
                   <span className="flex items-center gap-2">
