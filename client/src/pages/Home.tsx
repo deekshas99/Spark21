@@ -494,7 +494,7 @@ export default function Home() {
 
         <motion.section 
           id="workflows" 
-          className="relative py-20 border-b border-white/[0.06] section-radial"
+          className="relative py-20 border-b border-white/[0.06] section-radial bg-[#000000]"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -1332,7 +1332,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="bg-black text-white max-w-2xl backdrop-blur-xl shadow-2xl p-10">
           <motion.div
@@ -1520,7 +1519,6 @@ export default function Home() {
           </motion.div>
         </DialogContent>
       </Dialog>
-
       {showSuccess && (
         <motion.div
           initial={{ opacity: 0 }}
