@@ -494,7 +494,7 @@ export default function Home() {
 
         <motion.section 
           id="workflows" 
-          className="relative py-20 border-b border-white/[0.06] section-radial bg-[#000000]"
+          className="relative py-20 border-b border-white/[0.06] bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -605,7 +605,7 @@ export default function Home() {
 
         <motion.section 
           id="workspace" 
-          className="relative py-20 border-b border-white/[0.06] section-radial-alt"
+          className="relative py-20 border-b border-white/[0.06] bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -816,7 +816,7 @@ export default function Home() {
 
         <motion.section 
           id="product" 
-          className="relative py-20 border-b border-white/[0.06] section-radial"
+          className="relative py-20 border-b border-white/[0.06] bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -854,7 +854,7 @@ export default function Home() {
 
         <motion.section 
           id="leaderboard" 
-          className="relative py-20 section-radial-alt"
+          className="relative py-20 bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -1048,7 +1048,7 @@ export default function Home() {
         </motion.section>
 
         <motion.section 
-          className="relative py-20 section-radial"
+          className="relative py-20 bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -1109,7 +1109,7 @@ export default function Home() {
 
         <motion.section 
           id="community" 
-          className="relative py-20 section-radial-alt"
+          className="relative py-20 bg-black"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -1244,7 +1244,7 @@ export default function Home() {
           </div>
         </motion.section>
       </main>
-      <footer className="border-t border-white/[0.06] bg-white/[0.02]">
+      <footer className="border-t border-white/[0.06] bg-black">
         <div className="max-w-[1040px] mx-auto px-6 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
             <div className="lg:col-span-1">
