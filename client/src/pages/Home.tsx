@@ -484,7 +484,8 @@ export default function Home() {
 
         <section 
           id="workflows" 
-          className="relative py-20 border-b border-white/[0.06] bg-black"
+          className="relative py-20 overflow-hidden"
+          style={{ background: 'linear-gradient(to bottom, #000 0%, rgba(12,22,22,0.3) 50%, rgba(15,30,30,0.4) 100%)' }}
         >
           <div className="ambient-orb-blue-sm" style={{ top: '40px', right: '10%' }}></div>
           <div className="max-w-[1040px] mx-auto px-6">
