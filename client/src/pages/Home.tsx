@@ -497,7 +497,7 @@ export default function Home() {
                   <PixelIcon type="code" className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" />
                   <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Tested & Proven</span>
             </div>
-                <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Tested Workflows</h2>
+                <h2 className="text-5xl md:text-7xl tracking-tight mb-6 text-white font-normal">Tested Workflows</h2>
                 <p className="text-base md:text-lg text-white/70 font-normal leading-relaxed mb-4">
                   Dedicated workflows to build and launch your AI product from <span className="text-[hsl(215_70%_60%)] font-medium">0 to 1</span> using tested methods and proven approaches.
                 </p>
