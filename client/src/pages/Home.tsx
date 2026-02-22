@@ -420,62 +420,49 @@ export default function Home() {
           <div className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
           <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-black pointer-events-none" />
           
-          <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[120px] pb-[64px]">
+          <div className="max-w-[1040px] mx-auto px-6 z-10 pt-[140px] pb-[80px]">
             <motion.div 
-              className="w-full max-w-4xl flex flex-col items-center"
+              className="w-full max-w-3xl flex flex-col items-start"
               initial="hidden"
               animate="visible"
               variants={containerVariants}
             >
-              <motion.div 
-                className="inline-block border border-[hsl(215_40%_30%)] px-3 py-1 text-[10px] font-bold tracking-[0.4em] mb-8 bg-[hsl(215_30%_15%/0.5)] text-[hsl(215_70%_60%)] rounded-full"
-                variants={itemVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                Matrix Stack v1.0
-              </motion.div>
               <motion.h1 
-                className="md:text-7xl lg:text-9xl tracking-tighter mb-8 drop-shadow-2xl font-normal font-grotesk text-[92px]"
+                className="text-5xl md:text-7xl lg:text-8xl tracking-tight mb-6 font-light text-white"
                 variants={itemVariants}
               >
                 Build. Launch. <br /> Earn in Sats.
               </motion.h1>
               <motion.p 
-                className="text-lg md:text-xl max-w-xl mb-12 leading-relaxed font-light text-white/70"
+                className="text-base md:text-lg max-w-xl mb-10 leading-relaxed font-normal text-white/70"
                 variants={itemVariants}
               >
                 The ultimate milestone-driven dashboard for AI builders. Get workflows, document guides, and Lightning APKs in one unified workspace.
               </motion.p>
               <motion.div 
-                className="flex flex-col items-center justify-center gap-6 mb-16 w-full max-w-lg"
+                className="flex flex-col sm:flex-row items-start gap-4 w-full max-w-lg"
                 variants={itemVariants}
               >
-                <motion.div 
-                  className="flex w-full p-1.5 rounded-full border border-white/20 backdrop-blur-xl bg-white/[0.06] shadow-[0_0_40px_rgba(255,255,255,0.06)]"
-                  whileHover={{ scale: 1.02, borderColor: 'rgba(255,255,255,0.3)' }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
+                <div className="flex w-full sm:w-auto p-1 rounded-full border border-white/20 backdrop-blur-xl bg-white/[0.06]">
                   <input 
                     type="email" 
                     placeholder="Enter your email" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleEmailSubmit()}
-                    className="bg-transparent border-none outline-none px-6 py-3 text-base text-white placeholder:text-white/30 w-full"
+                    className="bg-transparent border-none outline-none px-5 py-2.5 text-sm text-white placeholder:text-white/30 w-full sm:w-56"
                     data-testid="input-waitlist-email"
                   />
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
-                    size="lg" 
-                    className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-10 text-sm font-bold tracking-wide whitespace-nowrap shadow-lg" 
+                    size="sm" 
+                    className="bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 rounded-full h-10 px-6 text-sm font-medium whitespace-nowrap" 
                     data-testid="button-join-waitlist"
                     onClick={handleEmailSubmit}
                     disabled={waitlistMutation.isPending}
                   >
                     {waitlistMutation.isPending ? "Joining..." : "Join Waitlist"}
                   </Button>
-                  </motion.div>
-                </motion.div>
+                </div>
               </motion.div>
             </motion.div>
 
