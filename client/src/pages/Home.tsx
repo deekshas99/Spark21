@@ -602,7 +602,7 @@ export default function Home() {
                 <PixelIcon type="lightning" className="h-3.5 w-3.5 text-[hsl(25_90%_60%)]" />
                 <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(25_90%_60%)]">Gamified Earning</span>
               </div>
-              <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Milestone Workspace</h2>
+              <h2 className="text-5xl md:text-7xl tracking-tight mb-6 text-white font-normal">Milestone Workspace</h2>
               <p className="text-base md:text-lg text-white/70 max-w-3xl leading-relaxed mb-4 font-normal">
                 <span className="text-[hsl(215_70%_60%)] font-medium">Earn sats as you build.</span> Complete steps in your workflows to unlock dedicated sats that power your product development. Every milestone reached = more sats earned.
               </p>
