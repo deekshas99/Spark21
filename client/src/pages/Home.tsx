@@ -414,10 +414,11 @@ export default function Home() {
         </div>
       </nav>
       <main className="flex-grow">
-        <section className="relative overflow-hidden min-h-[90vh] flex items-center border-b border-white/[0.06]">
-          <video src={heroVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-          <div className="absolute inset-0 bg-black/70 pointer-events-none" />
-          <div className="absolute inset-0 pointer-events-none opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
+        <section className="relative overflow-hidden min-h-[90vh] flex items-center">
+          <video src={heroVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-30" />
+          <div className="absolute inset-0 bg-black/50 pointer-events-none" />
+          <div className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-black pointer-events-none" />
           
           <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[64px] pb-[64px]">
             <motion.div 
