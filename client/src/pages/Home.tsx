@@ -418,7 +418,7 @@ export default function Home() {
           <video src={heroVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-30" />
           <div className="absolute inset-0 bg-black/50 pointer-events-none" />
           <div className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '150px 150px' }} />
-          <div className="absolute -bottom-24 left-0 right-0 h-64 bg-gradient-to-b from-transparent to-[rgba(8,14,30,0.8)] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-black pointer-events-none" />
           
           <div className="max-w-[1040px] mx-auto px-6 py-24 flex flex-col items-center text-center z-10 pt-[120px] pb-[64px]">
             <motion.div 
@@ -484,8 +484,7 @@ export default function Home() {
 
         <section 
           id="workflows" 
-          className="relative py-20 overflow-hidden"
-          style={{ background: 'linear-gradient(to bottom, rgba(8,14,30,0.6) 0%, rgba(12,20,45,0.4) 50%, rgba(15,25,55,0.5) 100%)' }}
+          className="relative py-20 border-b border-white/[0.06] bg-black"
         >
           <div className="ambient-orb-blue-sm" style={{ top: '40px', right: '10%' }}></div>
           <div className="max-w-[1040px] mx-auto px-6">
@@ -593,7 +592,7 @@ export default function Home() {
         <section 
           id="workspace" 
           className="relative py-20 border-b border-white/[0.06] overflow-hidden"
-          style={{ background: 'linear-gradient(to bottom, rgba(15,25,55,0.5) 0%, rgba(20,35,70,0.5) 15%, rgba(25,45,85,0.4) 45%, rgba(15,25,55,0.4) 70%, #000 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, #000 0%, rgba(15,30,30,0.6) 35%, rgba(40,70,70,0.4) 50%, rgba(15,30,30,0.5) 65%, #000 100%)' }}
         >
           <div className="ambient-orb-orange-sm" style={{ top: '60px', left: '5%' }}></div>
           <div className="ambient-orb-blue-sm" style={{ bottom: '80px', right: '8%' }}></div>
