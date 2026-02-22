@@ -24,7 +24,7 @@ export default function Home() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
 
-  const { data: products = [] } = useQuery<Product[]>({
+  const { data: products = [], isLoading: isLoadingProducts } = useQuery<Product[]>({
     queryKey: ["/api/products"],
   });
 
@@ -91,7 +91,8 @@ export default function Home() {
   // Combine real products with demo products, prioritizing real ones
   // Sort demo products by upvotes in descending order
   const sortedDemoProducts = [...demoProducts].sort((a, b) => b.upvotes - a.upvotes);
-  const displayProducts = products.length > 0 ? products : sortedDemoProducts;
+  const hasRealProducts = Array.isArray(products) && products.length > 0;
+  const displayProducts = hasRealProducts ? products : sortedDemoProducts;
 
   const waitlistMutation = useMutation({
     mutationFn: async (data: { email: string; question1?: string; question2?: string; question3?: string }) => {
@@ -510,15 +511,15 @@ export default function Home() {
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 bg-[hsl(215_60%_50%/0.15)] border border-[hsl(215_60%_50%/0.3)] rounded-full">
                   <Zap className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" />
                   <span className="text-[10px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Tested & Proven</span>
-                </div>
+            </div>
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Tested Workflows</h2>
                 <p className="text-xl text-white/60 font-light leading-relaxed mb-4">
                   Dedicated workflows to build and launch your AI product from <span className="text-[hsl(215_70%_60%)] font-medium">0 to 1</span> using tested methods and proven approaches.
                 </p>
                 <p className="text-base text-white/40 font-light">
                   Each workflow is a complete blueprint—from initial concept to production launch. Follow step-by-step guides that have been validated by successful AI products.
-                </p>
-            </div>
+                  </p>
+                </div>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button className="rounded-full btn-gradient text-white px-8 border border-[hsl(215_50%_30%/0.4)] whitespace-nowrap" onClick={() => document.getElementById("workflows")?.scrollIntoView({ behavior: "smooth" })} data-testid="button-browse-workflows">Explore All Workflows</Button>
               </motion.div>
@@ -570,14 +571,6 @@ export default function Home() {
                   variants={cardVariants}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                 >
-                  {workflow.tested && (
-                    <div className="absolute top-3 right-3 px-2 py-0.5 bg-[hsl(215_60%_50%/0.2)] border border-[hsl(215_60%_50%/0.4)] rounded-full">
-                      <span className="text-[8px] font-bold tracking-widest uppercase text-[hsl(215_70%_60%)]">Tested</span>
-                    </div>
-                  )}
-                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-[hsl(215_60%_50%)]">
-                    {workflow.icon}
-                  </div>
                   <div className="flex gap-1.5 mb-3">
                     {workflow.tags.map((tag, j) => (
                       <span key={j} className="text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 bg-[hsl(215_30%_15%/0.7)] rounded text-[hsl(215_70%_60%)]">{tag}</span>
@@ -591,8 +584,8 @@ export default function Home() {
           </div>
                     <div className="flex items-center gap-1.5">
                       <ChevronRight className="h-3.5 w-3.5 text-[hsl(215_60%_50%/0.6)]" /> <span>{workflow.time}</span>
+                </div>
               </div>
-            </div>
                   <div className="flex items-center justify-between mb-4">
                     <span className={`text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full ${
                       workflow.difficulty === "Beginner" ? "bg-[hsl(120_50%_30%/0.2)] text-[hsl(120_60%_50%)]" :
@@ -601,14 +594,14 @@ export default function Home() {
                     }`}>
                       {workflow.difficulty}
                     </span>
-                  </div>
+                </div>
                   <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button className="w-full rounded-xl btn-gradient text-white border border-[hsl(215_50%_30%/0.4)] h-10 text-xs font-bold tracking-wider" data-testid={`button-start-workflow-${i}`}>Start 0→1 Journey</Button>
                   </motion.div>
                 </motion.div>
               ))}
             </motion.div>
-          </div>
+              </div>
         </motion.section>
 
         <motion.section 
@@ -673,20 +666,19 @@ export default function Home() {
               ].map((stat, i) => (
                 <motion.div 
                   key={i} 
-                  className="group p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.5)] hover:bg-[hsl(215_25%_10%/0.6)] hover:border-[hsl(215_40%_25%)] transition-all relative overflow-hidden card-hover" 
+                  className="group flex flex-wrap p-6 rounded-2xl border border-[hsl(215_30%_15%)] bg-[hsl(215_20%_6%/0.5)] hover:bg-[hsl(215_25%_10%/0.6)] hover:border-[hsl(215_40%_25%)] transition-all relative overflow-hidden card-hover" 
                   data-testid={`stat-card-${i}`}
                   variants={cardVariants}
                   whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.2 } }}
                 >
-                  <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity" style={{ color: stat.color }}>
-                    {stat.icon}
-                  </div>
-                  <div className="flex justify-between items-start mb-3">
-                    <div>
-                      <div className="text-4xl lg:text-5xl font-bold tracking-tighter text-white mb-1.5" data-testid={`stat-value-${i}`}>{stat.value}</div>
-                      <div className="text-xs text-white/50 font-light">{stat.subtitle}</div>
+                  <div className="mb-3">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
+                      <div className="flex-1 min-w-0">
+                        <div className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tighter text-white mb-1.5" data-testid={`stat-value-${i}`}>{stat.value}</div>
+                        <div className="text-xs text-white/50 font-light">{stat.subtitle}</div>
+                      </div>
+                      <div className="px-2 md:px-2.5 py-1 bg-[hsl(215_40%_20%/0.5)] rounded-full text-[9px] md:text-[10px] font-bold text-[hsl(215_70%_60%)] tracking-wide md:tracking-widest uppercase whitespace-nowrap self-start sm:self-auto">{stat.trend}</div>
                     </div>
-                    <div className="px-2.5 py-1 bg-[hsl(215_40%_20%/0.5)] rounded-full text-[10px] font-bold text-[hsl(215_70%_60%)] tracking-widest uppercase whitespace-nowrap">{stat.trend}</div>
                   </div>
                   <div className="text-[10px] font-bold tracking-[0.3em] text-white/40 uppercase mb-2">{stat.label}</div>
                   <div className="w-12 h-px bg-[hsl(215_60%_50%/0.3)] group-hover:w-20 group-hover:bg-[hsl(215_60%_50%/0.6)] transition-all duration-300 mb-3"></div>
@@ -726,20 +718,20 @@ export default function Home() {
                 ].map((item, i) => (
                   <div key={i} className="relative">
                     <div className="flex items-start gap-3">
-                      <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[hsl(215_60%_50%/0.2)] border border-[hsl(215_60%_50%/0.4)] flex items-center justify-center text-lg font-bold text-[hsl(215_70%_60%)]">
+                      <div className="relative flex-shrink-0 w-10 h-10 rounded-xl bg-[hsl(215_60%_50%/0.2)] border border-[hsl(215_60%_50%/0.4)] flex items-center justify-center text-lg font-bold text-[hsl(215_70%_60%)] z-10">
                         {item.icon}
                       </div>
                       <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
+                        <div className="flex items-center gap-4 mb-4">
                           <span className="text-[10px] font-bold tracking-widest uppercase text-white/30">{item.step}</span>
                           <span className="px-2 py-0.5 bg-[hsl(40_80%_50%/0.15)] border border-[hsl(40_80%_50%/0.3)] rounded-full text-[9px] font-bold tracking-widest uppercase text-[hsl(40_80%_60%)]">{item.sats}</span>
                         </div>
-                        <h4 className="text-lg font-bold mb-1.5 tracking-tight">{item.title}</h4>
+                        <h4 className="text-lg font-bold mb-2 tracking-tight">{item.title}</h4>
                         <p className="text-sm text-white/50 leading-relaxed font-light">{item.desc}</p>
                       </div>
                     </div>
                     {i < 2 && (
-                      <div className="hidden md:block absolute top-5 left-[calc(50%+1.5rem)] w-full h-0.5 border-t-2 border-dashed border-[hsl(215_30%_20%)]"></div>
+                      <div className="hidden md:block absolute top-5 left-10 right-[-3rem] h-0.5 border-t-2 border-dashed border-[hsl(215_30%_20%)] z-0"></div>
                     )}
                   </div>
                 ))}
@@ -801,19 +793,19 @@ export default function Home() {
                             className="h-full bg-gradient-to-r from-[hsl(215_60%_50%)] to-[hsl(215_70%_60%)] rounded-full transition-all duration-500"
                             style={{ width: `${item.progress}%` }}
                           ></div>
-                        </div>
-                        <span className="text-[10px] text-white/40 w-8 text-right">{item.progress}%</span>
-                      </div>
                     </div>
+                        <span className="text-[10px] text-white/40 w-8 text-right">{item.progress}%</span>
+                  </div>
+                </div>
                   </motion.div>
-                ))}
-              </div>
+              ))}
+            </div>
               
               <div className="pt-6 border-t border-[hsl(215_30%_15%)] flex items-center justify-between">
                 <div>
                   <div className="text-xs text-white/40 mb-0.5">Total Potential Earnings</div>
                   <div className="text-2xl font-bold text-[hsl(40_80%_60%)]">2,250 sats</div>
-                </div>
+          </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button className="btn-gradient text-white rounded-xl px-6 h-10 text-xs font-bold tracking-wider border border-[hsl(215_50%_30%/0.4)]" data-testid="button-start-earning">
                     Start Earning
@@ -837,7 +829,7 @@ export default function Home() {
               <div className="p-8 rounded-2xl bg-gradient-to-br from-[hsl(215_30%_12%/0.5)] to-transparent border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_25%)] transition-all">
                 <div className="w-10 h-10 bg-[hsl(215_60%_50%)] rounded-xl flex items-center justify-center mb-6">
                   <Zap className="text-white h-5 w-5" />
-                </div>
+              </div>
                 <h3 className="text-2xl font-bold mb-3 tracking-tight">Lightning APKs</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-6">Deploy native Android packages with integrated Lightning payments. Scale your AI tool with global, instant settlement.</p>
                 <ul className="space-y-3 text-sm text-white/60">
@@ -845,7 +837,7 @@ export default function Home() {
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Pre-built SATs wallet integration</span></li>
                   <li className="flex items-center gap-2.5"><ChevronRight className="h-3.5 w-3.5 text-[hsl(215_70%_60%)]" /> <span>Zero-config deployment</span></li>
                 </ul>
-                  </div>
+            </div>
               <div className="p-8 rounded-2xl bg-gradient-to-br from-[hsl(215_30%_12%/0.5)] to-transparent border border-[hsl(215_30%_15%)] hover:border-[hsl(215_40%_25%)] transition-all">
                 <div className="w-10 h-10 bg-[hsl(215_30%_15%)] rounded-xl flex items-center justify-center mb-6">
                   <ChevronRight className="text-[hsl(215_70%_60%)] h-5 w-5" />
@@ -933,101 +925,90 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* Featured Product (Top Product) */}
+            {/* Products in Single Row */}
             {displayProducts.length > 0 ? (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="mb-12"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
               >
-                <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-3xl overflow-hidden p-1">
-                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-transparent to-transparent opacity-50"></div>
-                  <div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-yellow-500/30 to-transparent blur-3xl rounded-full"></div>
-                  <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-gradient-to-tl from-yellow-500/20 to-transparent blur-3xl rounded-full"></div>
-                  
-                  <div className="relative bg-black/80 backdrop-blur-xl rounded-3xl p-8 md:p-12">
-                    <div className="flex items-start justify-between gap-6">
+                {/* Featured Product */}
+                <motion.div
+                  variants={itemVariants}
+                  className="md:col-span-2 lg:col-span-1"
+                >
+                  <div className="relative bg-gradient-to-br from-black via-gray-900 to-black rounded-3xl overflow-hidden p-1 h-full">
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-transparent to-transparent opacity-50"></div>
+                    <div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-yellow-500/30 to-transparent blur-3xl rounded-full"></div>
+                    <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-gradient-to-tl from-yellow-500/20 to-transparent blur-3xl rounded-full"></div>
+                    
+                    <div className="relative bg-black/80 backdrop-blur-xl rounded-3xl p-6 md:p-8 h-full flex flex-col">
+                      {/* Button in top right corner */}
+                      <div className="absolute top-6 right-6 z-10">
+                        {hasRealProducts ? (
+                          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                            <Button 
+                              className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black rounded-full h-10 px-6 text-sm font-bold shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all"
+                              onClick={() => upvoteMutation.mutate(displayProducts[0].id)}
+                              disabled={upvoteMutation.isPending}
+                              data-testid={`button-upvote-${displayProducts[0].id}`}
+                            >
+                              <span className="flex items-center gap-2">
+                                <Zap className="h-3.5 w-3.5" />
+                                Vote
+                              </span>
+                            </Button>
+                          </motion.div>
+                        ) : (
+                          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                            <Button
+                              className="bg-gradient-to-r from-white to-white/90 text-black rounded-full h-10 px-6 text-sm font-bold shadow-lg shadow-white/20 hover:shadow-white/30 transition-all"
+                              onClick={() => navigate("/leaderboard")}
+                            >
+                              <span className="flex items-center gap-2">
+                                <ExternalLink className="h-3.5 w-3.5" />
+                                View Product
+                              </span>
+                            </Button>
+                          </motion.div>
+                        )}
+                      </div>
                       <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20">
-                            <Trophy className="h-6 w-6 text-yellow-400" />
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/30 to-yellow-600/20 flex items-center justify-center border border-yellow-500/20">
+                            <Trophy className="h-5 w-5 text-yellow-400" />
                           </div>
                           <div>
-                            <div className="text-xs font-bold tracking-widest uppercase text-yellow-400 mb-1">#1 Top Product</div>
-                            <div className="flex items-center gap-2">
-                              <Flame className="h-4 w-4 text-yellow-400" />
-                              <span className="text-sm text-white/60">Most Voted</span>
+                            <div className="text-[10px] font-bold tracking-widest uppercase text-yellow-400 mb-0.5">#1 Top Product</div>
+                            <div className="flex items-center gap-1.5">
+                              <Flame className="h-3.5 w-3.5 text-yellow-400" />
+                              <span className="text-xs text-white/60">Most Voted</span>
                             </div>
                           </div>
                         </div>
-                        <h3 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight" data-testid={`text-product-name-${displayProducts[0].id}`}>
+                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight" data-testid={`text-product-name-${displayProducts[0].id}`}>
                           {displayProducts[0].name}
                         </h3>
-                        <p className="text-sm text-white/50 uppercase tracking-wider mb-6">
+                        <p className="text-xs text-white/50 uppercase tracking-wider mb-4">
                           {displayProducts[0].category} • by {displayProducts[0].author}
                         </p>
-                        <div className="flex items-center gap-4">
-                          <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-2xl px-6 py-4 backdrop-blur-sm border border-white/10">
-                            <div className="text-4xl font-bold text-white mb-1" data-testid={`text-upvotes-${displayProducts[0].id}`}>
-                              {displayProducts[0].upvotes.toLocaleString()}
+                        <div className="flex items-center gap-3">
+                          <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl px-4 py-3 backdrop-blur-sm border border-white/10">
+                            <div className="text-3xl font-bold text-white mb-0.5" data-testid={`text-upvotes-${displayProducts[0].id}`}>
+                              ${displayProducts[0].upvotes.toLocaleString()}
                             </div>
-                            <div className="text-xs text-white/50 uppercase tracking-wider">Total Sats</div>
+                            <div className="text-[10px] text-white/50 uppercase tracking-wider">Total Dollars</div>
                           </div>
-                          {products.length > 0 && (
-                            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                              <Button
-                                className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black rounded-full h-12 px-8 font-bold shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all"
-                                onClick={() => upvoteMutation.mutate(displayProducts[0].id)}
-                                disabled={upvoteMutation.isPending}
-                                data-testid={`button-upvote-${displayProducts[0].id}`}
-                              >
-                                <span className="flex items-center gap-2">
-                                  <Zap className="h-4 w-4" />
-                                  Vote
-                                </span>
-                              </Button>
-                            </motion.div>
-                          )}
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="text-center py-16"
-              >
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-white/10 to-white/5 mb-6 border border-white/10">
-                  <Trophy className="h-10 w-10 text-white/40" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3">No products yet</h3>
-                <p className="text-white/60 mb-6">Be the first to launch your product on the leaderboard!</p>
-                <Button
-                  className="bg-gradient-to-r from-white to-white/90 text-black rounded-full h-12 px-8 font-bold shadow-lg shadow-white/20 hover:shadow-white/30 transition-all"
-                  onClick={() => navigate("/leaderboard")}
-                >
-                  Launch Your Product
-                </Button>
-              </motion.div>
-            )}
+                </motion.div>
 
-            {/* Products Grid */}
-            {displayProducts.length > 1 && (
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={containerVariants}
-            >
-              {displayProducts.slice(1, 7).map((product, i) => (
+                {/* Other Products */}
+                {displayProducts.slice(1, 4).map((product, i) => (
                 <motion.div
                   key={product.id}
                   variants={itemVariants}
@@ -1059,9 +1040,9 @@ export default function Home() {
                         </div>
                         <div className="text-right">
                           <div className="text-2xl font-bold text-white mb-1" data-testid={`text-upvotes-${product.id}`}>
-                            {product.upvotes.toLocaleString()}
+                            ${product.upvotes.toLocaleString()}
                           </div>
-                          <div className="text-[10px] text-white/50 uppercase tracking-wider">Sats</div>
+                          <div className="text-[10px] text-white/50 uppercase tracking-wider">Dollars</div>
                         </div>
                       </div>
 
@@ -1079,22 +1060,21 @@ export default function Home() {
                       </div>
 
                       {/* Action Button */}
-                      {products.length > 0 && (
+                      {hasRealProducts ? (
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                           <Button
                             className="w-full bg-gradient-to-r from-white/10 to-white/5 text-white rounded-xl h-11 font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-sm transition-all duration-300"
-                            onClick={() => upvoteMutation.mutate(product.id)}
-                            disabled={upvoteMutation.isPending}
-                            data-testid={`button-upvote-${product.id}`}
-                          >
+                      onClick={() => upvoteMutation.mutate(product.id)}
+                      disabled={upvoteMutation.isPending}
+                      data-testid={`button-upvote-${product.id}`}
+                    >
                             <span className="flex items-center justify-center gap-2">
-                              <Zap className="h-4 w-4" />
-                              Vote with Sats
+                      <Zap className="h-4 w-4" />
+                              Vote with Dollars
                             </span>
-                          </Button>
+                    </Button>
                         </motion.div>
-                      )}
-                      {products.length === 0 && (
+                      ) : (
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                           <Button
                             className="w-full bg-gradient-to-r from-white/10 to-white/5 text-white rounded-xl h-11 font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-sm transition-all duration-300"
@@ -1110,8 +1090,28 @@ export default function Home() {
                     </div>
                   </div>
                 </motion.div>
-              ))}
-            </motion.div>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center py-16"
+              >
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-white/10 to-white/5 mb-6 border border-white/10">
+                  <Trophy className="h-10 w-10 text-white/40" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">No products yet</h3>
+                <p className="text-white/60 mb-6">Be the first to launch your product on the leaderboard!</p>
+                <Button
+                  className="bg-gradient-to-r from-white to-white/90 text-black rounded-full h-12 px-8 font-bold shadow-lg shadow-white/20 hover:shadow-white/30 transition-all"
+                  onClick={() => navigate("/leaderboard")}
+                >
+                  Launch Your Product
+                </Button>
+              </motion.div>
             )}
 
             {/* Show More Products Link */}
@@ -1135,7 +1135,7 @@ export default function Home() {
                 </Button>
               </motion.div>
             )}
-          </div>
+            </div>
         </motion.section>
 
         <motion.section 
@@ -1151,7 +1151,7 @@ export default function Home() {
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-5 h-5 rounded-md bg-[hsl(215_60%_50%)] flex items-center justify-center">
                     <Users className="h-3 w-3 text-white" />
-                  </div>
+          </div>
                   <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_60%_50%)]">Ongoing Cohorts</span>
                 </div>
                 <h2 className="text-5xl md:text-7xl font-grotesk tracking-tighter mb-6">Join a Builder Cohort</h2>
@@ -1314,10 +1314,10 @@ export default function Home() {
                         onClick={() => navigate("/leaderboard")}
                       >
                         <span className="flex items-center gap-2">
-                          Explore Leaderboard
+                  Explore Leaderboard
                           <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                         </span>
-                      </Button>
+                </Button>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button 
@@ -1333,8 +1333,8 @@ export default function Home() {
                       </Button>
                     </motion.div>
                   </motion.div>
-                </div>
-              </div>
+            </div>
+          </div>
             </div>
           </div>
         </motion.section>
@@ -1347,9 +1347,9 @@ export default function Home() {
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 bg-[hsl(215_60%_50%)] flex items-center justify-center rounded-lg">
                   <Zap className="h-5 w-5 text-white" />
-                </div>
+          </div>
                 <span className="text-lg font-bold tracking-tight text-white">lightning.ai</span>
-              </div>
+          </div>
               <p className="text-sm text-white/50 leading-relaxed mb-4">
                 Build, launch, and earn with AI products powered by Lightning.
               </p>
