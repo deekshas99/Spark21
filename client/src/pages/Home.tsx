@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Product } from "@shared/schema";
 import heroVideo from "@assets/Video_Project-11_1771765494609.mp4";
+import leaderboardBg from "@/assets/images/leaderboard-bg.png";
 
 const PixelIcon = ({ type, className = "" }: { type: "lightning" | "rocket" | "trophy" | "code" | "chart"; className?: string }) => {
   const icons: Record<string, string> = {
@@ -1090,7 +1091,9 @@ export default function Home() {
                 <div className="absolute -top-40 -left-40 w-80 h-80 ambient-orb-blue"></div>
                 <div className="absolute -bottom-40 -right-40 w-96 h-96 ambient-orb-orange"></div>
                 
-                <div className="relative bg-black/80 backdrop-blur-xl rounded-[3rem] p-8 md:p-16 lg:p-24">
+                <div className="relative overflow-hidden rounded-[3rem] p-8 md:p-16 lg:p-24">
+                  <img src={leaderboardBg} alt="" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                  <div className="absolute inset-0 bg-black/60"></div>
                   <div className="text-center mb-12 relative z-10">
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
