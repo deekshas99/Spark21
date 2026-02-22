@@ -447,12 +447,12 @@ export default function Home() {
                 The ultimate milestone-driven dashboard for AI builders. Get workflows, document guides, and Lightning APKs in one unified workspace.
               </motion.p>
               <motion.div 
-                className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+                className="flex flex-col items-center justify-center gap-6 mb-16 w-full max-w-lg"
                 variants={itemVariants}
               >
                 <motion.div 
-                  className="flex w-full sm:w-auto p-1 rounded-full border border-white/[0.08] backdrop-blur-md bg-[#000000]"
-                  whileHover={{ scale: 1.02 }}
+                  className="flex w-full p-1.5 rounded-full border border-white/20 backdrop-blur-xl bg-white/[0.06] shadow-[0_0_40px_rgba(255,255,255,0.06)]"
+                  whileHover={{ scale: 1.02, borderColor: 'rgba(255,255,255,0.3)' }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   <input 
@@ -461,28 +461,28 @@ export default function Home() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleEmailSubmit()}
-                    className="bg-transparent border-none outline-none px-6 py-2 text-sm text-white placeholder:text-white/20 w-full sm:w-64"
+                    className="bg-transparent border-none outline-none px-6 py-3 text-base text-white placeholder:text-white/30 w-full"
                     data-testid="input-waitlist-email"
                   />
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
                     size="lg" 
-                      className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-8 text-[12px] font-bold tracking-widest whitespace-nowrap" 
+                    className="bg-white text-black hover:bg-white/90 rounded-full h-12 px-10 text-sm font-bold tracking-wide whitespace-nowrap shadow-lg" 
                     data-testid="button-join-waitlist"
-                      onClick={handleEmailSubmit}
+                    onClick={handleEmailSubmit}
                     disabled={waitlistMutation.isPending}
                   >
                     {waitlistMutation.isPending ? "Joining..." : "Join Waitlist"}
                   </Button>
                   </motion.div>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
                 <Button 
                   size="lg" 
                   variant="outline" 
-                    className="w-full sm:w-auto bg-transparent border border-white/20 text-white hover:bg-white/5 rounded-full h-14 px-12 text-[12px] font-bold uppercase tracking-widest" 
+                  className="w-full sm:w-auto bg-white/[0.08] border-2 border-white/30 text-white hover:bg-white/15 hover:border-white/50 rounded-full h-14 px-14 text-sm font-bold uppercase tracking-widest backdrop-blur-sm shadow-[0_0_30px_rgba(255,255,255,0.04)]" 
                   data-testid="button-discover-demo"
-                    onClick={() => navigate("/demo")}
+                  onClick={() => navigate("/demo")}
                 >
                   Discover Demo
                 </Button>
