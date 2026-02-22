@@ -905,7 +905,7 @@ export default function Home() {
 
             {/* Products in Single Row */}
             {displayProducts && displayProducts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {/* Featured Product */}
                 <div
                   key={displayProducts[0].id}
@@ -973,7 +973,7 @@ export default function Home() {
             </div>
             
                 {/* Other Products */}
-                {displayProducts.slice(1, 4).map((product, i) => (
+                {displayProducts.slice(1, 3).map((product, i) => (
                 <div
                   key={product.id}
                   className="group relative w-full transition-transform duration-200 hover:-translate-y-2"
