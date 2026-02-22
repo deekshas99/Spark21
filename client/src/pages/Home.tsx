@@ -1034,7 +1034,7 @@ export default function Home() {
           </div>
                   <span className="text-[11px] font-bold tracking-widest uppercase text-[hsl(215_60%_50%)]">Ongoing Cohorts</span>
                 </div>
-                <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white">Join a Builder Cohort</h2>
+                <h2 className="text-5xl md:text-7xl tracking-tight mb-6 text-white font-normal">Join a Builder Cohort</h2>
                 <p className="text-base md:text-lg text-white/70 font-normal max-w-xl leading-relaxed">Structured programs for creators and developers to build, ship, and earn together.</p>
               </div>
             </div>
