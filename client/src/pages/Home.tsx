@@ -378,7 +378,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen selection:bg-accent selection:text-accent-foreground flex flex-col">
-      <nav className="border-b border-white/[0.06] z-50 bg-black/60 backdrop-blur-xl">
+      <nav className="border-b border-white/[0.06] fixed top-0 left-0 right-0 z-50 bg-black/60 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-12">
             <div className="flex items-center gap-2">
