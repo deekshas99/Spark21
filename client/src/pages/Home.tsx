@@ -857,7 +857,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1, duration: 0.5 }}
-                  className="text-5xl md:text-7xl font-light tracking-tight mb-6 text-white"
+                  className="text-5xl md:text-7xl tracking-tight mb-6 text-white font-normal"
                 >
                   Launched Products
                 </motion.h2>
